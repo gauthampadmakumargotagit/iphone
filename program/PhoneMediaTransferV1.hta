@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<hta:application id="app" applicationname="iPhone Media Transfer" border="thin" caption="yes" showintaskbar="yes" singleinstance="yes" sysmenu="yes" maximizebutton="yes" minimizebutton="yes" scroll="no" />
+<title>iPhone Media Transfer</title>
+<style>
+html,body{height:100%;margin:0;padding:0;font:12px Segoe UI,Tahoma,Arial;color:#222;overflow:hidden;background:#f5f6f8}
+#top{padding:7px 9px 0 9px}
+table{border-collapse:collapse;table-layout:fixed;width:100%}
+.cfg td{padding:2px 4px;white-space:nowrap}
+.cfg input{height:21px;box-sizing:border-box;font:12px Segoe UI,Tahoma,Arial}
+.path{width:100%;border:1px solid #bbb;background:#fff;padding:2px 5px}
+#parallel{width:65px;text-align:right}
+.tiles td{width:33.33%;padding:3px 4px}
+.tile{height:112px;border:1px solid #c9ced6;background:#fff;padding:5px;box-sizing:border-box}
+.tileTitle{font-weight:bold;font-size:12px}
+.tileValue{font-size:18px;font-weight:bold;margin:0 0 1px 0}
+canvas{width:100%;height:65px;display:block}
+.tile small{color:#666}
+.actions{text-align:right;padding:5px 4px 6px}
+button{min-width:82px;height:25px;margin-left:5px;font:12px Segoe UI,Tahoma,Arial}
+#state{float:left;padding:5px 2px;color:#555}
+#outLabel{font-weight:bold;padding:4px 4px 3px;border-top:1px solid #c5c9d0}
+#output{position:absolute;left:9px;right:9px;top:244px;bottom:9px;overflow-y:auto;border:1px solid #bfc5ce;background:white}
+#results{border-collapse:collapse;width:100%;table-layout:fixed}
+#results th{position:sticky;top:0;z-index:2;background:#e8ebf0;border-bottom:1px solid #aeb5c0;text-align:left;font-weight:bold;height:23px}
+#results td,#results th{padding:2px 5px;border-bottom:1px solid #eceef1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results .serial{width:50px}#results .status{width:80px}
+.good{color:#147a35;font-weight:bold}.error{color:#bd2525;font-weight:bold}.pending{color:#777}
+#foot{position:absolute;right:12px;bottom:1px;color:#777;font-size:10px}
+</style>
+<script language="javascript">
+// ================= USER CONFIGURATION =================
+var SOURCE_FOLDER = "This PC\\Apple iPhone\\Internal Storage";
+var DESTINATION_FOLDER = "D:\\Padmakumar\\PhotosAndVideos";
+var PARALLEL_COUNT = 1;
+// ======================================================
+var fso, sh, runDir, psPath, busy=false, lastInventoryText="", pollHandle=null;
+function init(){
+  fso=new ActiveXObject("Scripting.FileSystemObject"); sh=new ActiveXObject("WScript.Shell");
+  document.getElementById("source").value=SOURCE_FOLDER;
+  document.getElementById("destination").value=DESTINATION_FOLDER;
+  document.getElementById("parallel").value=PARALLEL_COUNT;
+  runDir=sh.ExpandEnvironmentStrings("%TEMP%")+"\\iPhoneMediaTransfer";
+  if(!fso.FolderExists(runDir))fso.CreateFolder(runDir);
+  psPath=runDir+"\\PhoneMediaTransfer.ps1";
+  writeText(psPath,document.getElementById("psSource").textContent);
+  writeText(runDir+"\\destination.txt",DESTINATION_FOLDER);
+  writeText(runDir+"\\source.txt",SOURCE_FOLDER);
+  try{if(fso.FileExists(runDir+"\\monitor.stop"))fso.DeleteFile(runDir+"\\monitor.stop",true);}catch(e){}
+  launch("Monitor",null);
+  pollHandle=window.setInterval(poll,1000);
+  drawEmpty();
+}
+function writeText(path,text){var t=fso.CreateTextFile(path,true,true);t.Write(text);t.Close();}
+function readText(path){try{var t=fso.OpenTextFile(path,1,false,-1);var s=t.ReadAll();t.Close();return s;}catch(e){return "";}}
+function launch(action,extra){
+  var cmd='powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "'+psPath+'" -Action '+action+' -RunDir "'+runDir+'"';
+  if(extra)cmd+=' '+extra;
+  sh.Run(cmd,0,false);
+}
+function start(action){
+  if(busy)return;
+  if(action==="Copy"||action==="Retry"){
+    var n=parseInt(document.getElementById("parallel").value,10);
+    if(isNaN(n)||n<1||n>100){alert("Parallel count must be between 1 and 100.");return;}
+    document.getElementById("parallel").value=n;
+    writeText(runDir+"\\parallel.txt",String(n));
+  }
+  busy=true;writeText(runDir+"\\state.json",JSON.stringify({action:action,percent:0,message:action+" started...",running:true}));document.getElementById("parallel").disabled=true;
+  document.getElementById("copyBtn").disabled=true;document.getElementById("validateBtn").disabled=true;document.getElementById("retryBtn").disabled=true;
+  document.getElementById("state").innerText=action+" started...";
+  launch(action,null);
+}
+function poll(){
+  var s=readText(runDir+"\\state.json");
+  if(s){try{var st=JSON.parse(s);document.getElementById("state").innerText=st.message||"";
+    if(st.action==="Copy"||st.action==="Retry")document.getElementById("copyBtn").innerText="Copy ("+st.percent+"%)";
+    if(st.action==="Validate")document.getElementById("validateBtn").innerText="Validate ("+st.percent+"%)";
+    if(st.action==="Retry")document.getElementById("retryBtn").innerText="ReAttempt ("+st.percent+"%)";
+    if(st.running===false && busy){busy=false;document.getElementById("parallel").disabled=false;document.getElementById("copyBtn").disabled=false;document.getElementById("validateBtn").disabled=false;document.getElementById("retryBtn").disabled=false;document.getElementById("copyBtn").innerText="Copy";document.getElementById("validateBtn").innerText="Validate";document.getElementById("retryBtn").innerText="ReAttempt";}
+  }catch(e){}}
+  var inv=readText(runDir+"\\inventory.json");if(inv&&inv!==lastInventoryText){lastInventoryText=inv;try{renderRows(JSON.parse(inv));}catch(e){}}
+  var met=readText(runDir+"\\metrics.json");if(met){try{renderMetrics(JSON.parse(met));}catch(e){}}
+}
+function renderRows(rows){
+  var tb=document.getElementById("rows");tb.innerHTML="";
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i],tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td"),c=document.createElement("td");
+    a.className="serial";a.innerText=r.serial;b.className="status";b.title=r.message||"";b.innerText=r.status||"Pending";b.className+=" "+(r.status==="Good"?"good":r.status==="Error"?"error":"pending");c.title=r.sourcePath;c.innerText=r.sourcePath;
+    tr.appendChild(a);tr.appendChild(c);tr.appendChild(b);tb.appendChild(tr);
+  }
+}
+function drawEmpty(){drawGraph("cpu",[],"#16834a");drawGraph("mem",[],"#2878c8");drawGraph("disk",[],"#c17b18");}
+function renderMetrics(m){drawGraph("cpu",m.cpu||[],"#16834a");drawGraph("mem",m.mem||[],"#2878c8");drawGraph("disk",m.disk||[],"#c17b18");
+ document.getElementById("cpuVal").innerText=(m.cpu.length?Math.round(m.cpu[m.cpu.length-1]):0)+"%";
+ document.getElementById("memVal").innerText=(m.mem.length?Math.round(m.mem[m.mem.length-1]):0)+"%";
+ document.getElementById("diskVal").innerText=(m.disk.length?Math.round(m.disk[m.disk.length-1]):0)+"%";
+}
+function drawGraph(id,values,color){var c=document.getElementById(id),ctx=c.getContext("2d"),w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#e6e9ed";ctx.lineWidth=1;for(var y=0;y<4;y++){ctx.beginPath();ctx.moveTo(0,y*h/3);ctx.lineTo(w,y*h/3);ctx.stroke();}if(values.length<2)return;ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();for(var i=0;i<values.length;i++){var x=i*w/(values.length-1),v=Math.max(0,Math.min(100,values[i])),y=h-(v/100)*h;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+function closeApp(){try{writeText(runDir+"\\monitor.stop","stop");}catch(e){} }
+window.onload=init;window.onunload=closeApp;
+</script>
+</head>
+<body>
+<div id="top">
+<table class="cfg">
+<tr><td colspan="3">Source path: <input id="source" class="path" readonly="readonly" /></td></tr>
+<tr><td colspan="3">Destination path: <input id="destination" class="path" readonly="readonly" /></td></tr>
+<tr><td colspan="3">Parallel count: <input id="parallel" type="text" /> <span style="color:#666">(1–100 independent Shell operations)</span></td></tr>
+</table>
+<table class="tiles"><tr>
+<td><div class="tile"><div class="tileTitle">CPU</div><div id="cpuVal" class="tileValue">--%</div><canvas id="cpu"></canvas><small>Last 10 minutes</small></div></td>
+<td><div class="tile"><div class="tileTitle">Memory</div><div id="memVal" class="tileValue">--%</div><canvas id="mem"></canvas><small>Last 10 minutes</small></div></td>
+<td><div class="tile"><div class="tileTitle">Disk I/O</div><div id="diskVal" class="tileValue">--%</div><canvas id="disk"></canvas><small>Last 10 minutes</small></div></td>
+</tr></table>
+<div class="actions"><span id="state">Ready</span><button id="copyBtn" onclick="start('Copy')">Copy</button><button id="validateBtn" onclick="start('Validate')">Validate</button><button id="retryBtn" onclick="start('Retry')">ReAttempt</button></div>
+<div id="outLabel">Output</div>
+</div>
+<div id="output"><table id="results"><thead><tr><th class="serial">S.No</th><th>Source Path</th><th class="status">Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="foot">Shell transfer completion + destination existence/size validation. Conversion behaviour must be tested on this iPhone.</div>
+
+<script id="psSource" type="text/plain">
+param([string]$Action,[string]$RunDir,[string]$TaskFile)
+$ErrorActionPreference='Stop'
+$scriptPath=$MyInvocation.MyCommand.Path
+$inventoryPath=Join-Path $RunDir 'inventory.json'
+$statePath=Join-Path $RunDir 'state.json'
+$sourceCfg=Get-Content (Join-Path $RunDir 'source.txt') -Raw; $srcParts=$sourceCfg.Trim('\') -split '\\'; if($srcParts.Count -lt 3){throw 'SOURCE_FOLDER must be This PC\Apple iPhone\Internal Storage.'}; $sourceRootName=$srcParts[$srcParts.Count-2]; $storageName=$srcParts[$srcParts.Count-1]
+function Write-JsonAtomic($Path,$Object){$tmp=$Path+'.tmp';$json=ConvertTo-Json -InputObject $Object -Depth 10;[IO.File]::WriteAllText($tmp,$json,[Text.Encoding]::UTF8);if(Test-Path -LiteralPath $Path){Remove-Item -LiteralPath $Path -Force};Move-Item -LiteralPath $tmp -Destination $Path -Force}
+function Set-State($act,$pct,$msg,$running=$true){Write-JsonAtomic $statePath ([pscustomobject]@{action=$act;percent=[int]$pct;message=$msg;running=$running;updated=(Get-Date).ToString('s')})}
+function Get-PhoneStorage {
+  $shell=New-Object -ComObject Shell.Application
+  $thispc=$shell.Namespace(17);if(!$thispc){throw 'Windows Shell could not open This PC.'}
+  $phoneItem=$null;foreach($it in $thispc.Items()){if($it.Name -eq $sourceRootName){$phoneItem=$it;break}}
+  if(!$phoneItem){throw 'Apple iPhone was not found. Unlock the iPhone, reconnect the cable and tap Trust if prompted.'}
+  $phoneFolder=$phoneItem.GetFolder
+  $storageItem=$null;foreach($it in $phoneFolder.Items()){if($it.Name -eq $storageName){$storageItem=$it;break}}
+  if(!$storageItem){throw 'Internal Storage was not found. Keep the iPhone unlocked and verify Windows can browse it.'}
+  return $storageItem.GetFolder
+}
+function Get-Inventory {
+  $root=Get-PhoneStorage;$list=New-Object System.Collections.ArrayList
+  $stack=New-Object System.Collections.Stack;$stack.Push(@($root,''))
+  while($stack.Count -gt 0){$entry=$stack.Pop();$folder=$entry[0];$rel=$entry[1]
+    foreach($it in $folder.Items()){
+      if($it.IsFolder){$next=if($rel){$rel+'\'+$it.Name}else{$it.Name};$stack.Push(@($it.GetFolder,$next))}
+      else{
+        $ext=[IO.Path]::GetExtension([string]$it.Name);$stem=[IO.Path]::GetFileNameWithoutExtension([string]$it.Name)
+        if([string]::IsNullOrWhiteSpace($stem)){continue}
+        $key=(($rel+'\'+$stem).TrimStart('\')).ToLowerInvariant()
+        [void]$list.Add([pscustomobject]@{serial=0;relativeDir=$rel;fileName=$it.Name;stem=$stem;sourcePath=(if($rel){$rel+'\'+$it.Name}else{$it.Name});parsingName=$it.Path;key=$key;status='Pending';message='';destinationPath='';hadExisting=$false;transferCompleted=$false})
+      }
+    }
+  }
+  $i=1;foreach($r in $list){$r.serial=$i;$i++}
+  # One destination per relative folder + filename stem, irrespective of extension.
+  $groups=@{};foreach($r in $list){if(!$groups.ContainsKey($r.key)){$groups[$r.key]=New-Object System.Collections.ArrayList};[void]$groups[$r.key].Add($r)}
+  foreach($k in @($groups.Keys)){if($groups[$k].Count -gt 1){foreach($r in $groups[$k]){$r.status='Error';$r.message='Source contains multiple files with the same name before the extension; refusing an ambiguous collision.'}}}
+  return ,$list
+}
+function Find-DestinationMatches($dir,$stem){if(!(Test-Path -LiteralPath $dir -PathType Container)){return @()};$found=@();foreach($p in [IO.Directory]::EnumerateFiles($dir)){if([IO.Path]::GetFileNameWithoutExtension($p).Equals($stem,[StringComparison]::OrdinalIgnoreCase)){$found+=,$p}};return $found}
+function Save-Inventory($rows){$arr=New-Object System.Collections.Generic.List[object];foreach($x in $rows){[void]$arr.Add($x)};Write-JsonAtomic $inventoryPath ([object[]]$arr.ToArray())}
+function Ensure-DestinationFolder($rel){$p=$env:PHONE_DESTINATION;if($rel){foreach($part in ($rel -split '\\')){$p=Join-Path $p $part}};if(!(Test-Path -LiteralPath $p)){[void](New-Item -ItemType Directory -Path $p -Force)};return $p}
+function Resolve-SourceParsingName($rel,$fileName){$folder=Get-PhoneStorage;if($rel){foreach($part in ($rel -split '\\')){$next=$null;foreach($it in $folder.Items()){if($it.IsFolder -and $it.Name -eq $part){$next=$it;break}};if(!$next){throw "Source folder '$rel' is no longer available."};$folder=$next.GetFolder}};$src=$null;foreach($it in $folder.Items()){if(!$it.IsFolder -and $it.Name -eq $fileName){$src=$it;break}};if(!$src){throw "Source file '$fileName' is no longer available."};return [string]$src.Path}
+
+# IFileOperation COM interop. Each worker process is launched in its own STA apartment.
+$interop=@'
+using System;using System.Runtime.InteropServices;
+[ComImport,Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IShellItem { [PreserveSig]int BindToHandler(IntPtr pbc,ref Guid bhid,ref Guid riid,out IntPtr ppv);[PreserveSig]int GetParent(out IShellItem ppsi);[PreserveSig]int GetDisplayName(uint sigdnName,out IntPtr ppszName);[PreserveSig]int GetAttributes(uint sfgaoMask,out uint psfgaoAttribs);[PreserveSig]int Compare(IShellItem psi,uint hint,out int piOrder); }
+[ComImport,Guid("3AD05575-8857-4850-9277-11B85BDB8E09"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IFileOperation {
+[PreserveSig]int Advise(IFileOperationProgressSink sink,out uint cookie);[PreserveSig]int Unadvise(uint cookie);[PreserveSig]int SetOperationFlags(uint flags);[PreserveSig]int SetProgressMessage([MarshalAs(UnmanagedType.LPWStr)]string msg);[PreserveSig]int SetProgressDialog(IntPtr dialog);[PreserveSig]int SetProperties(IntPtr props);[PreserveSig]int SetOwnerWindow(IntPtr hwnd);[PreserveSig]int ApplyPropertiesToItem(IShellItem item);[PreserveSig]int ApplyPropertiesToItems(IntPtr items);[PreserveSig]int RenameItem(IShellItem item,[MarshalAs(UnmanagedType.LPWStr)]string name,IFileOperationProgressSink sink);[PreserveSig]int RenameItems(IntPtr items,[MarshalAs(UnmanagedType.LPWStr)]string name);[PreserveSig]int MoveItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IFileOperationProgressSink sink);[PreserveSig]int MoveItems(IntPtr items,IShellItem dest);[PreserveSig]int CopyItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IFileOperationProgressSink sink);[PreserveSig]int CopyItems(IntPtr items,IShellItem dest);[PreserveSig]int DeleteItem(IShellItem item,IFileOperationProgressSink sink);[PreserveSig]int DeleteItems(IntPtr items);[PreserveSig]int NewItem(IShellItem dest,uint attrs,[MarshalAs(UnmanagedType.LPWStr)]string name,[MarshalAs(UnmanagedType.LPWStr)]string template,IFileOperationProgressSink sink);[PreserveSig]int PerformOperations();[PreserveSig]int GetAnyOperationsAborted(out bool aborted); }
+[ComVisible(true),Guid("04B0F1A7-9490-44BC-96E1-4296A31252E2"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IFileOperationProgressSink {
+[PreserveSig]int StartOperations();[PreserveSig]int FinishOperations(int hrResult);[PreserveSig]int PreRenameItem(uint flags,IShellItem item,[MarshalAs(UnmanagedType.LPWStr)]string newName);[PreserveSig]int PostRenameItem(uint flags,IShellItem item,[MarshalAs(UnmanagedType.LPWStr)]string newName,int hr,IShellItem newItem);[PreserveSig]int PreMoveItem(uint flags,IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string newName);[PreserveSig]int PostMoveItem(uint flags,IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string newName,int hr,IShellItem newItem);[PreserveSig]int PreCopyItem(uint flags,IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string newName);[PreserveSig]int PostCopyItem(uint flags,IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string newName,int hr,IShellItem newItem);[PreserveSig]int PreDeleteItem(uint flags,IShellItem item);[PreserveSig]int PostDeleteItem(uint flags,IShellItem item,int hr,IShellItem newItem);[PreserveSig]int PreNewItem(uint flags,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name);[PreserveSig]int PostNewItem(uint flags,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,[MarshalAs(UnmanagedType.LPWStr)]string template,uint attrs,int hr,IShellItem newItem);[PreserveSig]int UpdateProgress(uint workTotal,uint workSoFar);[PreserveSig]int ResetTimer();[PreserveSig]int PauseTimer();[PreserveSig]int ResumeTimer(); }
+[ComVisible(true),ClassInterface(ClassInterfaceType.None)] public class PhoneCopySink:IFileOperationProgressSink { public int CopyHr=unchecked((int)0x80004005);public bool CallbackSeen=false;public string NewPath="";public int StartOperations(){return 0;}public int FinishOperations(int h){return 0;}public int PreRenameItem(uint f,IShellItem i,string n){return 0;}public int PostRenameItem(uint f,IShellItem i,string n,int h,IShellItem ni){return 0;}public int PreMoveItem(uint f,IShellItem i,IShellItem d,string n){return 0;}public int PostMoveItem(uint f,IShellItem i,IShellItem d,string n,int h,IShellItem ni){return 0;}public int PreCopyItem(uint f,IShellItem i,IShellItem d,string n){return 0;}public int PostCopyItem(uint f,IShellItem i,IShellItem d,string n,int h,IShellItem ni){CallbackSeen=true;CopyHr=h;if(ni!=null){IntPtr p=IntPtr.Zero;try{ni.GetDisplayName(0x80058000,out p);if(p!=IntPtr.Zero)NewPath=Marshal.PtrToStringUni(p);}finally{if(p!=IntPtr.Zero)Marshal.FreeCoTaskMem(p);}}return 0;}public int PreDeleteItem(uint f,IShellItem i){return 0;}public int PostDeleteItem(uint f,IShellItem i,int h,IShellItem ni){return 0;}public int PreNewItem(uint f,IShellItem d,string n){return 0;}public int PostNewItem(uint f,IShellItem d,string n,string t,uint a,int h,IShellItem ni){return 0;}public int UpdateProgress(uint t,uint s){return 0;}public int ResetTimer(){return 0;}public int PauseTimer(){return 0;}public int ResumeTimer(){return 0;} }
+public static class PhoneFileOperation {
+[DllImport("shell32.dll",CharSet=CharSet.Unicode,PreserveSig=true)]static extern int SHCreateItemFromParsingName(string path,IntPtr bind,ref Guid iid,out IShellItem item);
+public static string[] Copy(string sourceParsingName,string destinationFolder){Guid iid=new Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE");IShellItem src=null,dst=null;IFileOperation op=null;PhoneCopySink sink=new PhoneCopySink();uint cookie=0;int createSrc=SHCreateItemFromParsingName(sourceParsingName,IntPtr.Zero,ref iid,out src);if(createSrc!=0)throw new COMException("Cannot create Shell item for iPhone source. Parsing name: "+sourceParsingName,createSrc);int createDst=SHCreateItemFromParsingName(destinationFolder,IntPtr.Zero,ref iid,out dst);if(createDst!=0)throw new COMException("Cannot create destination Shell item: "+destinationFolder,createDst);try{op=(IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("3AD05575-8857-4850-9277-11B85BDB8E09")));op.SetOperationFlags(0x00000010|0x00000004|0x00000400|0x00000200);op.Advise(sink,out cookie);int q=op.CopyItem(src,dst,null,null);if(q!=0)throw new COMException("IFileOperation.CopyItem failed to queue",q);int hr=op.PerformOperations();bool aborted;op.GetAnyOperationsAborted(out aborted);return new string[]{hr.ToString(),sink.CopyHr.ToString(),aborted?"1":"0",sink.NewPath,sink.CallbackSeen?"1":"0"};}finally{if(op!=null){if(cookie!=0)try{op.Unadvise(cookie);}catch{};Marshal.ReleaseComObject(op);}if(src!=null)Marshal.ReleaseComObject(src);if(dst!=null)Marshal.ReleaseComObject(dst);}}
+}
+'@
+function Ensure-Interop {if(-not ('PhoneFileOperation' -as [type])){Add-Type -TypeDefinition $interop -Language CSharp}}
+function Run-Worker($task){
+  $destDir=Ensure-DestinationFolder $task.relativeDir;$env:PHONE_DESTINATION=$env:PHONE_DESTINATION
+  $matches=Find-DestinationMatches $destDir $task.stem
+  if($matches.Count -gt 0 -and $task.status -eq 'Error' -and !$task.hadExisting){foreach($old in $matches){Remove-Item -LiteralPath $old -Force -ErrorAction SilentlyContinue};$matches=@()}
+  if($matches.Count -gt 1){return [pscustomobject]@{ok=$false;status='Error';message='Multiple destination files share this filename stem; refusing to create another.';destination='';completed=$false}}
+  if($matches.Count -gt 0){$p=$matches[0];if((Get-Item -LiteralPath $p).Length -gt 0){return [pscustomobject]@{ok=$true;status='Good';message='Skipped: matching destination filename already exists.';destination=$p;completed=$false}};return [pscustomobject]@{ok=$false;status='Error';message='A zero-byte destination with this filename already exists; refusing to overwrite it.';destination=$p;completed=$false}}
+  $source=Resolve-SourceParsingName $task.relativeDir $task.fileName
+  Ensure-Interop
+  $result=[PhoneFileOperation]::Copy($source,$destDir)
+  if($result[0] -ne '0' -or $result[2] -eq '1' -or ($result[4] -eq '1' -and $result[1] -ne '0')){throw "Shell transfer failed (operation HRESULT $($result[0]), item HRESULT $($result[1]), aborted=$($result[2]))."}
+  $out=$result[3]
+  if(!$out -or !(Test-Path -LiteralPath $out -PathType Leaf)){$found=Find-DestinationMatches $destDir $task.stem;if($found.Count -eq 1){$out=$found[0]}else{throw 'Shell reported completion, but the destination file could not be identified uniquely.'}}
+  $f=Get-Item -LiteralPath $out;if($f.Length -le 0){throw 'Shell reported completion, but the destination file is zero bytes.'}
+  return [pscustomobject]@{ok=$true;status='Good';message='Transfer completed; destination exists and is non-zero.';destination=$out;completed=$true}
+}
+function Read-Rows {if(!(Test-Path -LiteralPath $inventoryPath)){return @()};return @(Get-Content -LiteralPath $inventoryPath -Raw -Encoding UTF8 | ConvertFrom-Json)}
+function Run-Monitor {
+  $samples=New-Object System.Collections.ArrayList
+  try{$cpu=New-Object Diagnostics.PerformanceCounter('Processor','% Processor Time','_Total');$mem=New-Object Diagnostics.PerformanceCounter('Memory','Available MBytes');$totalRamMB=[double](Get-CimInstance Win32_OperatingSystem).TotalVisibleMemorySize/1024;$disk=New-Object Diagnostics.PerformanceCounter('PhysicalDisk','% Disk Time','_Total');[void]$cpu.NextValue();[void]$disk.NextValue()}catch{Set-State 'Monitor' 0 ('Performance counters unavailable: '+$_.Exception.Message) $true;return}
+  while(!(Test-Path -LiteralPath (Join-Path $RunDir 'monitor.stop'))){try{$c=[math]::Max(0,[math]::Min(100,$cpu.NextValue()));$avail=[double]$mem.NextValue();$m=[math]::Max(0,[math]::Min(100,(($totalRamMB-$avail)/$totalRamMB)*100));$d=[math]::Max(0,[math]::Min(100,$disk.NextValue()));[void]$samples.Add([pscustomobject]@{t=(Get-Date).ToString('HH:mm:ss');cpu=[math]::Round($c,1);mem=[math]::Round($m,1);disk=[math]::Round($d,1)});while($samples.Count -gt 300){$samples.RemoveAt(0)};$o=[pscustomobject]@{cpu=@($samples|ForEach-Object{$_.cpu});mem=@($samples|ForEach-Object{$_.mem});disk=@($samples|ForEach-Object{$_.disk})};Write-JsonAtomic (Join-Path $RunDir 'metrics.json') $o}catch{};Start-Sleep -Seconds 2}
+}
+function Start-WorkerProcess($task,$idx){$taskPath=Join-Path $RunDir ("task_{0}.json" -f $idx);$resultPath=[IO.Path]::ChangeExtension($taskPath,'result.json');Write-JsonAtomic $taskPath $task;$exe=Join-Path $PSHOME 'powershell.exe';$args='-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "'+$scriptPath+'" -Action Worker -RunDir "'+$RunDir+'" -TaskFile "'+$taskPath+'"';$p=Start-Process -FilePath $exe -ArgumentList $args -PassThru -WindowStyle Hidden;return [pscustomobject]@{process=$p;task=$task;resultPath=$resultPath;started=(Get-Date)}}
+function Run-Queue($rows,$act,$parallel){
+  $queue=@($rows|Where-Object{$_.status -eq 'Pending' -or ($act -eq 'Retry' -and $_.status -eq 'Error' -and $_.message -notlike '*multiple files with the same name*')});$total=$queue.Count;if($total -eq 0){Set-State $act 100 'No files require processing.' $false;return}
+  $active=New-Object System.Collections.ArrayList;$next=0;$done=0;$idx=0
+  while($done -lt $total){while($active.Count -lt $parallel -and $next -lt $total){$idx++;$task=$queue[$next];$next++;$w=Start-WorkerProcess $task $idx;[void]$active.Add($w)}
+    for($j=$active.Count-1;$j -ge 0;$j--){$w=$active[$j];$finished=$w.process.HasExited -or ((Get-Date)-$w.started).TotalMinutes -gt 90
+      if($finished){if(!$w.process.HasExited){try{$w.process.Kill()}catch{}};$res=$null;if(Test-Path -LiteralPath $w.resultPath){try{$res=Get-Content -LiteralPath $w.resultPath -Raw|ConvertFrom-Json}catch{}}
+        $row=$rows|Where-Object{$_.key -eq $w.task.key}|Select-Object -First 1
+        if($res -and $res.ok){$row.status='Good';$row.message=$res.message;$row.destinationPath=$res.destination;$row.transferCompleted=[bool]$res.completed}
+        else{if(!$row.hadExisting){try{$dd=Ensure-DestinationFolder $row.relativeDir;foreach($partial in (Find-DestinationMatches $dd $row.stem)){Remove-Item -LiteralPath $partial -Force -ErrorAction SilentlyContinue}}catch{}};$row.status='Error';$row.message=if($res){$res.message}else{'Worker terminated, timed out, or failed without returning a result.'};$row.transferCompleted=$false}
+        $done++;$pct=[math]::Floor(($done*100)/$total);Save-Inventory $rows;Set-State $act $pct ("$done of $total processed; active workers: "+($active.Count-1)) $true;[void]$active.RemoveAt($j)
+      }
+    }
+    Start-Sleep -Milliseconds 400
+  }
+  Set-State $act 100 ("Completed. "+$done+" file(s) processed.") $false
+}
+try{
+  if($Action -eq 'Monitor'){Run-Monitor;exit}
+  if($Action -eq 'Worker'){$task=Get-Content -LiteralPath $TaskFile -Raw|ConvertFrom-Json;$res=$null;try{$res=Run-Worker $task}catch{if(!$task.hadExisting){try{$dd=Ensure-DestinationFolder $task.relativeDir;foreach($partial in (Find-DestinationMatches $dd $task.stem)){Remove-Item -LiteralPath $partial -Force -ErrorAction SilentlyContinue}}catch{}};$res=[pscustomobject]@{ok=$false;status='Error';message=$_.Exception.Message;destination='';completed=$false}};$rp=[IO.Path]::ChangeExtension($TaskFile,'result.json');Write-JsonAtomic $rp $res;exit}
+  # Destination and source are supplied by the three JavaScript configuration values.
+  $destFile=Join-Path $RunDir 'destination.txt';if(Test-Path $destFile){$env:PHONE_DESTINATION=(Get-Content $destFile -Raw).Trim()}
+  if(!$env:PHONE_DESTINATION){throw 'Destination folder is empty.'}
+  if(!(Test-Path -LiteralPath $env:PHONE_DESTINATION)){[void](New-Item -ItemType Directory -Path $env:PHONE_DESTINATION -Force)}
+  if($Action -eq 'Copy'){
+    Set-State 'Copy' 0 'Scanning iPhone. No files are being copied yet.' $true
+    $rows=Get-Inventory
+    foreach($r in $rows){if($r.status -eq 'Error'){continue};$d=Ensure-DestinationFolder $r.relativeDir;$m=Find-DestinationMatches $d $r.stem;if($m.Count -gt 1){$r.hadExisting=$true;$r.status='Error';$r.message='Multiple destination files already share this filename stem; manual review required.'}elseif($m.Count -gt 0){$r.hadExisting=$true;$r.destinationPath=$m[0];if((Get-Item -LiteralPath $m[0]).Length -gt 0){$r.status='Good';$r.message='Skipped: matching destination filename already exists.'}else{$r.status='Error';$r.message='Existing destination file is zero bytes; not overwritten.'}}}
+    Save-Inventory $rows;Set-State 'Copy' 0 ("Discovery complete: "+$rows.Count+" source files. Starting copy queue.") $true
+    $n=[int](Get-Content (Join-Path $RunDir 'parallel.txt') -Raw);$n=[math]::Max(1,[math]::Min(100,$n));Run-Queue $rows 'Copy' $n
+  }elseif($Action -eq 'Retry'){
+    $rows=Read-Rows;if($rows.Count -eq 0){throw 'No inventory found. Click Copy first to scan the iPhone.'};foreach($r in $rows){if($r.status -eq 'Error' -and $r.hadExisting){$r.status='Error';$r.message='Pre-existing destination file requires manual review; not overwritten.'}}
+    $n=[int](Get-Content (Join-Path $RunDir 'parallel.txt') -Raw);$n=[math]::Max(1,[math]::Min(100,$n));Run-Queue $rows 'Retry' $n
+  }elseif($Action -eq 'Validate'){
+    $rows=Read-Rows;if($rows.Count -eq 0){Set-State 'Validate' 0 'No inventory found. Click Copy first to scan the iPhone.' $false;exit}
+    $total=$rows.Count;$i=0;foreach($r in $rows){$i++;if($r.status -eq 'Error' -and $r.message -like '*multiple files with the same name*'){continue};$d=Ensure-DestinationFolder $r.relativeDir;$m=Find-DestinationMatches $d $r.stem;if($m.Count -eq 1){$f=Get-Item -LiteralPath $m[0];if($f.Length -gt 0){if(!$r.hadExisting -and !$r.transferCompleted){$r.status='Error';$r.message='Destination exists and is non-zero, but this run has no successful transfer-completion record.'}else{$r.status='Good';$r.destinationPath=$m[0];$r.message='Validated: matching destination exists and is non-zero.'}}else{$r.status='Error';$r.message='Destination exists but is zero bytes.'}}elseif($m.Count -gt 1){$r.status='Error';$r.message='Multiple destination files share this filename stem; manual review required.'}else{$r.status='Error';$r.message='Destination file is missing.'};if(($i%10)-eq 0 -or $i -eq $total){Save-Inventory $rows;Set-State 'Validate' ([math]::Floor($i*100/[math]::Max(1,$total))) ("Validated $i of $total files.") $true}}
+    Save-Inventory $rows;Set-State 'Validate' 100 'Validation completed.' $false
+  }
+}catch{Set-State $Action 100 ('ERROR: '+$_.Exception.Message) $false}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>iPhone Source Scanner - Diagnostic</title>
+<hta:application id="iphoneScanner" applicationname="iPhone Source Scanner"
+ border="thin" caption="yes" maximizebutton="yes" minimizebutton="yes"
+ showintaskbar="yes" singleinstance="yes" sysmenu="yes" windowstate="normal" />
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;font-size:13px;margin:12px;color:#222;background:#f5f6f8}
+h2{margin:0 0 10px;font-size:19px}
+.config,.toolbar,#log{background:#fff;border:1px solid #d5d9df;padding:10px;margin-bottom:10px}
+.config label{font-weight:bold}.path{color:#444;margin-top:4px}
+button{padding:6px 18px;margin-right:8px;font-size:13px}
+#status{display:inline-block;margin-left:8px;font-weight:bold}
+#summary{margin:8px 0;color:#333}
+#log{height:90px;overflow-y:auto;white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px;padding:7px}
+.table-wrap{height:58vh;min-height:240px;overflow:auto;background:#fff;border:1px solid #cbd0d7}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{position:sticky;top:0;z-index:2;background:#e8edf3;border-bottom:1px solid #bfc7d1;text-align:left;padding:7px}
+tbody td{border-bottom:1px solid #edf0f3;padding:5px 7px;vertical-align:top}
+.col-num{width:55px;text-align:right}.col-type{width:85px}.col-path{width:auto}
+.path-cell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder{color:#315d91}.file{color:#222}.note{color:#555;font-size:12px;margin-top:8px}
+</style>
+<script language="javascript" type="text/javascript">
+var SOURCE_FOLDER = "This PC\\Apple iPhone\\Internal Storage";
+var totalFiles=0,totalFolders=0,rowNumber=0,scanErrors=0,startedAt=null;
+function byId(id){return document.getElementById(id);}
+function logMessage(message){
+ var log=byId("log");
+ log.innerText+="["+new Date().toLocaleTimeString()+"] "+message+"\\r\\n";
+ log.scrollTop=log.scrollHeight;
+}
+function setStatus(message){byId("status").innerText=message;}
+function addRow(type,relativePath){
+ rowNumber++;
+ var tr=document.createElement("tr");
+ var a=document.createElement("td");a.className="col-num";a.innerText=rowNumber;tr.appendChild(a);
+ var b=document.createElement("td");b.className="col-type "+(type==="Folder"?"folder":"file");b.innerText=type;tr.appendChild(b);
+ var c=document.createElement("td");c.className="col-path path-cell";c.innerText=relativePath;c.title=relativePath;tr.appendChild(c);
+ byId("results").appendChild(tr);
+}
+function findChildFolder(parentFolder,childName){
+ var items=parentFolder.Items();
+ for(var i=0;i<items.Count;i++){
+  var item=items.Item(i);
+  if(String(item.Name).toLowerCase()===childName.toLowerCase()){
+   if(item.IsFolder)return item.GetFolder;
+   throw new Error("'"+childName+"' was found but is not a folder.");
+  }
+ }
+ throw new Error("Could not find '"+childName+"' in the Shell folder.");
+}
+function scanFolder(folder,relativeFolder){
+ var items,count;
+ try{items=folder.Items();count=items.Count;}
+ catch(e){scanErrors++;logMessage("Cannot list folder '"+relativeFolder+"': "+e.message);return;}
+ for(var i=0;i<count;i++){
+  try{
+   var item=items.Item(i),name=String(item.Name);
+   var relativePath=relativeFolder?relativeFolder+"\\"+name:name;
+   if(item.IsFolder){
+    totalFolders++;addRow("Folder",relativePath);
+    scanFolder(item.GetFolder,relativePath);
+   }else{totalFiles++;addRow("File",relativePath);}
+   if((rowNumber%100)===0)setStatus("Scanning... "+totalFiles+" files, "+totalFolders+" folders");
+  }catch(e2){scanErrors++;logMessage("Error reading item in '"+relativeFolder+"': "+e2.message);}
+ }
+}
+function scanSource(){
+ var button=byId("scanButton");button.disabled=true;
+ byId("results").innerHTML="";byId("log").innerText="";
+ totalFiles=0;totalFolders=0;rowNumber=0;scanErrors=0;startedAt=new Date();
+ setStatus("Starting scan...");byId("summary").innerText="Connecting to Windows Shell...";
+ logMessage("Source configured as: "+SOURCE_FOLDER);
+ try{
+  var shell=new ActiveXObject("Shell.Application");
+  var thisPC=shell.NameSpace(17);
+  if(!thisPC)throw new Error("Windows Shell namespace 17 (This PC) was not available.");
+  logMessage("Connected to This PC.");
+  var appleFolder=findChildFolder(thisPC,"Apple iPhone");
+  logMessage("Found Apple iPhone.");
+  var internalStorage=findChildFolder(appleFolder,"Internal Storage");
+  logMessage("Found Internal Storage. Starting recursive enumeration.");
+  scanFolder(internalStorage,"");
+  var elapsed=((new Date()-startedAt)/1000).toFixed(1);
+  var summary=totalFiles+" files | "+totalFolders+" folders | "+scanErrors+" errors | "+elapsed+" seconds";
+  byId("summary").innerText=summary;
+  setStatus(scanErrors===0?"Scan completed.":"Scan completed with errors.");
+  logMessage("Scan finished: "+summary);
+ }catch(e){
+  setStatus("Scan failed.");byId("summary").innerText="No inventory was produced. See the diagnostic log below.";
+  logMessage("FATAL: "+e.message);logMessage("Error number: "+(e.number||"not supplied"));
+ }finally{button.disabled=false;}
+}
+window.onload=function(){
+ byId("sourcePath").innerText=SOURCE_FOLDER;setStatus("Ready.");
+ logMessage("Ready. Ensure the iPhone is connected, unlocked, and visible in File Explorer.");
+};
+</script>
+</head>
+<body>
+<h2>iPhone Source Scanner - Diagnostic Test</h2>
+<div class="config">
+ <label>Configured source:</label><div class="path" id="sourcePath"></div>
+ <div class="note">This test uses Windows Shell enumeration only. It does not copy, move, rename, or delete anything.</div>
+</div>
+<div class="toolbar">
+ <button id="scanButton" onclick="scanSource();">Scan iPhone</button>
+ <span id="status">Ready.</span><div id="summary">No scan performed yet.</div>
+</div>
+<div id="log"></div>
+<div class="table-wrap">
+<table><thead><tr><th class="col-num">#</th><th class="col-type">Type</th><th class="col-path">Relative path under Internal Storage</th></tr></thead>
+<tbody id="results"></tbody></table>
+</div>
+</body>
+</html>

@@ -1,0 +1,590 @@
+IPHONE MEDIA TRANSFER UTILITY Requirements Specification Version: 1.0
+Platform: Windows 10 Implementation: Single-file HTA + JavaScript UI,
+with embedded PowerShell and Windows Shell APIs Status: Reproducible
+implementation specification; hardware-dependent behaviour must be
+verified on the target iPhone
+
+=============================================================================== 1.
+PURPOSE
+===============================================================================
+
+Create a Windows utility that copies photos and videos exposed by a
+connected iPhone in Windows File Explorer (This PC > Apple iPhone >
+Internal Storage) to a user-configured Windows destination folder.
+
+The utility must make large transfers more reliable than manually
+selecting and copying files in Explorer. It must support controlled
+parallel transfers, show progress and per-file outcomes, and allow
+failed files to be retried without needlessly copying files that are
+already present.
+
+The deliverable is a single .HTA file that the user can save and run on
+Windows. The HTA contains the HTML/CSS/JavaScript UI and the PowerShell
+implementation as embedded text. At runtime, it extracts the PowerShell
+script and supporting working files to a temporary working directory.
+
+===============================================================================
+2. USER’S PROBLEM AND MOTIVATION
+===============================================================================
+
+2.1 Current pain point - The iPhone is connected to a Windows 10 laptop
+using a data cable. - Its photos/videos are visible through Windows
+Explorer under: This PC > Apple iPhone > Internal Storage. - Manually
+copying a small number of files generally works. - When copying a large
+number of files, or large video files, the transfer frequently
+disconnects or fails. - The user understands that the disconnection may
+be related to the cable, iPhone, Windows/MTP communication, or the
+transfer mechanism. - Repeating a large manual copy is inconvenient and
+makes it difficult to identify which individual files succeeded or
+failed.
+
+2.2 Desired outcome The utility should: - Enumerate the source before
+copying. - Copy files in a controlled, bounded worker queue. - Keep an
+individual result for every source file. - Avoid overwriting or
+duplicating files already copied. - Permit failed files to be retried
+independently. - Validate destination files using practical checks that
+do not incorrectly reject Apple-converted files. - Display useful
+progress and basic system-load information.
+
+The utility cannot guarantee that a physical cable, iPhone, or MTP
+connection will never disconnect. Its purpose is to make the transfer
+controlled, observable, resumable at file level, and less dependent on
+one long manual Explorer operation.
+
+===============================================================================
+3. TARGET ENVIRONMENT AND SCOPE
+===============================================================================
+
+3.1 Target - Windows 10 desktop/laptop. - iPhone connected by a
+data-capable USB cable and unlocked/trusted as required by
+iOS/Windows. - iPhone storage visible to Windows Shell / File
+Explorer. - Windows Script Host / HTA support and Windows PowerShell
+available. - No third-party libraries or separately installed
+application dependencies should be required.
+
+3.2 Source The logical source is: This PCiPhoneStorage
+
+The source is a Windows Shell/MTP location, not necessarily a
+conventional filesystem directory. Do not assume it can be accessed
+using ordinary FileSystem APIs or a normal drive letter.
+
+The implementation must locate the connected “Apple iPhone” Shell item
+under “This PC”, then locate its “Internal Storage” child.
+
+3.3 Destination - A normal Windows filesystem folder. - The destination
+root is configured in the JavaScript source. - The destination directory
+and required subdirectories must be created when absent, subject to
+normal filesystem permissions.
+
+3.4 File scope - Enumerate files recursively beneath Internal Storage. -
+Preserve the relative directory structure beneath Internal Storage. - Do
+not restrict the implementation to a single DCIM subfolder level. - For
+example, a source path such as DCIM\100APPLE_1234.HEIC must map to
+destination path DCIM\100APPLE_1234.. - Enumerate all files exposed
+beneath Internal Storage unless a future requirement introduces an
+explicit media-extension filter.
+
+===============================================================================
+4. CONFIGURATION
+===============================================================================
+
+The following three settings must be easy to find and change near the
+top of the JavaScript section of the HTA:
+
+1.  SOURCE_FOLDER Default logical value: “This PC\Apple iPhone\Internal
+    Storage”
+
+2.  DESTINATION_FOLDER Example value: “D:\Padmakumar\PhotosAndVideos”
+
+3.  PARALLEL_COUNT Maximum number of file-copy worker processes allowed
+    to run concurrently. The initial implementation value discussed was
+    100, but the user must be able to change it in the source. For first
+    real-device testing, use 1. Increase gradually only after successful
+    tests.
+
+The UI must display the configured source and destination. The parallel
+count must be visible/editable in the UI or otherwise clearly
+represented, but it must be disabled while a transfer or retry operation
+is running so that the active queue cannot change concurrency
+mid-operation.
+
+The source and destination configuration must not be silently replaced
+by hard-coded values elsewhere in the implementation.
+
+===============================================================================
+5. CORE FUNCTIONAL REQUIREMENTS
+===============================================================================
+
+5.1 Initial scan / inventory - The Copy action must first scan the
+complete source tree. - The scan must finish and the complete file
+inventory must be available before any file-copy worker is started. -
+The inventory must include, at minimum: - Stable row/serial number. -
+Source relative path. - Source Shell item/path information needed by the
+copy mechanism. - Source filename and extension. - Relative directory. -
+Filename stem (filename without extension). - Current status and any
+explanatory error/detail. - The UI must display the inventory
+before/during the copy operation. - The inventory must not be silently
+truncated. - If the phone disconnects or enumeration fails, report the
+scan failure and do not start copying an incomplete inventory.
+
+5.2 Preserve folder structure For each source file, reproduce its
+relative directory structure under the destination root.
+
+Example: Source: Internal Storage\100APPLE_1234.HEIC Destination:
+D:\100APPLE_1234.HEIC If iOS/Windows converts the file, the destination
+extension may differ, but the relative directory and filename stem must
+remain the same.
+
+5.3 Duplicate detection and file identity A file’s logical identity is:
+relative directory + filename stem The extension is deliberately
+excluded from identity.
+
+Comparison must be case-insensitive on Windows.
+
+Examples: - Source: folder11.HEIC - Destination: folder11.JPG These
+represent the same logical file. The destination file must be treated as
+already present; do not copy another version.
+
+-   Source: folder12.MOV
+-   Destination: folder12.MP4 These also represent the same logical
+    file.
+
+The comparison must be performed in the corresponding relative
+destination folder. A same-stem file in a different folder is not a
+match.
+
+Rules: - If exactly one destination file with the same relative folder
+and stem exists, do not copy the source file again. - If more than one
+destination file with the same relative folder and stem exists, flag the
+item as an ambiguity/error rather than choosing one. - If two or more
+source files have the same relative folder and stem but different
+extensions, flag the collision rather than allowing concurrent workers
+to write competing outputs. - Never allow two workers to write to the
+same logical destination identity. - Never overwrite an existing
+destination file as part of normal copying. - A file already present
+under the matching identity is considered present regardless of whether
+its extension matches the source extension.
+
+5.4 Copy operation - Copy is initiated by the Copy button. - Copy must
+scan first, then identify already-present files, then queue only files
+that need copying. - The number of simultaneously active copy workers
+must never exceed PARALLEL_COUNT. - The queue must be bounded; do not
+start one process/thread per source file. - A worker must handle one
+file at a time. - Different workers may copy different files
+concurrently. - No two workers may copy to the same
+relative-folder/filename-stem identity. - Each file must have an
+independent outcome and error detail. - A failed file must not prevent
+unrelated files from continuing. - The application must not claim that a
+file succeeded until the copy operation has completed and the
+destination has passed the required checks.
+
+5.5 Retry operation - ReAttempt (retry) must select only files currently
+marked Error. - Successful, already-present, or otherwise completed
+files must not be copied again by retry. - Retry must use the same
+bounded concurrency limit. - Retry must re-check the destination
+identity before copying, because a destination file may have appeared or
+been repaired since the original run. - Retry must not overwrite a
+pre-existing file. - Duplicate-source-stem ambiguity errors should
+remain blocked until the source collision is resolved; retrying them
+cannot safely choose a winner. - If a failed attempt left a partial
+destination file, the implementation may remove that partial file only
+when it can establish that the file was created by that failed attempt
+and that no pre-existing file was present. - Never delete or modify a
+destination file that existed before the attempt.
+
+5.6 Validate operation - Validate must check the destination state for
+the inventory. - Minimum validation: - The expected destination relative
+folder exists. - Exactly one file exists for the expected
+relative-folder/stem identity. - The destination file exists and has a
+non-zero length. - If the file was copied during the current run, the
+transfer operation must also have reported successful completion. - A
+pre-existing destination match may be accepted based on existence and
+non-zero size; it was not copied by this run, so there is no current-run
+transfer-completion callback to check. - Validation must not require
+byte-for-byte equality or matching checksums.
+
+===============================================================================
+6. APPLE PHOTO/VIDEO CONVERSION REQUIREMENTS
+===============================================================================
+
+The iPhone setting in use is: Settings > Photos > Transfer to Mac or
+PC > Automatic
+
+The user wants to preserve Apple’s automatic conversion behaviour where
+possible. For example, an iPhone HEIC photo may be delivered to Windows
+as a JPEG, or a video may be converted to a Windows-compatible format.
+
+Requirements and constraints: - Use Windows Shell’s copy mechanism
+rather than assuming direct filesystem access to the MTP source. - The
+agreed design uses the Windows Shell IFileOperation API, invoked from
+PowerShell through COM interop, because it offers per-item operation
+completion notifications through IFileOperationProgressSink. - Do not
+assume that IFileOperation will always trigger Apple’s automatic
+HEIC/HEVC conversion. This behaviour is device-, iOS-, Windows-, and
+Shell-provider-dependent and must be verified on the actual setup. -
+Direct Windows Portable Devices (WPD) access may bypass or behave
+differently from the Shell-mediated conversion path; do not switch to
+direct WPD copying without explicitly evaluating the conversion
+consequence. - Record and use the actual destination extension after
+copying. Do not assume that the destination extension equals the source
+extension. - Because conversion can change file bytes and format,
+checksums or strict source/destination byte equality are not valid
+success criteria. - The filename stem and relative folder are the stable
+identity used to locate the converted destination file.
+
+===============================================================================
+7. TECHNICAL ARCHITECTURE
+===============================================================================
+
+7.1 Overall design Use a single .HTA file with: - HTML for structure. -
+CSS for layout and presentation. - JavaScript for UI, configuration,
+polling, and chart rendering. - Embedded PowerShell source stored in a
+non-executable text element in the HTA. - PowerShell for inventory,
+queue orchestration, destination checks, retries, validation, and
+monitoring. - Windows Shell COM APIs for MTP enumeration and file
+copying.
+
+At runtime: - Extract the embedded PowerShell source to a working folder
+under the user’s temporary directory, e.g.: %TEMP%
+- Write task, result, inventory, state, and monitoring files in that
+folder. - Launch PowerShell processes as needed. - Keep the HTA as the
+single user-facing deliverable.
+
+7.2 Source enumeration - Use Shell.Application and the Shell namespace
+for “This PC” (namespace 17). - Find the “Apple iPhone” item and its
+“Internal Storage” child. - Enumerate recursively using Shell Folder /
+FolderItems objects. - Preserve relative paths while descending into
+child folders. - Obtain and retain the Shell item/path information
+needed by the copy API. - Do not assume the MTP location has a normal
+drive-letter path. - If Shell item parsing paths are not accepted by the
+copy API on a particular Windows/iPhone combination, report the
+limitation rather than silently falling back to an unsafe or
+semantically different copy method.
+
+7.3 Copy mechanism - Use the Windows IFileOperation COM interface. -
+Create source and destination Shell items using
+SHCreateItemFromParsingName where supported. - Submit one CopyItem
+operation per worker task. - Call PerformOperations and observe the
+operation result. - Implement IFileOperationProgressSink, including
+PostCopyItem, to receive per-item completion information and the actual
+resulting destination name where available. - Use Shell flags to
+suppress interactive confirmation and error dialogs and avoid prompting
+for folder creation; the application itself must report errors in its
+UI. - Do not use Folder.CopyHere() as the primary copy mechanism: it is
+asynchronous and does not provide a dependable per-file completion
+callback. - Do not use ordinary File.Copy for the iPhone MTP source.
+
+7.4 Worker process model - Use PowerShell worker processes, each running
+in STA mode as required by Shell COM operations. - Each worker handles
+one file-copy task. - A parent PowerShell process manages the queue and
+launches no more than PARALLEL_COUNT workers at a time. - Workers
+communicate their result to the parent through per-task result files in
+the temporary working directory. - The parent updates the shared
+inventory/state after each task. - Avoid an unbounded number of
+PowerShell jobs, threads, or processes. - Do not let multiple workers
+target the same logical destination identity. - Include a generous
+per-task timeout (the initial implementation used 90 minutes) and record
+timeout as an error. - Worker process isolation is intended to keep
+COM/STA operations independent and avoid a complicated shared
+COM-object/threading design.
+
+7.5 State and inter-process communication Use simple files in the
+temporary working directory for communication, such as: - Inventory
+JSON. - Current application state JSON. - One task JSON per worker
+task. - One result JSON per worker task. - Source and destination
+configuration text files. - Monitor stop/control file. Write JSON
+updates atomically using a temporary file followed by rename/move. The
+UI should tolerate brief file-read failures during polling and retry on
+the next poll rather than crashing.
+
+7.6 System monitoring - Collect performance samples approximately every
+2 seconds. - Retain the latest 300 samples (approximately 10 minutes). -
+Display: - CPU usage percentage. - Memory usage percentage. - Disk I/O
+activity percentage/proxy. - The initial disk metric is Windows
+performance counter “% Disk Time”; label it clearly as an activity/usage
+indicator or proxy, not as a precise throughput measurement. - Memory
+usage may be calculated from total physical memory and available
+physical memory. - The monitoring display must not interfere with the
+copy queue. - If performance counters are unavailable, report/handle
+that condition without crashing the transfer workflow.
+
+===============================================================================
+8. USER INTERFACE REQUIREMENTS
+===============================================================================
+
+8.1 Overall layout - The UI is a compact Windows HTA window. - The top
+section contains three small time-series charts: 1. CPU % 2. Memory % 3.
+Disk I/O activity % - Each chart should be compact and no more than 150
+pixels high. - Charts show approximately the last 10 minutes of
+samples. - Below the charts, show source/destination configuration and
+operation controls, followed by the file inventory table.
+
+8.2 Controls Provide these buttons: - Copy - Validate - ReAttempt
+
+Behaviour: - Copy scans the source and starts the initial copy
+workflow. - Validate validates destination results for the inventory. -
+ReAttempt retries only Error items. - Disable operation buttons while a
+conflicting operation is running. - Disable the parallel-count control
+while copying or retrying. - Show progress percentage in the active
+operation button caption (for example, “Copy (42%)” or an equivalent
+clear representation). - Progress must be based on completed/processed
+inventory items, not merely the number of workers launched. - Restore
+button captions and enabled states when the operation completes or
+fails.
+
+8.3 Inventory table Display one row per source file with these
+columns: - Serial number: fixed width approximately 50 px. - Source
+path: flexible width; show the relative or readable source path. -
+Status: fixed width approximately 80 px. - Additional error detail may
+be available through a tooltip/title or a secondary detail mechanism
+without making the table excessively wide.
+
+Table behaviour: - Sticky header while scrolling vertically. - Vertical
+scrolling for large inventories. - Source path text must not force the
+table wider; truncate with ellipsis. - Status values must include at
+least: - Good - Error - Additional internal statuses may be used when
+useful, such as Pending, Copying, Skipped/Already Present, or
+Validating, but final outcomes must be clearly distinguishable as Good
+or Error. - Error details must be accessible to the user, e.g. through a
+tooltip or selected-row detail. - The table must remain usable for large
+file inventories.
+
+===============================================================================
+9. STATUS, ERROR HANDLING, AND DATA SAFETY
+===============================================================================
+
+9.1 Success A file may be marked Good only when: - The Shell copy
+operation completed successfully, and - The destination file was
+identified, and - The destination file exists and has non-zero length.
+
+For a file already present before the run: - It may be marked
+Good/Already Present if exactly one matching destination identity exists
+and its size is non-zero.
+
+9.2 Failure Mark the individual file Error when: - Source enumeration or
+source item resolution fails for that item. - The Shell copy operation
+fails. - The worker times out. - The operation reports success but no
+valid destination can be identified. - The destination file is missing
+or zero length. - A source or destination same-stem ambiguity prevents a
+safe copy. - A required folder cannot be created. - The device
+disconnects or becomes unavailable during the operation.
+
+Record a useful error message for each failed item. One item’s failure
+must not terminate the entire queue unless the source device is no
+longer usable or a global fatal error occurs.
+
+9.3 Avoiding data loss and duplicates - Never overwrite an existing
+destination file. - Never delete a destination file that existed before
+a copy attempt. - Only remove a partial destination created by the
+current failed attempt when the implementation can prove it did not
+exist before that attempt. - Re-check destination identity before every
+initial copy and every retry. - Serialize or otherwise prevent
+conflicting writes to the same logical destination identity. - Do not
+treat a file as successful solely because a process exited with code
+zero; confirm the operation callback/result and destination state. - Do
+not use checksum equality as a requirement because Apple conversion may
+change the file contents and format.
+
+9.4 Disconnect and recovery - A source disconnect during scanning must
+stop the workflow before copying. - A disconnect during copying should
+result in affected worker tasks being marked Error; independent tasks
+may continue only if the source remains usable. - After reconnecting the
+phone, the user should be able to run ReAttempt for failed items. - A
+new Copy scan may be used to refresh the inventory if the source
+contents have changed.
+
+===============================================================================
+10. PERFORMANCE AND RESOURCE REQUIREMENTS
+===============================================================================
+
+-   Concurrency is user-configurable but strictly bounded.
+-   Do not assume the highest concurrency value is best for MTP/iPhone
+    transfers.
+-   Initial real-device testing must use PARALLEL_COUNT = 1.
+-   After successful testing, increase gradually (for example 2, then 4,
+    then 8) and observe reliability and throughput.
+-   The originally discussed default/configuration value was 100; this
+    is a configurable ceiling, not a recommendation for initial use.
+-   Keep worker processes independent and short-lived, one task per
+    worker.
+-   Do not create a thread/process for every file in advance.
+-   Avoid simultaneous writes to the same destination identity.
+-   Monitoring should be lightweight and must not materially reduce copy
+    throughput.
+-   The application should remain responsive while workers are active.
+
+===============================================================================
+11. ACCEPTANCE TESTS
+===============================================================================
+
+A. Source discovery 1. Connect and unlock the iPhone. 2. Confirm it
+appears as Apple iPhone under This PC. 3. Run Copy. 4. Confirm the
+utility finds Internal Storage and recursively lists files. 5. Confirm
+no copy starts until the scan completes. 6. Disconnect or make the
+device unavailable during scan; confirm the utility reports the error
+and does not copy a partial inventory.
+
+B. Folder preservation 1. Use files in multiple nested folders,
+including a DCIM\100APPLE-style path. 2. Confirm destination relative
+folders match source relative folders.
+
+C. Duplicate identity and conversion 1. Put a destination file with the
+same relative folder and stem but a different extension, e.g. source
+IMG_0001.HEIC and destination IMG_0001.JPG. 2. Confirm it is treated as
+already present and is not copied again. 3. Confirm a same-stem file in
+a different folder does not count as a match. 4. Confirm multiple
+destination matches or multiple source files with the same identity are
+flagged rather than overwritten or raced.
+
+D. Copy and concurrency 1. Start with PARALLEL_COUNT = 1 and a small
+sample of 5-10 photos and 2-3 videos, including at least one large
+video. 2. Confirm every file receives an individual status. 3. Confirm
+the active worker count never exceeds the configured limit. 4. Confirm a
+failed file does not prevent unrelated files from completing. 5. Confirm
+the UI remains responsive and progress updates.
+
+E. Apple automatic conversion 1. Ensure iPhone is set to: Settings >
+Photos > Transfer to Mac or PC > Automatic. 2. Copy a small test set
+containing HEIC photos and HEVC videos. 3. Observe whether Windows Shell
+IFileOperation causes Apple’s automatic conversion on this
+device/Windows configuration. 4. Confirm the resulting destination stem
+and relative folder are preserved, even if the extension changes. 5. Do
+not declare this requirement verified until tested on the actual device.
+
+F. Retry 1. Cause or simulate a copy failure for one or more files. 2.
+Confirm only Error items are retried. 3. Confirm Good and
+already-present items are not recopied. 4. Confirm retry does not
+overwrite an existing destination. 5. Confirm a safely identified
+partial file from the failed attempt is handled without deleting any
+pre-existing destination data.
+
+G. Validation 1. Confirm a missing or zero-byte destination file is
+Error. 2. Confirm a non-zero destination file with a matching stem and
+folder is accepted even if its extension differs. 3. Confirm files
+copied in the current run also require successful transfer completion to
+pass validation. 4. Confirm checksum mismatch is not used as a failure
+criterion.
+
+H. UI and monitoring 1. Confirm three charts are visible and each is at
+most 150 px high. 2. Confirm approximately 10 minutes of samples are
+retained. 3. Confirm the table header remains sticky while scrolling. 4.
+Confirm serial and status columns remain approximately 50 px and 80 px.
+5. Confirm long source paths are ellipsized. 6. Confirm progress appears
+in the active button caption. 7. Confirm parallel count and conflicting
+controls are disabled while running. 8. Confirm error details are
+accessible.
+
+===============================================================================
+12. KNOWN TECHNICAL RISKS AND EXPLICIT LIMITATIONS
+===============================================================================
+
+These are important design constraints, not optional implementation
+details:
+
+1.  MTP is not a normal filesystem. Shell FolderItem.Path may not always
+    be a parsing path accepted by SHCreateItemFromParsingName. This must
+    be tested on the target Windows/iPhone combination. If it fails,
+    investigate a correct Shell-item-based resolution approach rather
+    than assuming a drive path exists.
+
+2.  IFileOperation COM interop is complex. The PowerShell Add-Type
+    declarations for IFileOperation, IShellItem,
+    IFileOperationProgressSink, and the callback implementation must use
+    correct COM GUIDs, method order, signatures, and marshaling. A
+    mismatch can cause compile errors, COM failures, or crashes.
+
+3.  Apple Automatic conversion is not guaranteed. Using IFileOperation
+    is intended to retain the Windows Shell-mediated path, but the
+    actual conversion behaviour must be verified on the user’s hardware.
+    Direct WPD access may change conversion behaviour.
+
+4.  No checksum equality. Converted output may have different bytes and
+    format. Validate by successful operation completion, destination
+    existence, non-zero size, and matching relative-folder/stem
+    identity.
+
+5.  Hardware testing is mandatory. The initial HTA implementation was
+    generated but not executed against a real Windows 10 + iPhone setup.
+    It must be treated as an implementation draft until the acceptance
+    tests pass.
+
+6.  Concurrency is empirical. A high worker count may overload or
+    destabilize the iPhone/MTP connection. Start at one worker and
+    increase gradually.
+
+7.  HTA lifecycle. Closing the HTA must stop its monitoring activity
+    cleanly. The implementation should also define and test what happens
+    to active PowerShell workers when the window closes. Do not leave
+    orphaned processes unintentionally.
+
+===============================================================================
+13. IMPLEMENTATION REFERENCE DETAILS
+===============================================================================
+
+The first implementation discussed used the following technical choices.
+These details should be retained when recreating the same design unless
+a deliberate, documented change is made:
+
+-   HTA with IE=9 compatibility mode.
+-   Shell.Application namespace 17 for This PC.
+-   Recursive Shell FolderItems enumeration.
+-   PowerShell script extracted to: %TEMP%.ps1
+-   PowerShell worker processes launched in STA mode.
+-   C# COM interop declarations compiled at runtime with PowerShell
+    Add-Type.
+-   IFileOperation GUID: 3AD05575-8857-4850-9277-11B85BDB8E09
+-   IShellItem GUID: 43826D1E-E718-42EE-BC55-A1E261C37BFE
+-   IFileOperationProgressSink GUID used by the initial implementation:
+    04B0F1A7-9490-44BC-96E1-4296A31252E2 Verify the interface
+    declaration and all COM signatures against the Windows SDK before
+    relying on this value in a recreated implementation.
+-   Use IFileOperation CopyItem + PerformOperations and a progress
+    sink’s PostCopyItem callback.
+-   Use per-task JSON/result files and a parent-managed bounded worker
+    queue.
+-   Initial worker timeout: 90 minutes.
+-   Performance sampling: every 2 seconds, retain 300 samples.
+-   Disk activity display: % Disk Time performance counter as a proxy.
+-   State and inventory exchanged between HTA and PowerShell through
+    JSON/text files in the temporary working directory.
+
+The initial HTA used these example configuration values: SOURCE_FOLDER =
+“This PC\Apple iPhone\Internal Storage”; DESTINATION_FOLDER =
+“D:\Padmakumar\PhotosAndVideos”; PARALLEL_COUNT = 100;
+
+For first hardware tests, change PARALLEL_COUNT to 1.
+
+===============================================================================
+14. OUT OF SCOPE / NOT PROMISED
+===============================================================================
+
+-   Guaranteeing that a faulty cable, iPhone, USB port, or MTP provider
+    will never disconnect.
+-   Guaranteeing Apple’s Automatic conversion until confirmed on the
+    target device.
+-   Byte-for-byte or checksum equality between iPhone source and
+    destination.
+-   Editing, deleting, organizing, or renaming source files on the
+    iPhone.
+-   Deleting pre-existing destination files.
+-   Cloud upload or network transfer.
+-   A Windows service or continuously running background application.
+-   A native compiled EXE; the requested deliverable is an HTA file.
+
+===============================================================================
+15. DEFINITION OF DONE
+===============================================================================
+
+The utility is complete when: - The single HTA can be run on the target
+Windows 10 system. - It reliably discovers and recursively inventories
+the connected iPhone’s Internal Storage. - It copies files through the
+agreed Shell/IFileOperation approach using a bounded PowerShell worker
+queue. - It preserves relative folders and the filename-stem identity
+rule. - It does not overwrite or duplicate existing destination
+identities. - It reports per-file Good/Error outcomes and useful error
+details. - It supports validation and retry of failed items. - It
+displays the required progress, table, and three monitoring charts. - It
+passes the acceptance tests, including real-device testing of large
+videos, disconnect/retry behaviour, and Apple’s Automatic conversion. -
+Any limitation discovered during real-device testing is documented and
+addressed without silently weakening the data-safety requirements.
