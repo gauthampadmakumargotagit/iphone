@@ -1,0 +1,40 @@
+Individual component test for listing all files from iphone succeeded:
+These are the results for analysis:
+1753 files | 31 folders | 0 errors | 72.1 seconds
+[10:47:11 AM] Source configured as: This PC\Apple iPhone\Internal Storage\r\n
+[10:47:11 AM] Connected to This PC.\r\n
+[10:47:11 AM] Found Apple iPhone.\r\n
+[10:47:11 AM] Found Internal Storage. Starting recursive enumeration.\r\n
+[10:48:23 AM] Scan finished:
+1753 files | 31 folders | 0 errors | 72.1 seconds\r\n
+
+Pasting first 3 rows and last 3 rows:
+
+#	Type	Relative path under Internal Storage
+
+1	Folder	202409__
+
+2	File	202409__\IMG_8478.MOV
+3	File	202409__\IMG_1827.JPG
+1782	File	202604__\IMG_9979.JPG
+1783	File	202604__\IMG_9976.MOV
+1784	File	202604__\IMG_9976.JPG
+
+What we have established
+
+We can now consider these parts of the application proven on your machine:
+
+- Shell.Application can access the iPhone.
+
+- Shell namespace 17 correctly identifies This PC.
+
+- We can locate Apple iPhone and Internal Storage by their displayed names.
+
+- Recursive enumeration works.
+
+- Nested folder paths are preserved correctly in the relative paths.
+
+- The table can display a reasonably large inventory.
+
+
+This is a significant milestone.
