@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<hta:application id="app"
+    applicationname="Phone Media Transfer V3"
+    border="thin"
+    caption="yes"
+    showintaskbar="yes"
+    singleinstance="yes"
+    sysmenu="yes"
+    maximizebutton="yes"
+    minimizebutton="yes"
+    scroll="no" />
+<title>Phone Media Transfer V3</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font: 12px Segoe UI, Tahoma, Arial;
+    color: #222;
+    background: #f4f6f8;
+    overflow: hidden;
+}
+#top {
+    padding: 9px;
+}
+#config {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #fff;
+    border: 1px solid #ccd3dc;
+}
+#config td {
+    padding: 6px;
+}
+.label {
+    width: 125px;
+    color: #444;
+    font-weight: bold;
+}
+.pathInput, #parallelInput {
+    box-sizing: border-box;
+    width: 100%;
+    height: 24px;
+    border: 1px solid #b8c0ca;
+    background: #fff;
+    padding: 2px 6px;
+    font: 12px Segoe UI, Tahoma, Arial;
+}
+#parallelCell {
+    width: 140px;
+}
+#toolbar {
+    margin-top: 8px;
+    border: 1px solid #ccd3dc;
+    background: #fff;
+    padding: 6px;
+}
+button {
+    min-width: 90px;
+    height: 28px;
+    margin-right: 6px;
+    font: 12px Segoe UI, Tahoma, Arial;
+}
+#resetBtn {
+    float: right;
+    margin-right: 0;
+}
+#status {
+    display: inline-block;
+    margin-left: 8px;
+    color: #444;
+    font-weight: bold;
+}
+#tableWrap {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    top: 138px;
+    bottom: 9px;
+    border: 1px solid #c4ccd6;
+    background: #fff;
+    overflow: auto;
+}
+#results {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+#results th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #e8edf4;
+    border-bottom: 1px solid #b9c2ce;
+    text-align: left;
+    padding: 5px;
+    font-weight: bold;
+}
+#results td {
+    border-bottom: 1px solid #edf1f4;
+    padding: 4px 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.colSerial {
+    width: 55px;
+}
+.colStatus {
+    width: 90px;
+}
+.colMessage {
+    width: 280px;
+}
+</style>
+<script language="javascript" type="text/javascript">
+// ================= UI-ONLY CONFIGURATION =================
+var SOURCE_FOLDER = "This PC\\Apple iPhone\\Internal Storage";
+var DESTINATION_FOLDER = "D:\\Padmakumar\\PhotosAndVideos";
+var PARALLEL_COUNT = 1;
+// =========================================================
+
+function setStatus(text) {
+    document.getElementById("status").innerText = text;
+}
+
+function init() {
+    document.getElementById("sourceInput").value = SOURCE_FOLDER;
+    document.getElementById("destinationInput").value = DESTINATION_FOLDER;
+    document.getElementById("parallelInput").value = PARALLEL_COUNT;
+    setStatus("Ready");
+}
+
+window.onload = init;
+
+function onActionClickCopy(){
+    var relativeFileNames = [];
+    var body = document.getElementById("rows");
+    if (!body) {
+        setStatus("Rows container not found.");
+        return relativeFileNames;
+    }
+
+    var trList = body.getElementsByTagName("tr");
+    for (var i = 0; i < trList.length; i++) {
+        var tdList = trList[i].getElementsByTagName("td");
+        if (tdList.length < 2) { continue; }
+
+        var relativePath = tdList[1].innerText || tdList[1].textContent || "";
+        relativePath = relativePath.replace(/^\s+|\s+$/g, "");
+        if (relativePath) {
+            relativeFileNames.push(relativePath);
+        }
+    }
+    window.relativeFileNames = relativeFileNames;
+    setStatus("Collected " + relativeFileNames.length + " relative file name(s).");
+}
+
+
+
+</script>
+</head>
+<body>
+<div id="top">
+    <table id="config">
+        <tr>
+            <td class="label">Source</td>
+            <td><input id="sourceInput" class="pathInput" readonly="readonly" /></td>
+            <td id="parallelCell" rowspan="2">
+                <div style="font-weight:bold;color:#444;margin-bottom:3px;">Parallel</div>
+                <input id="parallelInput" type="text" />
+                <div style="margin-top:4px;color:#666;">1 to 100</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="label">Destination</td>
+            <td><input id="destinationInput" class="pathInput" readonly="readonly" /></td>
+        </tr>
+    </table>
+
+    <div id="toolbar">
+        <button id="copyBtn" onclick="onActionClickCopy()">Copy</button>
+        <button id="analyseBtn" onclick="onActionClickAnalyse()">Analyse</button>
+        <button id="retryBtn" onclick="onActionClickRetry()">Retry</button>
+        <button id="resetBtn" onclick="onActionClickResetALL()">Reset-All</button>
+        <span id="status">Ready</span>
+    </div>
+</div>
+
+<div id="tableWrap">
+    <table id="results">
+        <thead>
+            <tr>
+                <th class="colSerial">S.No</th>
+                <th>Relative Path (with extension)</th>
+                <th class="colStatus">Status</th>
+                <th class="colMessage">Message</th>
+            </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+    </table>
+</div>
+</body>
+</html>
