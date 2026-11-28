@@ -648,6 +648,9 @@ function Write-ThreadMessage {
     $payload = [pscustomobject]@{
         serial = $serial
         relativePath = [string]$Row.relativePath
+        relativeDir = [string]$Row.relativeDir
+        fileName = [string]$Row.fileName
+        key = [string]$Row.key
         status = [string]$Row.status
         message = [string]$Row.message
         destinationPath = [string]$Row.destinationPath
@@ -656,6 +659,108 @@ function Write-ThreadMessage {
     }
 
     Write-JsonAtomic -Path (Get-ThreadMessagePath -Serial $serial) -Object $payload
+}
+
+function Normalize-RowForOperations {
+    param($Row)
+
+    if ($null -eq $Row) { return $null }
+
+    [int]$serial = 0
+    if (-not [int]::TryParse([string]$Row.serial, [ref]$serial) -or $serial -le 0) {
+        $serial = 0
+    }
+
+    $relativePath = [string]$Row.relativePath
+    $relativeDir = [string]$Row.relativeDir
+    $fileName = [string]$Row.fileName
+
+    if ([string]::IsNullOrWhiteSpace($fileName) -and -not [string]::IsNullOrWhiteSpace($relativePath)) {
+        $fileName = [IO.Path]::GetFileName($relativePath)
+    }
+
+    if ([string]::IsNullOrWhiteSpace($relativeDir) -and -not [string]::IsNullOrWhiteSpace($relativePath)) {
+        $tmpDir = Split-Path -Path $relativePath -Parent
+        if ($tmpDir -and $tmpDir -ne '.') {
+            $relativeDir = [string]$tmpDir
+        } else {
+            $relativeDir = ''
+        }
+    }
+
+    if ([string]::IsNullOrWhiteSpace($relativePath) -and -not [string]::IsNullOrWhiteSpace($fileName)) {
+        if ([string]::IsNullOrWhiteSpace($relativeDir)) {
+            $relativePath = $fileName
+        } else {
+            $relativePath = "$relativeDir\\$fileName"
+        }
+    }
+
+    $key = [string]$Row.key
+    if ([string]::IsNullOrWhiteSpace($key) -and -not [string]::IsNullOrWhiteSpace($relativePath)) {
+        $key = $relativePath.ToLowerInvariant()
+    }
+
+    [int]$attemptCount = 0
+    [void][int]::TryParse([string]$Row.attemptCount, [ref]$attemptCount)
+
+    return [pscustomobject]@{
+        serial = $serial
+        relativePath = $relativePath
+        relativeDir = $relativeDir
+        fileName = $fileName
+        key = $key
+        status = [string]$Row.status
+        message = [string]$Row.message
+        destinationPath = [string]$Row.destinationPath
+        attemptCount = $attemptCount
+        lastUpdatedUtc = [string]$Row.lastUpdatedUtc
+    }
+}
+
+function Read-RowsFromThreadMessages {
+    Ensure-ThreadMessageDirectory
+    $list = New-Object System.Collections.ArrayList
+
+    $messageFiles = Get-ChildItem -LiteralPath $threadMessageDir -Filter '*.json' -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '^\d+\.json$' }
+
+    foreach ($msgFile in $messageFiles) {
+        $msg = $null
+        try {
+            $msg = Read-Json -Path $msgFile.FullName
+        }
+        catch {
+            $msg = $null
+        }
+
+        if ($null -eq $msg) {
+            continue
+        }
+
+        $normalized = Normalize-RowForOperations -Row $msg
+        if ($null -eq $normalized) {
+            continue
+        }
+
+        if ([string]::IsNullOrWhiteSpace($normalized.relativePath)) {
+            continue
+        }
+
+        [void]$list.Add($normalized)
+    }
+
+    $rows = @($list | Sort-Object serial)
+    return @($rows)
+}
+
+function Publish-RowsToThreadMessages {
+    param([object[]]$Rows)
+
+    if ($null -eq $Rows -or $Rows.Count -eq 0) { return }
+    foreach ($row in $Rows) {
+        Write-ThreadMessage -Row $row
+    }
 }
 
 function Apply-ThreadMessagesToRows {
@@ -694,6 +799,9 @@ function Apply-ThreadMessagesToRows {
         }
 
         if ($msg.PSObject.Properties['relativePath']) { $row.relativePath = [string]$msg.relativePath }
+        if ($msg.PSObject.Properties['relativeDir']) { $row.relativeDir = [string]$msg.relativeDir }
+        if ($msg.PSObject.Properties['fileName']) { $row.fileName = [string]$msg.fileName }
+        if ($msg.PSObject.Properties['key']) { $row.key = [string]$msg.key }
         if ($msg.PSObject.Properties['status']) { $row.status = [string]$msg.status }
         if ($msg.PSObject.Properties['message']) { $row.message = [string]$msg.message }
         if ($msg.PSObject.Properties['destinationPath']) { $row.destinationPath = [string]$msg.destinationPath }
@@ -731,7 +839,16 @@ function Set-State {
 
 function Save-Inventory {
     param([object[]]$Rows)
-    Write-JsonAtomic -Path $inventoryPath -Object $Rows
+    try {
+        Write-JsonAtomic -Path $inventoryPath -Object $Rows
+        return $true
+    }
+    catch {
+        if (Test-IsFileLockException -Exception $_.Exception) {
+            return $false
+        }
+        throw
+    }
 }
 
 function Read-Inventory {
@@ -1440,6 +1557,7 @@ function Run-CopyAction {
     Set-State -ActionName 'Copy' -Phase 'Scanning' -Percent 0 -Message 'Scanning source...' -Running $true
 
     $rows = Get-InventoryRows -SourceRootName $SourceRootName -StorageName $StorageName
+    Publish-RowsToThreadMessages -Rows $rows
     Save-Inventory -Rows $rows
 
     Set-State -ActionName 'Copy' -Phase 'CreateSubfolders' -Percent 0 -Message 'Create subfolders...' -Running $true
@@ -1457,6 +1575,9 @@ function Run-AnalyseAction {
     param([string]$DestinationRoot)
 
     $rows = Read-Inventory
+    if ($rows.Count -eq 0) {
+        $rows = Read-RowsFromThreadMessages
+    }
     $rows = Apply-ThreadMessagesToRows -Rows $rows
     if ($rows.Count -eq 0) {
         Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent 100 -Message 'Analyzing... 100%' -Running $false
@@ -1513,6 +1634,9 @@ function Run-RetryAction {
     )
 
     $rows = Read-Inventory
+    if ($rows.Count -eq 0) {
+        $rows = Read-RowsFromThreadMessages
+    }
     $rows = Apply-ThreadMessagesToRows -Rows $rows
     if ($rows.Count -eq 0) {
         Set-State -ActionName 'Retry' -Phase 'Retrying' -Percent 100 -Message 'Reattempt copy... 100%' -Running $false
@@ -1581,6 +1705,9 @@ try {
         $result = [pscustomobject]@{
             serial = $taskSerial
             relativePath = [string]$task.relativePath
+            relativeDir = [string]$task.relativeDir
+            fileName = [string]$task.fileName
+            key = [string]$task.key
             ok = [bool]$copyResult.ok
             status = [string]$copyResult.status
             message = [string]$copyResult.message
