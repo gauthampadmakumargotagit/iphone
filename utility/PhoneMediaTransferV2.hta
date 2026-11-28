@@ -151,6 +151,7 @@ var isBusy = false;
 var lastStateText = "";
 var lastInventoryText = "";
 var rowsBySerial = {};
+var messageFileStamp = {};
 
 function byId(id) { return document.getElementById(id); }
 
@@ -185,7 +186,17 @@ function setStatus(text) {
 
 function resetRowsCache() {
     rowsBySerial = {};
+    messageFileStamp = {};
     renderRows([]);
+}
+
+function hasRowsCache() {
+    for (var k in rowsBySerial) {
+        if (rowsBySerial.hasOwnProperty(k)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function getSerialValue(row, fallback) {
@@ -266,16 +277,28 @@ function applyThreadMessages() {
             var name = String(file.Name || "");
             if (!/^\d+\.json$/i.test(name)) { continue; }
 
+            var stamp = "";
+            try {
+                stamp = String(file.DateLastModified || "");
+            } catch (eStamp) {
+                stamp = "";
+            }
+            if (stamp && messageFileStamp[name] === stamp) { continue; }
+
             var text = readTextUnicode(file.Path);
             if (!text) { continue; }
 
             try {
                 var row = JSON.parse(text);
+                if (stamp) { messageFileStamp[name] = stamp; }
                 if (upsertRow(row, 0)) {
                     changed = true;
                 }
             } catch (e1) {
                 // Ignore transient parse errors while writer is swapping files.
+                if (messageFileStamp[name]) {
+                    delete messageFileStamp[name];
+                }
             }
         }
     } catch (e2) {
@@ -405,18 +428,21 @@ function poll() {
         }
     }
 
-    var inventoryText = readTextUnicode(inventoryPath);
-    if (inventoryText && inventoryText !== lastInventoryText) {
-        lastInventoryText = inventoryText;
-        try {
-            var rows = JSON.parse(inventoryText);
-            replaceRowsFromInventory(rows);
-        } catch (e2) {
-            setStatus("Inventory parse error: " + e2.message);
+    applyThreadMessages();
+
+    var shouldReadInventory = (!isBusy) || (!hasRowsCache());
+    if (shouldReadInventory) {
+        var inventoryText = readTextUnicode(inventoryPath);
+        if (inventoryText && inventoryText !== lastInventoryText) {
+            lastInventoryText = inventoryText;
+            try {
+                var rows = JSON.parse(inventoryText);
+                replaceRowsFromInventory(rows);
+            } catch (e2) {
+                setStatus("Inventory parse error: " + e2.message);
+            }
         }
     }
-
-    applyThreadMessages();
 }
 
 function init() {
@@ -462,7 +488,7 @@ function init() {
     setBusyUI(false);
     setStatus("Ready");
 
-    pollHandle = window.setInterval(poll, 2000);
+    pollHandle = window.setInterval(poll, 750);
     poll();
 }
 
@@ -1462,6 +1488,7 @@ function Run-ParallelCopy {
     $next = 0
     $done = 0
     $workerId = 0
+    $lastStateUpdate = Get-Date
 
     Set-State -ActionName $ActionName -Phase $Phase -Percent 0 -Message ($LabelPrefix + ' 0%') -Running $true
 
@@ -1535,7 +1562,11 @@ function Run-ParallelCopy {
                 $done++
                 $percent = [math]::Floor(($done * 100) / [math]::Max(1, $total))
 
-                Set-State -ActionName $ActionName -Phase $Phase -Percent $percent -Message ($LabelPrefix + ' ' + $percent + '%') -Running $true
+                $shouldUpdateState = ($done -eq $total) -or (($done % 5) -eq 0) -or (((Get-Date) - $lastStateUpdate).TotalSeconds -ge 1)
+                if ($shouldUpdateState) {
+                    Set-State -ActionName $ActionName -Phase $Phase -Percent $percent -Message ($LabelPrefix + ' ' + $percent + '%') -Running $true
+                    $lastStateUpdate = Get-Date
+                }
 
                 [void]$active.RemoveAt($j)
             }
