@@ -112,6 +112,15 @@ interface IFileOperation {
 static class Native {
     [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
     public static extern int SHCreateItemFromParsingName(string path, IntPtr bind, ref Guid iid, out IShellItem item);
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
+    public static extern int SHParseDisplayName(string name, IntPtr bindCtx, out IntPtr pidl, uint sfgaoIn, out uint sfgaoOut);
+
+    [DllImport("shell32.dll", PreserveSig = true)]
+    public static extern int SHCreateItemFromIDList(IntPtr pidl, ref Guid iid, out IShellItem item);
+
+    [DllImport("ole32.dll", PreserveSig = false)]
+    public static extern void CoTaskMemFree(IntPtr pv);
 }
 
 public static class IFileOpDiag {
@@ -163,6 +172,53 @@ public static class IFileOpDiag {
 
         return "SRC_HR=" + srcHr + ";DST_HR=" + dstHr + ";COPY_Q_HR=" + qHr + ";PERFORM_HR=" + pHr + ";ABORTED=" + aborted + ";COPY_NULL_Q_HR=" + qNullHr + ";PERFORM_NULL_HR=" + pNullHr + ";ABORTED_NULL=" + abortedNull;
     }
+
+    public static string RunWithDisplay(string sourceDisplayPath, string destinationFolder, string destinationName) {
+        Guid iid = new Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE");
+        IntPtr pidl;
+        uint attrs;
+        int parseHr = Native.SHParseDisplayName(sourceDisplayPath, IntPtr.Zero, out pidl, 0, out attrs);
+        int srcHr = 0;
+        int dstHr = 0;
+        int qHr = 0;
+        int pHr = 0;
+        bool aborted = false;
+        IShellItem src;
+        IShellItem dst;
+
+        if (parseHr != 0) {
+            return "PARSE_HR=" + parseHr + ";SRC_HR=0;DST_HR=0;COPY_Q_HR=0;PERFORM_HR=0;ABORTED=False";
+        }
+
+        try {
+            srcHr = Native.SHCreateItemFromIDList(pidl, ref iid, out src);
+        }
+        finally {
+            Native.CoTaskMemFree(pidl);
+        }
+
+        dstHr = Native.SHCreateItemFromParsingName(destinationFolder, IntPtr.Zero, ref iid, out dst);
+
+        if (srcHr == 0 && dstHr == 0) {
+            IFileOperation op = null;
+            try {
+                op = (IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("3AD05575-8857-4850-9277-11B85BDB8E09")));
+                op.SetOperationFlags(0x10 | 0x4 | 0x400 | 0x200);
+                qHr = op.CopyItem(src, dst, destinationName, IntPtr.Zero);
+                if (qHr == 0) {
+                    pHr = op.PerformOperations();
+                    op.GetAnyOperationsAborted(out aborted);
+                }
+            }
+            finally {
+                if (op != null) Marshal.ReleaseComObject(op);
+                Marshal.ReleaseComObject(src);
+                Marshal.ReleaseComObject(dst);
+            }
+        }
+
+        return "PARSE_HR=" + parseHr + ";SRC_HR=" + srcHr + ";DST_HR=" + dstHr + ";COPY_Q_HR=" + qHr + ";PERFORM_HR=" + pHr + ";ABORTED=" + aborted;
+    }
 }
 '@
 
@@ -171,16 +227,18 @@ if (-not ('IFileOpDiag' -as [type])) {
 }
 
 $diag = [IFileOpDiag]::Run($sourcePath, $destinationFolder, $destinationName)
+$diagDisplay = [IFileOpDiag]::RunWithDisplay($sourceDisplayPath, $destinationFolder, $destinationName)
 
 Write-Output ('SOURCE_DISPLAY_PATH=' + $sourceDisplayPath)
 Write-Output ('SOURCE_PATH=' + $sourcePath)
 Write-Output ('DESTINATION_FOLDER=' + $destinationFolder)
 Write-Output ('DESTINATION_NAME=' + $destinationName)
 Write-Output ('DIAG=' + $diag)
+Write-Output ('DIAG_DISPLAY=' + $diagDisplay)
 Write-Output ('SCRIPT=' + $psScript)
-Write-Output ('COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -STA -File "' + $psScript + '" -SourcePath "' + $sourcePath + '" -DestinationFolder "' + $destinationFolder + '" -DestinationName "' + $destinationName + '"')
+Write-Output ('COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -STA -File "' + $psScript + '" -SourcePath "' + $sourcePath + '" -SourceDisplayPath "' + $sourceDisplayPath + '" -DestinationFolder "' + $destinationFolder + '" -DestinationName "' + $destinationName + '"')
 
-& powershell -NoProfile -ExecutionPolicy Bypass -STA -File $psScript -SourcePath $sourcePath -DestinationFolder $destinationFolder -DestinationName $destinationName
+& powershell -NoProfile -ExecutionPolicy Bypass -STA -File $psScript -SourcePath $sourcePath -SourceDisplayPath $sourceDisplayPath -DestinationFolder $destinationFolder -DestinationName $destinationName
 $exitCode = $LASTEXITCODE
 
 Write-Output ('EXIT_CODE=' + $exitCode)

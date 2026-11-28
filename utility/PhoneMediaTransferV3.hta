@@ -243,11 +243,12 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
     window.setTimeout(function(){
         var row = arrayRows.splice(0, 1)[0];
         var relativePath = row.cells[1].innerText;
+        var sourceDisplayPath = document.getElementById("sourceInput").value.replace(/\\+$/, "") + "\\" + relativePath;
         var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
         var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
         var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
         var destinationName = relativePath.substring(relativePath.lastIndexOf("\\") + 1);
-        var errorText = sourceItem ? copyOneFileUsingIFileOp(String(sourceItem.Path), destinationFolderPath, destinationName, fso) : "Source item not found";
+        var errorText = sourceItem ? copyOneFileUsingIFileOp(String(sourceItem.Path), sourceDisplayPath, destinationFolderPath, destinationName, fso) : "Source item not found";
         updateRowCopyResult(row, destinationFilePath, errorText, fso);
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
@@ -256,11 +257,11 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
     }, 500);
 }
 
-function copyOneFileUsingIFileOp(sourceParsingPath, destinationFolderPath, destinationName, fso){
+function copyOneFileUsingIFileOp(sourceParsingPath, sourceDisplayPath, destinationFolderPath, destinationName, fso){
     try {
         var scriptPath = ensureIFileOpScriptPath(fso);
         var wsh = new ActiveXObject("WScript.Shell");
-        var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -STA -File \"" + scriptPath + "\" -SourcePath \"" + String(sourceParsingPath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\"";
+        var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -STA -File \"" + scriptPath + "\" -SourcePath \"" + String(sourceParsingPath).replace(/\"/g, "\"\"") + "\" -SourceDisplayPath \"" + String(sourceDisplayPath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\"";
         var exec = wsh.Exec(cmd);
         while (exec.Status === 0) {}
         if (exec.ExitCode !== 0) {
@@ -308,7 +309,7 @@ function ensureIFileOpScriptPath(fso){
     var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
     var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp.ps1";
     var ps = [
-            "param([string]$SourcePath,[string]$DestinationFolder,[string]$DestinationName)",
+            "param([string]$SourcePath,[string]$SourceDisplayPath,[string]$DestinationFolder,[string]$DestinationName)",
             "$ErrorActionPreference='Stop'",
             "$code=@'",
             "using System;",
@@ -327,11 +328,14 @@ function ensureIFileOpScriptPath(fso){
             "}",
             "static class Native {",
             "[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHCreateItemFromParsingName(string path,IntPtr bind,ref Guid iid,out IShellItem item);",
+            "[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHParseDisplayName(string name,IntPtr bindCtx,out IntPtr pidl,uint sfgaoIn,out uint sfgaoOut);",
+            "[DllImport(\"shell32.dll\",PreserveSig=true)] public static extern int SHCreateItemFromIDList(IntPtr pidl,ref Guid iid,out IShellItem item);",
+            "[DllImport(\"ole32.dll\",PreserveSig=false)] public static extern void CoTaskMemFree(IntPtr pv);",
             "}",
             "public static class PhoneFileOperation {",
-            "public static int Copy(string sourceParsingName,string destinationFolder,string destinationName){",
+            "public static int Copy(string sourceParsingName,string sourceDisplayPath,string destinationFolder,string destinationName){",
             "Guid iid=new Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"); IShellItem src=null,dst=null;",
-            "int srcHr=Native.SHCreateItemFromParsingName(sourceParsingName,IntPtr.Zero,ref iid,out src); if(srcHr!=0) return srcHr;",
+            "int srcHr=CreateSourceItem(sourceParsingName,sourceDisplayPath,ref iid,out src); if(srcHr!=0) return srcHr;",
             "int dstHr=Native.SHCreateItemFromParsingName(destinationFolder,IntPtr.Zero,ref iid,out dst); if(dstHr!=0) return dstHr;",
             "try{",
             "int hr=CopyCore(src,dst,destinationName);",
@@ -342,6 +346,23 @@ function ensureIFileOpScriptPath(fso){
             "} finally {",
             "if(src!=null) Marshal.ReleaseComObject(src); if(dst!=null) Marshal.ReleaseComObject(dst);",
             "}",
+            "}",
+            "static int CreateSourceItem(string sourceParsingName,string sourceDisplayPath,ref Guid iid,out IShellItem src){",
+            "src=null; int srcHr=unchecked((int)0x80070057);",
+            "if(!String.IsNullOrEmpty(sourceParsingName)){",
+            "srcHr=Native.SHCreateItemFromParsingName(sourceParsingName,IntPtr.Zero,ref iid,out src);",
+            "if(srcHr==0) return 0;",
+            "}",
+            "if(!String.IsNullOrEmpty(sourceDisplayPath)){",
+            "IntPtr pidl=IntPtr.Zero; uint attrs=0;",
+            "int parseHr=Native.SHParseDisplayName(sourceDisplayPath,IntPtr.Zero,out pidl,0,out attrs);",
+            "if(parseHr==0){",
+            "try{ int fromPidlHr=Native.SHCreateItemFromIDList(pidl,ref iid,out src); if(fromPidlHr==0) return 0; if(srcHr==unchecked((int)0x80070057)) srcHr=fromPidlHr; }",
+            "finally{ Native.CoTaskMemFree(pidl); }",
+            "}",
+            "else if(srcHr==unchecked((int)0x80070057)){ srcHr=parseHr; }",
+            "}",
+            "return srcHr;",
             "}",
             "static int CopyCore(IShellItem src,IShellItem dst,string destinationName){",
             "IFileOperation op=null;",
@@ -360,7 +381,8 @@ function ensureIFileOpScriptPath(fso){
             "'@",
             "if(-not ('PhoneFileOperation' -as [type])){Add-Type -TypeDefinition $code -Language CSharp}",
             "if([string]::IsNullOrWhiteSpace($DestinationName)){$DestinationName=$null}",
-            "$hr=[PhoneFileOperation]::Copy($SourcePath,$DestinationFolder,$DestinationName)",
+            "if([string]::IsNullOrWhiteSpace($SourceDisplayPath)){$SourceDisplayPath=$null}",
+            "$hr=[PhoneFileOperation]::Copy($SourcePath,$SourceDisplayPath,$DestinationFolder,$DestinationName)",
             "$hrHex=[Convert]::ToString(($hr -band 0xFFFFFFFFL),16).PadLeft(8,'0').ToUpperInvariant()",
             "if($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + $hrHex + ')')}",
             "'OK'"
