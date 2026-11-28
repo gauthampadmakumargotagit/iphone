@@ -187,18 +187,17 @@ function displayScannedFiles(){
 	var relativeFileNames = window.relativeFileNames;
 	setStatus("Collected " + relativeFileNames.length + " relative file name(s).");
 	window.setTimeout( function(){
-		//Insert your code here
         var rowsBody = document.getElementById("rows");
-        var html = "";
-        for (var i = 0; i < relativeFileNames.length; i++) {
-            html += "<tr>" +
-                "<td class='colSerial'>" + (i + 1) + "</td>" +
-                "<td>" + relativeFileNames[i] + "</td>" +
-                "<td class='colStatus'>Pending</td>" +
-                "<td class='colMessage'></td>" +
-            "</tr>";
+        while (rowsBody.rows.length > 0) {
+            rowsBody.deleteRow(0);
         }
-        rowsBody.innerHTML = html;		
+        for (var i = 0; i < relativeFileNames.length; i++) {
+            var row = rowsBody.insertRow(-1);
+            row.insertCell(-1).innerText = (i + 1);
+            row.insertCell(-1).innerText = relativeFileNames[i];
+            row.insertCell(-1).innerText = "Pending";
+            row.insertCell(-1).innerText = "";
+        }		
 	}, 0); //End of setTimeout	
 }
 
