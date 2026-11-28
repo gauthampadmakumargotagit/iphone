@@ -35,7 +35,6 @@ COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -STA -File "C:\Users\u1150
 IFileOperation failed. HRESULT=-2147024894 (0x80070002)
 At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:55 char:15
 + ... ($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : OperationStopped: (IFileOperation ...94 (0x80070002):String) [], RuntimeException
     + FullyQualifiedErrorId : IFileOperation failed. HRESULT=-2147024894 (0x80070002)
 
@@ -50,7 +49,6 @@ COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -STA -File "C:\Users\u1150
 IFileOperation failed. HRESULT=-2147024894 (0x80070002)
 At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:55 char:15
 + ... ($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : OperationStopped: (IFileOperation ...94 (0x80070002):String) [], RuntimeException
     + FullyQualifiedErrorId : IFileOperation failed. HRESULT=-2147024894 (0x80070002)
 
