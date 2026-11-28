@@ -1,0 +1,7 @@
+Cannot convert value "-2147024809" to type "System.UInt32". Error: "Value was either too large or too small for a 
+UInt32."
+At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:41 char:15
++ ... ($hr -ne 0){throw ('IFileOperation failed. HRESULT=0x{0:X8}' -f ([uin ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidCastIConvertible
