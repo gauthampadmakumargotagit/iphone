@@ -65,6 +65,10 @@ button {
     margin-right: 6px;
     font: 12px Segoe UI, Tahoma, Arial;
 }
+#resetBtn {
+    float: right;
+    margin-right: 0;
+}
 #status {
     display: inline-block;
     margin-left: 8px;
@@ -140,6 +144,7 @@ var fso = null;
 var sh = null;
 var runDir = "";
 var psPath = "";
+var stopFilePath = "";
 var pollHandle = null;
 var isBusy = false;
 var lastStateText = "";
@@ -227,6 +232,16 @@ function startRetry() {
     launch("Retry", null);
 }
 
+function startResetAll() {
+    writeTextUnicode(runDir + "\\inventory.json", "[]");
+    lastInventoryText = "[]";
+    renderRows([]);
+    writeTextUnicode(runDir + "\\state.json", '{"action":"ResetAll","phase":"Resetting","percent":0,"message":"Resetting...","running":true}');
+    setBusyUI(true);
+    setStatus("Resetting...");
+    launch("ResetAll", null);
+}
+
 function renderRows(rows) {
     var tb = byId("rows");
     tb.innerHTML = "";
@@ -307,6 +322,12 @@ function init() {
     if (!fso.FolderExists(runDir)) {
         fso.CreateFolder(runDir);
     }
+    stopFilePath = runDir + "\\stop.request";
+    try {
+        if (fso.FileExists(stopFilePath)) {
+            fso.DeleteFile(stopFilePath, true);
+        }
+    } catch (e0) {}
 
     psPath = runDir + "\\PhoneMediaTransferV2.ps1";
 
@@ -336,6 +357,9 @@ window.onload = init;
 window.onunload = function () {
     try {
         if (pollHandle) { window.clearInterval(pollHandle); }
+        if (fso && stopFilePath) {
+            writeTextUnicode(stopFilePath, "stop");
+        }
     } catch (e) {}
 };
 </script>
@@ -362,6 +386,7 @@ window.onunload = function () {
         <button id="copyBtn" onclick="startCopy();">Copy</button>
         <button id="analyseBtn" onclick="startAnalyse();">Analyse</button>
         <button id="retryBtn" onclick="startRetry();">Retry</button>
+        <button id="resetBtn" onclick="startResetAll();">Reset-All</button>
         <span id="status">Ready</span>
     </div>
 </div>
@@ -395,6 +420,7 @@ $statePath = Join-Path $RunDir 'state.json'
 $sourcePathFile = Join-Path $RunDir 'source.txt'
 $destinationPathFile = Join-Path $RunDir 'destination.txt'
 $parallelPathFile = Join-Path $RunDir 'parallel.txt'
+$stopPath = Join-Path $RunDir 'stop.request'
 
 function Write-TextAtomic {
     param([string]$Path, [string]$Text)
@@ -452,6 +478,86 @@ function Read-Inventory {
     return @($rows)
 }
 
+function Is-StopRequested {
+    return (Test-Path -LiteralPath $stopPath)
+}
+
+function Throw-IfStopRequested {
+    if (Is-StopRequested) {
+        throw [System.OperationCanceledException]::new('Stopped by window close.')
+    }
+}
+
+function Stop-PhoneMediaTransferProcesses {
+    $pattern = 'PhoneMediaTransfer|iPhoneMediaTransfer'
+
+    $targets = Get-CimInstance Win32_Process |
+        Where-Object {
+            ($_.Name -match '^(powershell|pwsh)\.exe$') -and
+            $_.CommandLine -and
+            ($_.CommandLine -match $pattern) -and
+            ($_.ProcessId -ne $PID)
+        }
+
+    foreach ($p in $targets) {
+        try { Stop-Process -Id $p.ProcessId -Force -ErrorAction Stop } catch { }
+    }
+}
+
+function Reset-RunDirectoryState {
+    param([string]$CurrentRunDir)
+
+    if (!(Test-Path -LiteralPath $CurrentRunDir)) {
+        [void](New-Item -ItemType Directory -Path $CurrentRunDir -Force)
+    }
+
+    $cleanupPatterns = @(
+        'inventory.json',
+        'state.json',
+        'parallel.txt',
+        'source.txt',
+        'destination.txt',
+        'stop.request',
+        'task_*.json',
+        'task_*.result.json',
+        'metrics.json'
+    )
+
+    foreach ($pattern in $cleanupPatterns) {
+        try {
+            Get-ChildItem -Path $CurrentRunDir -Filter $pattern -File -ErrorAction SilentlyContinue |
+                ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue }
+        } catch { }
+    }
+
+    Write-TextAtomic -Path (Join-Path $CurrentRunDir 'inventory.json') -Text '[]'
+    Write-TextAtomic -Path (Join-Path $CurrentRunDir 'state.json') -Text '{"action":"Idle","phase":"Idle","percent":0,"message":"Ready","running":false}'
+}
+
+function Run-ResetAllAction {
+    Set-State -ActionName 'ResetAll' -Phase 'Resetting' -Percent 10 -Message 'Resetting...' -Running $true
+
+    Write-TextAtomic -Path $stopPath -Text 'stop'
+    Stop-PhoneMediaTransferProcesses
+
+    $v1RunDir = Join-Path $env:TEMP 'iPhoneMediaTransfer'
+    try {
+        if (Test-Path -LiteralPath $v1RunDir) {
+            Remove-Item -LiteralPath $v1RunDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    } catch { }
+
+    Reset-RunDirectoryState -CurrentRunDir $RunDir
+
+    try {
+        if (Test-Path -LiteralPath $stopPath) {
+            Remove-Item -LiteralPath $stopPath -Force -ErrorAction SilentlyContinue
+        }
+    } catch { }
+
+    Set-State -ActionName 'ResetAll' -Phase 'Completed' -Percent 100 -Message 'Reset complete.' -Running $false
+}
+
 function Get-PhoneStorage {
     param(
         [string]$SourceRootName,
@@ -500,11 +606,13 @@ function Get-InventoryRows {
     $stack.Push(@($root, ''))
 
     while ($stack.Count -gt 0) {
+        Throw-IfStopRequested
         $entry = $stack.Pop()
         $folder = $entry[0]
         $rel = $entry[1]
 
         foreach ($it in $folder.Items()) {
+            Throw-IfStopRequested
             if ($it.IsFolder) {
                 $nextRel = if ($rel) { "$rel\$($it.Name)" } else { [string]$it.Name }
                 $stack.Push(@($it.GetFolder, $nextRel))
@@ -579,11 +687,12 @@ function Create-SubfoldersSingleThread {
 
     $ordered = @($dirs.Values | Sort-Object)
     foreach ($dir in $ordered) {
+        Throw-IfStopRequested
         Ensure-Directory -Path (Join-Path $DestinationRoot $dir)
     }
 }
 
-function Resolve-SourceParsingName {
+function Resolve-SourceItem {
     param(
         [string]$RelativeDir,
         [string]$FileName,
@@ -621,7 +730,7 @@ function Resolve-SourceParsingName {
         throw "Source file '$FileName' is not available."
     }
 
-    return [string]$sourceItem.Path
+    return $sourceItem
 }
 
 $interop = @'
@@ -792,6 +901,34 @@ function Ensure-Interop {
     }
 }
 
+function Copy-UsingShellCopyHere {
+    param(
+        $SourceItem,
+        [string]$DestinationFolder,
+        [string]$ExpectedDestinationPath,
+        [int]$TimeoutSeconds = 1800
+    )
+
+    $shell = New-Object -ComObject Shell.Application
+    $destinationNamespace = $shell.Namespace($DestinationFolder)
+    if (!$destinationNamespace) {
+        throw "Cannot open destination folder in Shell namespace: $DestinationFolder"
+    }
+
+    $flags = 0x10 -bor 0x4 -bor 0x400 -bor 0x200
+    $destinationNamespace.CopyHere($SourceItem, $flags)
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    while ((Get-Date) -lt $deadline) {
+        if (Test-Path -LiteralPath $ExpectedDestinationPath -PathType Leaf) {
+            return $true
+        }
+        Start-Sleep -Milliseconds 400
+    }
+
+    return $false
+}
+
 function Invoke-CopyOne {
     param(
         $Row,
@@ -813,39 +950,60 @@ function Invoke-CopyOne {
         }
     }
 
-    $sourceParsingName = Resolve-SourceParsingName -RelativeDir $Row.relativeDir -FileName $Row.fileName -SourceRootName $SourceRootName -StorageName $StorageName
+    $sourceItem = Resolve-SourceItem -RelativeDir $Row.relativeDir -FileName $Row.fileName -SourceRootName $SourceRootName -StorageName $StorageName
+    $sourceParsingName = [string]$sourceItem.Path
 
-    Ensure-Interop
-    $result = [PhoneFileOperation]::Copy($sourceParsingName, $destDir, $Row.fileName)
+    try {
+        Ensure-Interop
+        $result = [PhoneFileOperation]::Copy($sourceParsingName, $destDir, $Row.fileName)
 
-    if ($result[0] -ne '0' -or $result[2] -eq '1' -or ($result[4] -eq '1' -and $result[1] -ne '0')) {
-        throw "Shell copy failed (operation HRESULT $($result[0]), item HRESULT $($result[1]), aborted=$($result[2]))."
-    }
-
-    $callbackPath = $result[3]
-    if ($callbackPath -and (Test-Path -LiteralPath $callbackPath -PathType Leaf)) {
-        return [pscustomobject]@{
-            ok = $true
-            status = 'Copied'
-            message = 'Copy completed.'
-            destinationPath = $callbackPath
+        if ($result[0] -ne '0' -or $result[2] -eq '1' -or ($result[4] -eq '1' -and $result[1] -ne '0')) {
+            throw "Shell copy failed (operation HRESULT $($result[0]), item HRESULT $($result[1]), aborted=$($result[2]))."
         }
-    }
 
-    if (Test-Path -LiteralPath $destPath -PathType Leaf) {
+        $callbackPath = $result[3]
+        if ($callbackPath -and (Test-Path -LiteralPath $callbackPath -PathType Leaf)) {
+            return [pscustomobject]@{
+                ok = $true
+                status = 'Copied'
+                message = 'Copy completed.'
+                destinationPath = $callbackPath
+            }
+        }
+
+        if (Test-Path -LiteralPath $destPath -PathType Leaf) {
+            return [pscustomobject]@{
+                ok = $true
+                status = 'Copied'
+                message = 'Copy completed.'
+                destinationPath = $destPath
+            }
+        }
+
         return [pscustomobject]@{
             ok = $true
             status = 'Copied'
-            message = 'Copy completed.'
+            message = 'Copy reported success, destination path not confirmed yet.'
             destinationPath = $destPath
         }
     }
+    catch {
+        $copyErrorMessage = $_.Exception.Message
+        if ($copyErrorMessage -notlike '*Cannot create Shell item for iPhone source*') {
+            throw
+        }
 
-    return [pscustomobject]@{
-        ok = $true
-        status = 'Copied'
-        message = 'Copy reported success, destination path not confirmed yet.'
-        destinationPath = $destPath
+        $fallbackCopied = Copy-UsingShellCopyHere -SourceItem $sourceItem -DestinationFolder $destDir -ExpectedDestinationPath $destPath
+        if (-not $fallbackCopied) {
+            throw 'Fallback Shell CopyHere timed out waiting for destination file.'
+        }
+
+        return [pscustomobject]@{
+            ok = $true
+            status = 'Copied'
+            message = 'Copy completed via Shell fallback.'
+            destinationPath = $destPath
+        }
     }
 }
 
@@ -903,7 +1061,18 @@ function Run-ParallelCopy {
     Set-State -ActionName $ActionName -Phase $Phase -Percent 0 -Message ($LabelPrefix + ' 0%') -Running $true
 
     while ($done -lt $total) {
+        if (Is-StopRequested) {
+            for ($k = $active.Count - 1; $k -ge 0; $k--) {
+                $wk = $active[$k]
+                if (-not $wk.process.HasExited) {
+                    try { $wk.process.Kill() } catch { }
+                }
+            }
+            throw [System.OperationCanceledException]::new('Stopped by window close.')
+        }
+
         while ($active.Count -lt $Parallel -and $next -lt $total) {
+            Throw-IfStopRequested
             $workerId++
             $rowIndex = $RowIndices[$next]
             $next++
@@ -1002,6 +1171,7 @@ function Run-AnalyseAction {
     Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent 0 -Message 'Analyzing... 0%' -Running $true
 
     for ($i = 0; $i -lt $rows.Count; $i++) {
+        Throw-IfStopRequested
         $row = $rows[$i]
         $expectedPath = Get-DestinationPathForRow -Row $row -DestinationRoot $DestinationRoot
 
@@ -1061,6 +1231,10 @@ function Run-RetryAction {
 }
 
 try {
+    if (Is-StopRequested) {
+        throw [System.OperationCanceledException]::new('Stopped by window close.')
+    }
+
     $sourceCfg = (Read-Text -Path $sourcePathFile).Trim()
     $destinationRoot = (Read-Text -Path $destinationPathFile).Trim()
     $parallelRaw = (Read-Text -Path $parallelPathFile).Trim()
@@ -1113,14 +1287,20 @@ try {
         Run-AnalyseAction -DestinationRoot $destinationRoot
     } elseif ($Action -eq 'Retry') {
         Run-RetryAction -DestinationRoot $destinationRoot -SourceRootName $sourceRootName -StorageName $storageName -Parallel $parallel
+    } elseif ($Action -eq 'ResetAll') {
+        Run-ResetAllAction
     } else {
         throw "Unsupported Action '$Action'."
     }
 }
 catch {
-    $msg = 'ERROR: ' + $_.Exception.Message
     $safeAction = if ($Action) { $Action } else { 'Unknown' }
-    Set-State -ActionName $safeAction -Phase 'Failed' -Percent 100 -Message $msg -Running $false
+    if ($_.Exception -is [System.OperationCanceledException] -or (Test-Path -LiteralPath $stopPath)) {
+        Set-State -ActionName $safeAction -Phase 'Stopped' -Percent 100 -Message 'Stopped by window close.' -Running $false
+    } else {
+        $msg = 'ERROR: ' + $_.Exception.Message
+        Set-State -ActionName $safeAction -Phase 'Failed' -Percent 100 -Message $msg -Running $false
+    }
 }
 </script>
 </body>
