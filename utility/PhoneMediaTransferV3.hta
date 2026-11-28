@@ -138,26 +138,54 @@ function init() {
 window.onload = init;
 
 function onActionClickCopy(){
-    var relativeFileNames = [];
-    var body = document.getElementById("rows");
-    if (!body) {
-        setStatus("Rows container not found.");
-        return relativeFileNames;
-    }
+    scanSourceFiles();
+}
 
-    var trList = body.getElementsByTagName("tr");
-    for (var i = 0; i < trList.length; i++) {
-        var tdList = trList[i].getElementsByTagName("td");
-        if (tdList.length < 2) { continue; }
-
-        var relativePath = tdList[1].innerText || tdList[1].textContent || "";
-        relativePath = relativePath.replace(/^\s+|\s+$/g, "");
-        if (relativePath) {
-            relativeFileNames.push(relativePath);
+function scanSourceFiles(){
+	setStatus("Scanning source...");
+	window.setTimeout( function(){
+		var strSourcePath = document.getElementById("sourceInput").value;
+		var relativeFileNames = [];
+		var shell = new ActiveXObject("Shell.Application");
+		var parts = strSourcePath.split("\\");
+		var phoneName = parts[1];
+		var storageName = parts[2];
+		function findChildFolder(parentFolder, wantedName) {
+			var items = parentFolder.Items();
+			for (var e = new Enumerator(items); !e.atEnd(); e.moveNext()) {
+				var it = e.item();
+				if (it.IsFolder && String(it.Name).toLowerCase() === String(wantedName).toLowerCase()) {
+					return it.GetFolder;
+				}
+			}
+			return null;
+		}
+		var thisPcFolder = shell.Namespace(17);
+		var phoneFolder = findChildFolder(thisPcFolder, phoneName);
+		var storageFolder = findChildFolder(phoneFolder, storageName);
+        function collectRelativePaths(folder, prefix) {
+            var items = folder.Items();
+            for (var n = new Enumerator(items); !n.atEnd(); n.moveNext()) {
+                var child = n.item();
+                var name = String(child.Name || "");
+                if (!name) { continue; }
+                var relPath = prefix ? (prefix + "\\" + name) : name;
+                if (child.IsFolder) {
+                    collectRelativePaths(child.GetFolder, relPath);
+                } else {
+                    relativeFileNames.push(relPath);
+                }
+            }
         }
-    }
-    window.relativeFileNames = relativeFileNames;
-    setStatus("Collected " + relativeFileNames.length + " relative file name(s).");
+        collectRelativePaths(storageFolder, "");
+		window.relativeFileNames = relativeFileNames;
+		setStatus("Collected " + relativeFileNames.length + " relative file name(s).");
+		displayScannedFiles();
+	}, 0); //End of setTimeout	
+}
+
+function displayScannedFiles(){
+
 }
 
 
