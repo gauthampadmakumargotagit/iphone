@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<hta:application id="app"
+    applicationname="Phone Media Transfer V2"
+    border="thin"
+    caption="yes"
+    showintaskbar="yes"
+    singleinstance="yes"
+    sysmenu="yes"
+    maximizebutton="yes"
+    minimizebutton="yes"
+    scroll="no" />
+<title>Phone Media Transfer V2</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font: 12px Segoe UI, Tahoma, Arial;
+    color: #222;
+    background: #f4f6f8;
+    overflow: hidden;
+}
+#top {
+    padding: 9px;
+}
+#config {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #fff;
+    border: 1px solid #ccd3dc;
+}
+#config td {
+    padding: 6px;
+}
+.label {
+    width: 125px;
+    color: #444;
+    font-weight: bold;
+}
+.pathInput, #parallelInput {
+    box-sizing: border-box;
+    width: 100%;
+    height: 24px;
+    border: 1px solid #b8c0ca;
+    background: #fff;
+    padding: 2px 6px;
+    font: 12px Segoe UI, Tahoma, Arial;
+}
+#parallelCell {
+    width: 140px;
+}
+#toolbar {
+    margin-top: 8px;
+    border: 1px solid #ccd3dc;
+    background: #fff;
+    padding: 6px;
+}
+button {
+    min-width: 90px;
+    height: 28px;
+    margin-right: 6px;
+    font: 12px Segoe UI, Tahoma, Arial;
+}
+#status {
+    display: inline-block;
+    margin-left: 8px;
+    color: #444;
+    font-weight: bold;
+}
+#tableWrap {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    top: 138px;
+    bottom: 9px;
+    border: 1px solid #c4ccd6;
+    background: #fff;
+    overflow: auto;
+}
+#results {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+#results th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #e8edf4;
+    border-bottom: 1px solid #b9c2ce;
+    text-align: left;
+    padding: 5px;
+    font-weight: bold;
+}
+#results td {
+    border-bottom: 1px solid #edf1f4;
+    padding: 4px 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.colSerial {
+    width: 55px;
+}
+.colStatus {
+    width: 90px;
+}
+.colMessage {
+    width: 280px;
+}
+.status-identified {
+    color: #345;
+    font-weight: bold;
+}
+.status-copied {
+    color: #176d2f;
+    font-weight: bold;
+}
+.status-success {
+    color: #176d2f;
+    font-weight: bold;
+}
+.status-errored {
+    color: #b3261e;
+    font-weight: bold;
+}
+</style>
+<script language="javascript" type="text/javascript">
+// ================= USER CONFIGURATION =================
+var SOURCE_FOLDER = "This PC\\Apple iPhone\\Internal Storage";
+var DESTINATION_FOLDER = "D:\\Padmakumar\\PhotosAndVideos";
+var PARALLEL_COUNT = 1;
+// ======================================================
+
+var fso = null;
+var sh = null;
+var runDir = "";
+var psPath = "";
+var pollHandle = null;
+var isBusy = false;
+var lastStateText = "";
+var lastInventoryText = "";
+
+function byId(id) { return document.getElementById(id); }
+
+function writeTextUnicode(path, text) {
+    var t = fso.CreateTextFile(path, true, true);
+    t.Write(text);
+    t.Close();
+}
+
+function readTextUnicode(path) {
+    try {
+        var t = fso.OpenTextFile(path, 1, false, -1);
+        var s = t.ReadAll();
+        t.Close();
+        return s;
+    } catch (e) {
+        return "";
+    }
+}
+
+function setBusyUI(running) {
+    isBusy = running;
+    byId("copyBtn").disabled = running;
+    byId("analyseBtn").disabled = running;
+    byId("retryBtn").disabled = running;
+    byId("parallelInput").disabled = running;
+}
+
+function setStatus(text) {
+    byId("status").innerText = text;
+}
+
+function launch(action, extraArgs) {
+    var cmd = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "' + psPath + '" -Action ' + action + ' -RunDir "' + runDir + '"';
+    if (extraArgs) { cmd += " " + extraArgs; }
+    sh.Run(cmd, 0, false);
+}
+
+function startCopy() {
+    if (isBusy) { return; }
+
+    var n = parseInt(byId("parallelInput").value, 10);
+    if (isNaN(n) || n < 1 || n > 100) {
+        alert("Parallel count must be between 1 and 100.");
+        return;
+    }
+
+    byId("parallelInput").value = n;
+    writeTextUnicode(runDir + "\\parallel.txt", String(n));
+    writeTextUnicode(runDir + "\\inventory.json", "[]");
+    writeTextUnicode(runDir + "\\state.json", '{"action":"Copy","phase":"Scanning","percent":0,"message":"Scanning source...","running":true}');
+
+    setBusyUI(true);
+    setStatus("Scanning source...");
+    launch("Copy", null);
+}
+
+function startAnalyse() {
+    if (isBusy) { return; }
+    setBusyUI(true);
+    writeTextUnicode(runDir + "\\state.json", '{"action":"Analyse","phase":"Analyzing","percent":0,"message":"Analyzing... 0%","running":true}');
+    setStatus("Analyzing... 0%");
+    launch("Analyse", null);
+}
+
+function startRetry() {
+    if (isBusy) { return; }
+
+    var n = parseInt(byId("parallelInput").value, 10);
+    if (isNaN(n) || n < 1 || n > 100) {
+        alert("Parallel count must be between 1 and 100.");
+        return;
+    }
+
+    byId("parallelInput").value = n;
+    writeTextUnicode(runDir + "\\parallel.txt", String(n));
+
+    setBusyUI(true);
+    writeTextUnicode(runDir + "\\state.json", '{"action":"Retry","phase":"Retrying","percent":0,"message":"Reattempt copy... 0%","running":true}');
+    setStatus("Reattempt copy... 0%");
+    launch("Retry", null);
+}
+
+function renderRows(rows) {
+    var tb = byId("rows");
+    tb.innerHTML = "";
+
+    for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        var tr = document.createElement("tr");
+
+        var tdSerial = document.createElement("td");
+        tdSerial.className = "colSerial";
+        tdSerial.innerText = r.serial || (i + 1);
+        tr.appendChild(tdSerial);
+
+        var tdPath = document.createElement("td");
+        tdPath.title = r.relativePath || "";
+        tdPath.innerText = r.relativePath || "";
+        tr.appendChild(tdPath);
+
+        var tdStatus = document.createElement("td");
+        tdStatus.className = "colStatus";
+        tdStatus.innerText = r.status || "";
+        var st = (r.status || "").toLowerCase();
+        if (st === "identified") { tdStatus.className += " status-identified"; }
+        else if (st === "copied") { tdStatus.className += " status-copied"; }
+        else if (st === "success") { tdStatus.className += " status-success"; }
+        else if (st === "errored") { tdStatus.className += " status-errored"; }
+        tr.appendChild(tdStatus);
+
+        var tdMessage = document.createElement("td");
+        tdMessage.className = "colMessage";
+        tdMessage.title = r.message || "";
+        tdMessage.innerText = r.message || "";
+        tr.appendChild(tdMessage);
+
+        tb.appendChild(tr);
+    }
+}
+
+function poll() {
+    var statePath = runDir + "\\state.json";
+    var inventoryPath = runDir + "\\inventory.json";
+
+    var stateText = readTextUnicode(statePath);
+    if (stateText && stateText !== lastStateText) {
+        lastStateText = stateText;
+        try {
+            var st = JSON.parse(stateText);
+            setStatus(st.message || "Ready");
+            if (st.running === false && isBusy) {
+                setBusyUI(false);
+            }
+        } catch (e1) {
+            setStatus("State parse error: " + e1.message);
+        }
+    }
+
+    var inventoryText = readTextUnicode(inventoryPath);
+    if (inventoryText && inventoryText !== lastInventoryText) {
+        lastInventoryText = inventoryText;
+        try {
+            var rows = JSON.parse(inventoryText);
+            renderRows(rows);
+        } catch (e2) {
+            setStatus("Inventory parse error: " + e2.message);
+        }
+    }
+}
+
+function init() {
+    fso = new ActiveXObject("Scripting.FileSystemObject");
+    sh = new ActiveXObject("WScript.Shell");
+
+    byId("sourceInput").value = SOURCE_FOLDER;
+    byId("destinationInput").value = DESTINATION_FOLDER;
+    byId("parallelInput").value = PARALLEL_COUNT;
+
+    runDir = sh.ExpandEnvironmentStrings("%TEMP%") + "\\PhoneMediaTransferV2";
+    if (!fso.FolderExists(runDir)) {
+        fso.CreateFolder(runDir);
+    }
+
+    psPath = runDir + "\\PhoneMediaTransferV2.ps1";
+
+    var psEl = byId("psSource");
+    var psContent = psEl.text || psEl.textContent || "";
+    writeTextUnicode(psPath, psContent);
+
+    writeTextUnicode(runDir + "\\source.txt", SOURCE_FOLDER);
+    writeTextUnicode(runDir + "\\destination.txt", DESTINATION_FOLDER);
+    writeTextUnicode(runDir + "\\parallel.txt", String(PARALLEL_COUNT));
+
+    if (!fso.FileExists(runDir + "\\inventory.json")) {
+        writeTextUnicode(runDir + "\\inventory.json", "[]");
+    }
+    if (!fso.FileExists(runDir + "\\state.json")) {
+        writeTextUnicode(runDir + "\\state.json", '{"action":"Idle","phase":"Idle","percent":0,"message":"Ready","running":false}');
+    }
+
+    setBusyUI(false);
+    setStatus("Ready");
+
+    pollHandle = window.setInterval(poll, 2000);
+    poll();
+}
+
+window.onload = init;
+window.onunload = function () {
+    try {
+        if (pollHandle) { window.clearInterval(pollHandle); }
+    } catch (e) {}
+};
+</script>
+</head>
+<body>
+<div id="top">
+    <table id="config">
+        <tr>
+            <td class="label">Source</td>
+            <td><input id="sourceInput" class="pathInput" readonly="readonly" /></td>
+            <td id="parallelCell" rowspan="2">
+                <div style="font-weight:bold;color:#444;margin-bottom:3px;">Parallel</div>
+                <input id="parallelInput" type="text" />
+                <div style="margin-top:4px;color:#666;">1 to 100</div>
+            </td>
+        </tr>
+        <tr>
+            <td class="label">Destination</td>
+            <td><input id="destinationInput" class="pathInput" readonly="readonly" /></td>
+        </tr>
+    </table>
+
+    <div id="toolbar">
+        <button id="copyBtn" onclick="startCopy();">Copy</button>
+        <button id="analyseBtn" onclick="startAnalyse();">Analyse</button>
+        <button id="retryBtn" onclick="startRetry();">Retry</button>
+        <span id="status">Ready</span>
+    </div>
+</div>
+
+<div id="tableWrap">
+    <table id="results">
+        <thead>
+            <tr>
+                <th class="colSerial">S.No</th>
+                <th>Relative Path (with extension)</th>
+                <th class="colStatus">Status</th>
+                <th class="colMessage">Message</th>
+            </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+    </table>
+</div>
+
+<script id="psSource" type="text/plain">
+param(
+    [string]$Action,
+    [string]$RunDir,
+    [string]$TaskFile
+)
+
+$ErrorActionPreference = 'Stop'
+$scriptPath = $MyInvocation.MyCommand.Path
+
+$inventoryPath = Join-Path $RunDir 'inventory.json'
+$statePath = Join-Path $RunDir 'state.json'
+$sourcePathFile = Join-Path $RunDir 'source.txt'
+$destinationPathFile = Join-Path $RunDir 'destination.txt'
+$parallelPathFile = Join-Path $RunDir 'parallel.txt'
+
+function Write-TextAtomic {
+    param([string]$Path, [string]$Text)
+    $tmp = "$Path.tmp"
+    [IO.File]::WriteAllText($tmp, $Text, [Text.Encoding]::Unicode)
+    if (Test-Path -LiteralPath $Path) { Remove-Item -LiteralPath $Path -Force }
+    Move-Item -LiteralPath $tmp -Destination $Path -Force
+}
+
+function Read-Text {
+    param([string]$Path)
+    if (!(Test-Path -LiteralPath $Path)) { return '' }
+    return (Get-Content -LiteralPath $Path -Raw -Encoding Unicode)
+}
+
+function Write-JsonAtomic {
+    param([string]$Path, $Object)
+    $json = ConvertTo-Json -InputObject $Object -Depth 20
+    Write-TextAtomic -Path $Path -Text $json
+}
+
+function Read-Json {
+    param([string]$Path)
+    $text = Read-Text -Path $Path
+    if ([string]::IsNullOrWhiteSpace($text)) { return $null }
+    return ($text | ConvertFrom-Json)
+}
+
+function Set-State {
+    param(
+        [string]$ActionName,
+        [string]$Phase,
+        [int]$Percent,
+        [string]$Message,
+        [bool]$Running
+    )
+    Write-JsonAtomic -Path $statePath -Object ([pscustomobject]@{
+        action = $ActionName
+        phase = $Phase
+        percent = $Percent
+        message = $Message
+        running = $Running
+        updatedUtc = (Get-Date).ToUniversalTime().ToString('o')
+    })
+}
+
+function Save-Inventory {
+    param([object[]]$Rows)
+    Write-JsonAtomic -Path $inventoryPath -Object $Rows
+}
+
+function Read-Inventory {
+    $rows = Read-Json -Path $inventoryPath
+    if ($null -eq $rows) { return @() }
+    return @($rows)
+}
+
+function Get-PhoneStorage {
+    param(
+        [string]$SourceRootName,
+        [string]$StorageName
+    )
+
+    $shell = New-Object -ComObject Shell.Application
+    $thisPc = $shell.Namespace(17)
+    if (!$thisPc) { throw 'Windows Shell could not open This PC.' }
+
+    $phoneItem = $null
+    foreach ($it in $thisPc.Items()) {
+        if ($it.Name -ieq $SourceRootName) {
+            $phoneItem = $it
+            break
+        }
+    }
+    if (!$phoneItem) {
+        throw 'Apple iPhone was not found. Unlock iPhone, reconnect cable, and tap Trust if prompted.'
+    }
+
+    $phoneFolder = $phoneItem.GetFolder
+    $storageItem = $null
+    foreach ($it in $phoneFolder.Items()) {
+        if ($it.Name -ieq $StorageName) {
+            $storageItem = $it
+            break
+        }
+    }
+    if (!$storageItem) {
+        throw 'Internal Storage was not found under Apple iPhone.'
+    }
+
+    return $storageItem.GetFolder
+}
+
+function Get-InventoryRows {
+    param(
+        [string]$SourceRootName,
+        [string]$StorageName
+    )
+
+    $root = Get-PhoneStorage -SourceRootName $SourceRootName -StorageName $StorageName
+    $rows = New-Object System.Collections.ArrayList
+    $stack = New-Object System.Collections.Stack
+    $stack.Push(@($root, ''))
+
+    while ($stack.Count -gt 0) {
+        $entry = $stack.Pop()
+        $folder = $entry[0]
+        $rel = $entry[1]
+
+        foreach ($it in $folder.Items()) {
+            if ($it.IsFolder) {
+                $nextRel = if ($rel) { "$rel\$($it.Name)" } else { [string]$it.Name }
+                $stack.Push(@($it.GetFolder, $nextRel))
+            } else {
+                $fileName = [string]$it.Name
+                if ([string]::IsNullOrWhiteSpace($fileName)) { continue }
+                $relativePath = if ($rel) { "$rel\$fileName" } else { $fileName }
+
+                [void]$rows.Add([pscustomobject]@{
+                    serial = 0
+                    relativePath = $relativePath
+                    relativeDir = $rel
+                    fileName = $fileName
+                    key = $relativePath.ToLowerInvariant()
+                    status = 'Identified'
+                    message = 'Found during source scan.'
+                    destinationPath = ''
+                    attemptCount = 0
+                    lastUpdatedUtc = (Get-Date).ToUniversalTime().ToString('o')
+                })
+            }
+        }
+    }
+
+    $i = 1
+    foreach ($row in $rows) {
+        $row.serial = $i
+        $i++
+    }
+
+    return [object[]]$rows.ToArray()
+}
+
+function Ensure-Directory {
+    param([string]$Path)
+    if (!(Test-Path -LiteralPath $Path -PathType Container)) {
+        [void](New-Item -ItemType Directory -Path $Path -Force)
+    }
+}
+
+function Get-DestinationPathForRow {
+    param(
+        $Row,
+        [string]$DestinationRoot
+    )
+
+    if ([string]::IsNullOrWhiteSpace($Row.relativeDir)) {
+        return (Join-Path $DestinationRoot $Row.fileName)
+    }
+
+    return (Join-Path (Join-Path $DestinationRoot $Row.relativeDir) $Row.fileName)
+}
+
+function Create-SubfoldersSingleThread {
+    param(
+        [object[]]$Rows,
+        [string]$DestinationRoot
+    )
+
+    Ensure-Directory -Path $DestinationRoot
+
+    $dirs = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    foreach ($row in $Rows) {
+        if (![string]::IsNullOrWhiteSpace($row.relativeDir)) {
+            [void]$dirs.Add([string]$row.relativeDir)
+        }
+    }
+
+    $ordered = @($dirs.ToArray() | Sort-Object)
+    foreach ($dir in $ordered) {
+        Ensure-Directory -Path (Join-Path $DestinationRoot $dir)
+    }
+}
+
+function Resolve-SourceParsingName {
+    param(
+        [string]$RelativeDir,
+        [string]$FileName,
+        [string]$SourceRootName,
+        [string]$StorageName
+    )
+
+    $folder = Get-PhoneStorage -SourceRootName $SourceRootName -StorageName $StorageName
+
+    if ($RelativeDir) {
+        foreach ($part in ($RelativeDir -split '\\')) {
+            $next = $null
+            foreach ($it in $folder.Items()) {
+                if ($it.IsFolder -and $it.Name -ieq $part) {
+                    $next = $it
+                    break
+                }
+            }
+            if (!$next) {
+                throw "Source folder '$RelativeDir' is not available."
+            }
+            $folder = $next.GetFolder
+        }
+    }
+
+    $sourceItem = $null
+    foreach ($it in $folder.Items()) {
+        if (!$it.IsFolder -and $it.Name -ieq $FileName) {
+            $sourceItem = $it
+            break
+        }
+    }
+
+    if (!$sourceItem) {
+        throw "Source file '$FileName' is not available."
+    }
+
+    return [string]$sourceItem.Path
+}
+
+$interop = @'
+using System;
+using System.Runtime.InteropServices;
+
+[ComImport, Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IShellItem
+{
+    [PreserveSig] int BindToHandler(IntPtr pbc, ref Guid bhid, ref Guid riid, out IntPtr ppv);
+    [PreserveSig] int GetParent(out IShellItem ppsi);
+    [PreserveSig] int GetDisplayName(uint sigdnName, out IntPtr ppszName);
+    [PreserveSig] int GetAttributes(uint sfgaoMask, out uint psfgaoAttribs);
+    [PreserveSig] int Compare(IShellItem psi, uint hint, out int piOrder);
+}
+
+[ComImport, Guid("3AD05575-8857-4850-9277-11B85BDB8E09"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IFileOperation
+{
+    [PreserveSig] int Advise(IFileOperationProgressSink sink, out uint cookie);
+    [PreserveSig] int Unadvise(uint cookie);
+    [PreserveSig] int SetOperationFlags(uint flags);
+    [PreserveSig] int SetProgressMessage([MarshalAs(UnmanagedType.LPWStr)] string msg);
+    [PreserveSig] int SetProgressDialog(IntPtr dialog);
+    [PreserveSig] int SetProperties(IntPtr props);
+    [PreserveSig] int SetOwnerWindow(IntPtr hwnd);
+    [PreserveSig] int ApplyPropertiesToItem(IShellItem item);
+    [PreserveSig] int ApplyPropertiesToItems(IntPtr items);
+    [PreserveSig] int RenameItem(IShellItem item, [MarshalAs(UnmanagedType.LPWStr)] string name, IFileOperationProgressSink sink);
+    [PreserveSig] int RenameItems(IntPtr items, [MarshalAs(UnmanagedType.LPWStr)] string name);
+    [PreserveSig] int MoveItem(IShellItem item, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string name, IFileOperationProgressSink sink);
+    [PreserveSig] int MoveItems(IntPtr items, IShellItem dest);
+    [PreserveSig] int CopyItem(IShellItem item, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string name, IFileOperationProgressSink sink);
+    [PreserveSig] int CopyItems(IntPtr items, IShellItem dest);
+    [PreserveSig] int DeleteItem(IShellItem item, IFileOperationProgressSink sink);
+    [PreserveSig] int DeleteItems(IntPtr items);
+    [PreserveSig] int NewItem(IShellItem dest, uint attrs, [MarshalAs(UnmanagedType.LPWStr)] string name, [MarshalAs(UnmanagedType.LPWStr)] string template, IFileOperationProgressSink sink);
+    [PreserveSig] int PerformOperations();
+    [PreserveSig] int GetAnyOperationsAborted(out bool aborted);
+}
+
+[ComVisible(true), Guid("04B0F1A7-9490-44BC-96E1-4296A31252E2"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IFileOperationProgressSink
+{
+    [PreserveSig] int StartOperations();
+    [PreserveSig] int FinishOperations(int hrResult);
+    [PreserveSig] int PreRenameItem(uint flags, IShellItem item, [MarshalAs(UnmanagedType.LPWStr)] string newName);
+    [PreserveSig] int PostRenameItem(uint flags, IShellItem item, [MarshalAs(UnmanagedType.LPWStr)] string newName, int hr, IShellItem newItem);
+    [PreserveSig] int PreMoveItem(uint flags, IShellItem item, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string newName);
+    [PreserveSig] int PostMoveItem(uint flags, IShellItem item, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string newName, int hr, IShellItem newItem);
+    [PreserveSig] int PreCopyItem(uint flags, IShellItem item, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string newName);
+    [PreserveSig] int PostCopyItem(uint flags, IShellItem item, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string newName, int hr, IShellItem newItem);
+    [PreserveSig] int PreDeleteItem(uint flags, IShellItem item);
+    [PreserveSig] int PostDeleteItem(uint flags, IShellItem item, int hr, IShellItem newItem);
+    [PreserveSig] int PreNewItem(uint flags, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string name);
+    [PreserveSig] int PostNewItem(uint flags, IShellItem dest, [MarshalAs(UnmanagedType.LPWStr)] string name, [MarshalAs(UnmanagedType.LPWStr)] string template, uint attrs, int hr, IShellItem newItem);
+    [PreserveSig] int UpdateProgress(uint workTotal, uint workSoFar);
+    [PreserveSig] int ResetTimer();
+    [PreserveSig] int PauseTimer();
+    [PreserveSig] int ResumeTimer();
+}
+
+[ComVisible(true), ClassInterface(ClassInterfaceType.None)]
+public class PhoneCopySink : IFileOperationProgressSink
+{
+    public int CopyHr = unchecked((int)0x80004005);
+    public bool CallbackSeen = false;
+    public string NewPath = "";
+
+    public int StartOperations() { return 0; }
+    public int FinishOperations(int hrResult) { return 0; }
+    public int PreRenameItem(uint flags, IShellItem item, string newName) { return 0; }
+    public int PostRenameItem(uint flags, IShellItem item, string newName, int hr, IShellItem newItem) { return 0; }
+    public int PreMoveItem(uint flags, IShellItem item, IShellItem dest, string newName) { return 0; }
+    public int PostMoveItem(uint flags, IShellItem item, IShellItem dest, string newName, int hr, IShellItem newItem) { return 0; }
+    public int PreCopyItem(uint flags, IShellItem item, IShellItem dest, string newName) { return 0; }
+    public int PostCopyItem(uint flags, IShellItem item, IShellItem dest, string newName, int hr, IShellItem newItem)
+    {
+        CallbackSeen = true;
+        CopyHr = hr;
+        if (newItem != null)
+        {
+            IntPtr p = IntPtr.Zero;
+            try
+            {
+                newItem.GetDisplayName(0x80058000, out p);
+                if (p != IntPtr.Zero) NewPath = Marshal.PtrToStringUni(p);
+            }
+            finally
+            {
+                if (p != IntPtr.Zero) Marshal.FreeCoTaskMem(p);
+            }
+        }
+        return 0;
+    }
+    public int PreDeleteItem(uint flags, IShellItem item) { return 0; }
+    public int PostDeleteItem(uint flags, IShellItem item, int hr, IShellItem newItem) { return 0; }
+    public int PreNewItem(uint flags, IShellItem dest, string name) { return 0; }
+    public int PostNewItem(uint flags, IShellItem dest, string name, string template, uint attrs, int hr, IShellItem newItem) { return 0; }
+    public int UpdateProgress(uint workTotal, uint workSoFar) { return 0; }
+    public int ResetTimer() { return 0; }
+    public int PauseTimer() { return 0; }
+    public int ResumeTimer() { return 0; }
+}
+
+public static class PhoneFileOperation
+{
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
+    static extern int SHCreateItemFromParsingName(string path, IntPtr bind, ref Guid iid, out IShellItem item);
+
+    public static string[] Copy(string sourceParsingName, string destinationFolder, string destinationName)
+    {
+        Guid iid = new Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE");
+        IShellItem src = null;
+        IShellItem dst = null;
+        IFileOperation op = null;
+        PhoneCopySink sink = new PhoneCopySink();
+        uint cookie = 0;
+
+        int createSrc = SHCreateItemFromParsingName(sourceParsingName, IntPtr.Zero, ref iid, out src);
+        if (createSrc != 0) throw new COMException("Cannot create Shell item for iPhone source.", createSrc);
+
+        int createDst = SHCreateItemFromParsingName(destinationFolder, IntPtr.Zero, ref iid, out dst);
+        if (createDst != 0) throw new COMException("Cannot create Shell item for destination folder.", createDst);
+
+        try
+        {
+            op = (IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("3AD05575-8857-4850-9277-11B85BDB8E09")));
+            op.SetOperationFlags(0x00000010 | 0x00000004 | 0x00000400 | 0x00000200);
+            op.Advise(sink, out cookie);
+
+            int queued = op.CopyItem(src, dst, destinationName, null);
+            if (queued != 0) throw new COMException("IFileOperation.CopyItem failed to queue.", queued);
+
+            int hr = op.PerformOperations();
+            bool aborted;
+            op.GetAnyOperationsAborted(out aborted);
+
+            return new string[]
+            {
+                hr.ToString(),
+                sink.CopyHr.ToString(),
+                aborted ? "1" : "0",
+                sink.NewPath,
+                sink.CallbackSeen ? "1" : "0"
+            };
+        }
+        finally
+        {
+            if (op != null)
+            {
+                if (cookie != 0)
+                {
+                    try { op.Unadvise(cookie); } catch { }
+                }
+                Marshal.ReleaseComObject(op);
+            }
+            if (src != null) Marshal.ReleaseComObject(src);
+            if (dst != null) Marshal.ReleaseComObject(dst);
+        }
+    }
+}
+'@
+
+function Ensure-Interop {
+    if (-not ('PhoneFileOperation' -as [type])) {
+        Add-Type -TypeDefinition $interop -Language CSharp
+    }
+}
+
+function Invoke-CopyOne {
+    param(
+        $Row,
+        [string]$DestinationRoot,
+        [string]$SourceRootName,
+        [string]$StorageName
+    )
+
+    $destPath = Get-DestinationPathForRow -Row $Row -DestinationRoot $DestinationRoot
+    $destDir = Split-Path -Path $destPath -Parent
+    Ensure-Directory -Path $destDir
+
+    if (Test-Path -LiteralPath $destPath -PathType Leaf) {
+        return [pscustomobject]@{
+            ok = $true
+            status = 'Copied'
+            message = 'Destination already exists. Skipped overwrite.'
+            destinationPath = $destPath
+        }
+    }
+
+    $sourceParsingName = Resolve-SourceParsingName -RelativeDir $Row.relativeDir -FileName $Row.fileName -SourceRootName $SourceRootName -StorageName $StorageName
+
+    Ensure-Interop
+    $result = [PhoneFileOperation]::Copy($sourceParsingName, $destDir, $Row.fileName)
+
+    if ($result[0] -ne '0' -or $result[2] -eq '1' -or ($result[4] -eq '1' -and $result[1] -ne '0')) {
+        throw "Shell copy failed (operation HRESULT $($result[0]), item HRESULT $($result[1]), aborted=$($result[2]))."
+    }
+
+    $callbackPath = $result[3]
+    if ($callbackPath -and (Test-Path -LiteralPath $callbackPath -PathType Leaf)) {
+        return [pscustomobject]@{
+            ok = $true
+            status = 'Copied'
+            message = 'Copy completed.'
+            destinationPath = $callbackPath
+        }
+    }
+
+    if (Test-Path -LiteralPath $destPath -PathType Leaf) {
+        return [pscustomobject]@{
+            ok = $true
+            status = 'Copied'
+            message = 'Copy completed.'
+            destinationPath = $destPath
+        }
+    }
+
+    return [pscustomobject]@{
+        ok = $true
+        status = 'Copied'
+        message = 'Copy reported success, destination path not confirmed yet.'
+        destinationPath = $destPath
+    }
+}
+
+function Start-WorkerProcess {
+    param(
+        $Row,
+        [int]$WorkerId,
+        [int]$RowIndex
+    )
+
+    $taskPath = Join-Path $RunDir ("task_{0}.json" -f $WorkerId)
+    $resultPath = Join-Path $RunDir ("task_{0}.result.json" -f $WorkerId)
+
+    Write-JsonAtomic -Path $taskPath -Object $Row
+
+    $exe = Join-Path $PSHOME 'powershell.exe'
+    $args = '-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "' + $scriptPath + '" -Action Worker -RunDir "' + $RunDir + '" -TaskFile "' + $taskPath + '"'
+
+    $process = Start-Process -FilePath $exe -ArgumentList $args -PassThru -WindowStyle Hidden
+
+    return [pscustomobject]@{
+        process = $process
+        rowIndex = $RowIndex
+        taskPath = $taskPath
+        resultPath = $resultPath
+        started = Get-Date
+    }
+}
+
+function Run-ParallelCopy {
+    param(
+        [object[]]$Rows,
+        [int[]]$RowIndices,
+        [int]$Parallel,
+        [string]$ActionName,
+        [string]$Phase,
+        [string]$LabelPrefix,
+        [string]$DestinationRoot,
+        [string]$SourceRootName,
+        [string]$StorageName
+    )
+
+    $total = $RowIndices.Count
+    if ($total -eq 0) {
+        Save-Inventory -Rows $Rows
+        Set-State -ActionName $ActionName -Phase $Phase -Percent 100 -Message ($LabelPrefix + ' 100%') -Running $false
+        return
+    }
+
+    $active = New-Object System.Collections.ArrayList
+    $next = 0
+    $done = 0
+    $workerId = 0
+
+    Set-State -ActionName $ActionName -Phase $Phase -Percent 0 -Message ($LabelPrefix + ' 0%') -Running $true
+
+    while ($done -lt $total) {
+        while ($active.Count -lt $Parallel -and $next -lt $total) {
+            $workerId++
+            $rowIndex = $RowIndices[$next]
+            $next++
+            $worker = Start-WorkerProcess -Row $Rows[$rowIndex] -WorkerId $workerId -RowIndex $rowIndex
+            [void]$active.Add($worker)
+        }
+
+        for ($j = $active.Count - 1; $j -ge 0; $j--) {
+            $w = $active[$j]
+            $timedOut = ((Get-Date) - $w.started).TotalMinutes -gt 90
+            $finished = $w.process.HasExited -or $timedOut
+
+            if ($finished) {
+                if ($timedOut -and !$w.process.HasExited) {
+                    try { $w.process.Kill() } catch { }
+                }
+
+                $row = $Rows[$w.rowIndex]
+                $row.attemptCount = [int]$row.attemptCount + 1
+
+                $res = $null
+                if (Test-Path -LiteralPath $w.resultPath) {
+                    try { $res = Read-Json -Path $w.resultPath } catch { $res = $null }
+                }
+
+                if ($res -and $res.ok) {
+                    $row.status = 'Copied'
+                    $row.message = [string]$res.message
+                    $row.destinationPath = [string]$res.destinationPath
+                } else {
+                    $row.status = 'Errored'
+                    if ($res -and $res.message) {
+                        $row.message = [string]$res.message
+                    } elseif ($timedOut) {
+                        $row.message = 'Copy worker timed out.'
+                    } else {
+                        $row.message = 'Copy worker failed without a usable result.'
+                    }
+                }
+
+                $row.lastUpdatedUtc = (Get-Date).ToUniversalTime().ToString('o')
+                $done++
+                $percent = [math]::Floor(($done * 100) / [math]::Max(1, $total))
+
+                Save-Inventory -Rows $Rows
+                Set-State -ActionName $ActionName -Phase $Phase -Percent $percent -Message ($LabelPrefix + ' ' + $percent + '%') -Running $true
+
+                [void]$active.RemoveAt($j)
+            }
+        }
+
+        Start-Sleep -Milliseconds 300
+    }
+
+    Save-Inventory -Rows $Rows
+    Set-State -ActionName $ActionName -Phase $Phase -Percent 100 -Message ($LabelPrefix + ' 100%') -Running $false
+}
+
+function Run-CopyAction {
+    param(
+        [string]$DestinationRoot,
+        [string]$SourceRootName,
+        [string]$StorageName,
+        [int]$Parallel
+    )
+
+    Save-Inventory -Rows @()
+    Set-State -ActionName 'Copy' -Phase 'Scanning' -Percent 0 -Message 'Scanning source...' -Running $true
+
+    $rows = Get-InventoryRows -SourceRootName $SourceRootName -StorageName $StorageName
+    Save-Inventory -Rows $rows
+
+    Set-State -ActionName 'Copy' -Phase 'CreateSubfolders' -Percent 0 -Message 'Create subfolders...' -Running $true
+    Create-SubfoldersSingleThread -Rows $rows -DestinationRoot $DestinationRoot
+
+    $indices = New-Object System.Collections.Generic.List[int]
+    for ($i = 0; $i -lt $rows.Count; $i++) {
+        if ($rows[$i].status -eq 'Identified') { [void]$indices.Add($i) }
+    }
+
+    Run-ParallelCopy -Rows $rows -RowIndices $indices.ToArray() -Parallel $Parallel -ActionName 'Copy' -Phase 'Copying' -LabelPrefix 'Copying...' -DestinationRoot $DestinationRoot -SourceRootName $SourceRootName -StorageName $StorageName
+}
+
+function Run-AnalyseAction {
+    param([string]$DestinationRoot)
+
+    $rows = Read-Inventory
+    if ($rows.Count -eq 0) {
+        Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent 100 -Message 'Analyzing... 100%' -Running $false
+        return
+    }
+
+    $total = $rows.Count
+    $done = 0
+
+    Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent 0 -Message 'Analyzing... 0%' -Running $true
+
+    for ($i = 0; $i -lt $rows.Count; $i++) {
+        $row = $rows[$i]
+        $expectedPath = Get-DestinationPathForRow -Row $row -DestinationRoot $DestinationRoot
+
+        if (Test-Path -LiteralPath $expectedPath -PathType Leaf) {
+            $fileInfo = Get-Item -LiteralPath $expectedPath
+            if ($fileInfo.Length -gt 0) {
+                $row.status = 'Success'
+                $row.message = 'Destination exists and size is non-zero.'
+                $row.destinationPath = $expectedPath
+            } else {
+                $row.status = 'Errored'
+                $row.message = 'Destination exists but size is zero.'
+                $row.destinationPath = $expectedPath
+            }
+        } else {
+            $row.status = 'Errored'
+            $row.message = 'Destination file is missing.'
+            $row.destinationPath = $expectedPath
+        }
+
+        $row.lastUpdatedUtc = (Get-Date).ToUniversalTime().ToString('o')
+
+        $done++
+        if (($done % 10) -eq 0 -or $done -eq $total) {
+            $percent = [math]::Floor(($done * 100) / [math]::Max(1, $total))
+            Save-Inventory -Rows $rows
+            Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent $percent -Message ('Analyzing... ' + $percent + '%') -Running $true
+        }
+    }
+
+    Save-Inventory -Rows $rows
+    Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent 100 -Message 'Analyzing... 100%' -Running $false
+}
+
+function Run-RetryAction {
+    param(
+        [string]$DestinationRoot,
+        [string]$SourceRootName,
+        [string]$StorageName,
+        [int]$Parallel
+    )
+
+    $rows = Read-Inventory
+    if ($rows.Count -eq 0) {
+        Set-State -ActionName 'Retry' -Phase 'Retrying' -Percent 100 -Message 'Reattempt copy... 100%' -Running $false
+        return
+    }
+
+    $indices = New-Object System.Collections.Generic.List[int]
+    for ($i = 0; $i -lt $rows.Count; $i++) {
+        if ($rows[$i].status -eq 'Errored') {
+            [void]$indices.Add($i)
+        }
+    }
+
+    Run-ParallelCopy -Rows $rows -RowIndices $indices.ToArray() -Parallel $Parallel -ActionName 'Retry' -Phase 'Retrying' -LabelPrefix 'Reattempt copy...' -DestinationRoot $DestinationRoot -SourceRootName $SourceRootName -StorageName $StorageName
+}
+
+try {
+    $sourceCfg = (Read-Text -Path $sourcePathFile).Trim()
+    $destinationRoot = (Read-Text -Path $destinationPathFile).Trim()
+    $parallelRaw = (Read-Text -Path $parallelPathFile).Trim()
+
+    if ([string]::IsNullOrWhiteSpace($sourceCfg)) { throw 'Source path configuration is empty.' }
+    if ([string]::IsNullOrWhiteSpace($destinationRoot)) { throw 'Destination path configuration is empty.' }
+
+    Ensure-Directory -Path $destinationRoot
+
+    $parts = $sourceCfg.Trim('\') -split '\\'
+    if ($parts.Count -lt 3) {
+        throw 'SOURCE_FOLDER must be in the form This PC\\Apple iPhone\\Internal Storage.'
+    }
+
+    $sourceRootName = $parts[$parts.Count - 2]
+    $storageName = $parts[$parts.Count - 1]
+
+    $parallel = 1
+    if ($parallelRaw -and [int]::TryParse($parallelRaw, [ref]$parallel)) {
+        $parallel = [math]::Max(1, [math]::Min(100, $parallel))
+    }
+
+    if ($Action -eq 'Worker') {
+        if ([string]::IsNullOrWhiteSpace($TaskFile)) { throw 'Task file path is required for Worker action.' }
+
+        $task = Read-Json -Path $TaskFile
+        if ($null -eq $task) { throw 'Task JSON is empty or invalid.' }
+
+        $result = $null
+        try {
+            $result = Invoke-CopyOne -Row $task -DestinationRoot $destinationRoot -SourceRootName $sourceRootName -StorageName $storageName
+        } catch {
+            $result = [pscustomobject]@{
+                ok = $false
+                status = 'Errored'
+                message = $_.Exception.Message
+                destinationPath = ''
+            }
+        }
+
+        $workerId = [IO.Path]::GetFileNameWithoutExtension($TaskFile).Replace('task_', '')
+        $resultPath = Join-Path $RunDir ("task_{0}.result.json" -f $workerId)
+        Write-JsonAtomic -Path $resultPath -Object $result
+        exit
+    }
+
+    if ($Action -eq 'Copy') {
+        Run-CopyAction -DestinationRoot $destinationRoot -SourceRootName $sourceRootName -StorageName $storageName -Parallel $parallel
+    } elseif ($Action -eq 'Analyse') {
+        Run-AnalyseAction -DestinationRoot $destinationRoot
+    } elseif ($Action -eq 'Retry') {
+        Run-RetryAction -DestinationRoot $destinationRoot -SourceRootName $sourceRootName -StorageName $storageName -Parallel $parallel
+    } else {
+        throw "Unsupported Action '$Action'."
+    }
+}
+catch {
+    $msg = 'ERROR: ' + $_.Exception.Message
+    $safeAction = if ($Action) { $Action } else { 'Unknown' }
+    Set-State -ActionName $safeAction -Phase 'Failed' -Percent 100 -Message $msg -Running $false
+}
+</script>
+</body>
+</html>
