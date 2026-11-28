@@ -18,4 +18,26 @@ At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:42 char:1
 + ... ($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + ...
     + CategoryInfo          : OperationStopped: (IFileOperation ...09 (0x80070057):String) [], RuntimeException
     + FullyQualifiedErrorId : IFileOperation failed. HRESULT=-2147024809 (0x80070057)
+ ===============================
+IFileOperation failed. HRESULT=-2147024809 (0x80070057)
+At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:55 char:15
++ ... ($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (IFileOperation ...09 (0x80070057):String) [], RuntimeException
+    + FullyQualifiedErrorId : IFileOperation failed. HRESULT=-2147024809 (0x80070057)
  
+===================
+SOURCE_PATH=This PC\Apple iPhone\Internal Storage\\202604__\IMG_0082.MOV
+DESTINATION_FOLDER=D:\Padmakumar\PhotosAndVideos\202604__
+DESTINATION_NAME=IMG_0082.MOV
+SCRIPT=C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -STA -File "C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1" -SourcePath "This PC\Apple iPhone\Internal Storage\\202604__\IMG_0082.MOV" -DestinationFolder "D:\Padmakumar\PhotosAndVideos\202604__" -DestinationName "IMG_0082.MOV"
+IFileOperation failed. HRESULT=-2147024894 (0x80070002)
+At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:55 char:15
++ ... ($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (IFileOperation ...94 (0x80070002):String) [], RuntimeException
+    + FullyQualifiedErrorId : IFileOperation failed. HRESULT=-2147024894 (0x80070002)
+
+EXIT_CODE=1
+Press Enter to close:
