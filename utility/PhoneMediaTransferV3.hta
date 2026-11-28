@@ -240,6 +240,134 @@ function getSourceStorageFolderRoot(shell){
     return phoneFolder ? findChildFolderSource(phoneFolder, sourceParts[2]) : null;
 }
 
+function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){
+    if (arrayRows.length === 0) {
+        setStatus("Copy completed");
+        return;
+    }
+    var sourceStorageFolderRoot = getSourceStorageFolderRoot(shell);
+    window.setTimeout(function(){
+        var row = arrayRows.splice(0, 1)[0];
+        var relativePath = row.cells[1].innerText;
+        var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
+        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
+        var fileName = relativePath.substring(relativePath.lastIndexOf("\\") + 1);
+        var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
+        var errorText = sourceItem ? copyOneFileUsingIFileOp(String(sourceItem.Path), destinationFolderPath, fileName, fso) : "Source item not found";
+        updateRowCopyResult(row, destinationFilePath, errorText, fso);
+        var nDone = nCountTotal - arrayRows.length;
+        var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
+        setStatus("Copying files..." + nPercentComplete + "%");
+        copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
+    }, 500);
+}
+
+function copyOneFileUsingIFileOp(sourceParsingPath, destinationFolderPath, destinationName, fso){
+    try {
+        var scriptPath = ensureIFileOpScriptPath(fso);
+        var wsh = new ActiveXObject("WScript.Shell");
+        var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -STA -File \"" + scriptPath + "\" -SourcePath \"" + String(sourceParsingPath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\"";
+        var exec = wsh.Exec(cmd);
+        while (exec.Status === 0) {}
+        if (exec.ExitCode !== 0) {
+            return exec.StdErr.ReadAll() || "IFileOperation failed";
+        }
+        return "";
+    } catch (ex) {
+        return ex.message || String(ex);
+    }
+}
+
+function copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){
+    if (arrayRows.length === 0) {
+        setStatus("Copy completed");
+        return;
+    }
+    var sourceStorageFolderRoot = getSourceStorageFolderRoot(shell);
+    window.setTimeout(function(){
+        var row = arrayRows.splice(0, 1)[0];
+        var relativePath = row.cells[1].innerText;
+        var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
+        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
+        var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
+        var destinationFolder = shell.Namespace(destinationFolderPath);
+        var errorText = "";
+        if (sourceItem && destinationFolder) {
+            try {
+                destinationFolder.CopyHere(sourceItem, 16);
+            } catch (ex) {
+                errorText = ex.message || String(ex);
+            }
+        } else {
+            errorText = "Source or destination not found";
+        }
+        updateRowCopyResult(row, destinationFilePath, errorText, fso);
+        var nDone = nCountTotal - arrayRows.length;
+        var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
+        setStatus("Copying files..." + nPercentComplete + "%");
+        copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
+    }, 500);
+}
+
+
+function ensureIFileOpScriptPath(fso){
+    var wsh = new ActiveXObject("WScript.Shell");
+    var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
+    var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp_v2.ps1";
+    if (window.iFileOpScriptPath === psPath && fso.FileExists(psPath)) {
+        return psPath;
+    }
+    var ps = [
+            "param([string]$SourcePath,[string]$DestinationFolder,[string]$DestinationName)",
+            "$ErrorActionPreference='Stop'",
+            "$code=@'",
+            "using System;",
+            "using System.Runtime.InteropServices;",
+            "[ComImport,Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
+            "interface IShellItem {",
+            "[PreserveSig]int BindToHandler(IntPtr pbc,ref Guid bhid,ref Guid riid,out IntPtr ppv);",
+            "[PreserveSig]int GetParent(out IntPtr ppsi);",
+            "[PreserveSig]int GetDisplayName(uint sigdnName,out IntPtr ppszName);",
+            "[PreserveSig]int GetAttributes(uint sfgaoMask,out uint psfgaoAttribs);",
+            "[PreserveSig]int Compare(IntPtr psi,uint hint,out int piOrder);",
+            "}",
+            "[ComImport,Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
+            "interface IFileOperation {",
+            "[PreserveSig]int Advise(IntPtr sink,out uint cookie);[PreserveSig]int Unadvise(uint cookie);[PreserveSig]int SetOperationFlags(uint flags);[PreserveSig]int SetProgressMessage([MarshalAs(UnmanagedType.LPWStr)]string msg);[PreserveSig]int SetProgressDialog(IntPtr dialog);[PreserveSig]int SetProperties(IntPtr props);[PreserveSig]int SetOwnerWindow(IntPtr hwnd);[PreserveSig]int ApplyPropertiesToItem(IShellItem item);[PreserveSig]int ApplyPropertiesToItems(IntPtr items);[PreserveSig]int RenameItem(IShellItem item,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int RenameItems(IntPtr items,[MarshalAs(UnmanagedType.LPWStr)]string name);[PreserveSig]int MoveItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int MoveItems(IntPtr items,IShellItem dest);[PreserveSig]int CopyItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int CopyItems(IntPtr items,IShellItem dest);[PreserveSig]int DeleteItem(IShellItem item,IntPtr sink);[PreserveSig]int DeleteItems(IntPtr items);[PreserveSig]int NewItem(IShellItem dest,uint attrs,[MarshalAs(UnmanagedType.LPWStr)]string name,[MarshalAs(UnmanagedType.LPWStr)]string template,IntPtr sink);[PreserveSig]int PerformOperations();[PreserveSig]int GetAnyOperationsAborted([MarshalAs(UnmanagedType.Bool)]out bool aborted);",
+            "}",
+            "static class Native {",
+            "[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHCreateItemFromParsingName(string path,IntPtr bind,ref Guid iid,out IShellItem item);",
+            "}",
+            "public static class PhoneFileOperation {",
+            "public static int Copy(string sourceParsingName,string destinationFolder,string destinationName){",
+            "Guid iid=new Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"); IShellItem src=null,dst=null; IFileOperation op=null;",
+            "int srcHr=Native.SHCreateItemFromParsingName(sourceParsingName,IntPtr.Zero,ref iid,out src); if(srcHr!=0) return srcHr;",
+            "int dstHr=Native.SHCreateItemFromParsingName(destinationFolder,IntPtr.Zero,ref iid,out dst); if(dstHr!=0) return dstHr;",
+            "try{",
+            "op=(IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\")));",
+            "op.SetOperationFlags(0x10|0x4|0x400|0x200);",
+            "int q=op.CopyItem(src,dst,destinationName,IntPtr.Zero); if(q!=0) return q;",
+            "int hr=op.PerformOperations(); bool aborted; op.GetAnyOperationsAborted(out aborted);",
+            "if(aborted && hr==0) return unchecked((int)0x80004004);",
+            "return hr;",
+            "} finally {",
+            "if(op!=null) Marshal.ReleaseComObject(op); if(src!=null) Marshal.ReleaseComObject(src); if(dst!=null) Marshal.ReleaseComObject(dst);",
+            "}",
+            "}",
+            "}",
+            "'@",
+            "if(-not ('PhoneFileOperation' -as [type])){Add-Type -TypeDefinition $code -Language CSharp}",
+            "$hr=[PhoneFileOperation]::Copy($SourcePath,$DestinationFolder,$DestinationName)",
+            "if($hr -ne 0){$hrHex=('{0:X8}' -f ([int64]$hr -band 0xFFFFFFFFL));throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + $hrHex + ')')}",
+            "'OK'"
+        ].join("\r\n");
+    var ts = fso.CreateTextFile(psPath, true);
+    ts.Write(ps);
+    ts.Close();
+    window.iFileOpScriptPath = psPath;
+    return psPath;
+}
+
 function getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath){
     if (!sourceStorageFolderRoot) {
         return null;
@@ -270,101 +398,6 @@ function updateRowCopyResult(row, destinationFilePath, errorText, fso){
     }
     row.cells[2].innerText = "Errored";
     row.cells[3].innerText = errorText || "Copy failed - destination missing";
-}
-
-function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){
-    if (arrayRows.length === 0) {
-        setStatus("Copy completed");
-        return;
-    }
-    var sourceStorageFolderRoot = getSourceStorageFolderRoot(shell);
-    window.setTimeout(function(){
-        var row = arrayRows.splice(0, 1)[0];
-        var relativePath = row.cells[1].innerText;
-        var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
-        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
-        var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
-        var errorText = sourceItem ? copyOneFileUsingIFileOp(String(sourceItem.Path), destinationFolderPath, fso) : "Source item not found";
-        updateRowCopyResult(row, destinationFilePath, errorText, fso);
-        var nDone = nCountTotal - arrayRows.length;
-        var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
-        setStatus("Copying files..." + nPercentComplete + "%");
-        //copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
-    }, 500);
-}
-
-function copyOneFileUsingIFileOp(sourceParsingPath, destinationFolderPath, fso){
-    try {
-        var scriptPath = ensureIFileOpScriptPath(fso);
-        var wsh = new ActiveXObject("WScript.Shell");
-        var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -STA -File \"" + scriptPath + "\" -SourcePath \"" + String(sourceParsingPath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\"";
-        var exec = wsh.Exec(cmd);
-        while (exec.Status === 0) {}
-        if (exec.ExitCode !== 0) {
-            return exec.StdErr.ReadAll() || "IFileOperation failed";
-        }
-        return "";
-    } catch (ex) {
-        return ex.message || String(ex);
-    }
-}
-
-function ensureIFileOpScriptPath(fso){
-    var wsh = new ActiveXObject("WScript.Shell");
-    var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
-    var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp_v2.ps1";
-    if (window.iFileOpScriptPath === psPath && fso.FileExists(psPath)) {
-        return psPath;
-    }
-    var ps = [
-            "param([string]$SourcePath,[string]$DestinationFolder)",
-            "$ErrorActionPreference='Stop'",
-            "$code=@'",
-            "using System;",
-            "using System.Runtime.InteropServices;",
-            "[ComImport,Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
-            "interface IShellItem {",
-            "[PreserveSig]int BindToHandler(IntPtr pbc,ref Guid bhid,ref Guid riid,out IntPtr ppv);",
-            "[PreserveSig]int GetParent(out IntPtr ppsi);",
-            "[PreserveSig]int GetDisplayName(uint sigdnName,out IntPtr ppszName);",
-            "[PreserveSig]int GetAttributes(uint sfgaoMask,out uint psfgaoAttribs);",
-            "[PreserveSig]int Compare(IntPtr psi,uint hint,out int piOrder);",
-            "}",
-            "[ComImport,Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
-            "interface IFileOperation {",
-            "[PreserveSig]int Advise(IntPtr sink,out uint cookie);[PreserveSig]int Unadvise(uint cookie);[PreserveSig]int SetOperationFlags(uint flags);[PreserveSig]int SetProgressMessage([MarshalAs(UnmanagedType.LPWStr)]string msg);[PreserveSig]int SetProgressDialog(IntPtr dialog);[PreserveSig]int SetProperties(IntPtr props);[PreserveSig]int SetOwnerWindow(IntPtr hwnd);[PreserveSig]int ApplyPropertiesToItem(IShellItem item);[PreserveSig]int ApplyPropertiesToItems(IntPtr items);[PreserveSig]int RenameItem(IShellItem item,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int RenameItems(IntPtr items,[MarshalAs(UnmanagedType.LPWStr)]string name);[PreserveSig]int MoveItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int MoveItems(IntPtr items,IShellItem dest);[PreserveSig]int CopyItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int CopyItems(IntPtr items,IShellItem dest);[PreserveSig]int DeleteItem(IShellItem item,IntPtr sink);[PreserveSig]int DeleteItems(IntPtr items);[PreserveSig]int NewItem(IShellItem dest,uint attrs,[MarshalAs(UnmanagedType.LPWStr)]string name,[MarshalAs(UnmanagedType.LPWStr)]string template,IntPtr sink);[PreserveSig]int PerformOperations();[PreserveSig]int GetAnyOperationsAborted([MarshalAs(UnmanagedType.Bool)]out bool aborted);",
-            "}",
-            "static class Native {",
-            "[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHCreateItemFromParsingName(string path,IntPtr bind,ref Guid iid,out IShellItem item);",
-            "}",
-            "public static class PhoneFileOperation {",
-            "public static int Copy(string sourceParsingName,string destinationFolder){",
-            "Guid iid=new Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"); IShellItem src=null,dst=null; IFileOperation op=null;",
-            "int srcHr=Native.SHCreateItemFromParsingName(sourceParsingName,IntPtr.Zero,ref iid,out src); if(srcHr!=0) return srcHr;",
-            "int dstHr=Native.SHCreateItemFromParsingName(destinationFolder,IntPtr.Zero,ref iid,out dst); if(dstHr!=0) return dstHr;",
-            "try{",
-            "op=(IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\")));",
-            "op.SetOperationFlags(0x10|0x4|0x400|0x200);",
-            "int q=op.CopyItem(src,dst,null,IntPtr.Zero); if(q!=0) return q;",
-            "int hr=op.PerformOperations(); bool aborted; op.GetAnyOperationsAborted(out aborted);",
-            "if(aborted && hr==0) return unchecked((int)0x80004004);",
-            "return hr;",
-            "} finally {",
-            "if(op!=null) Marshal.ReleaseComObject(op); if(src!=null) Marshal.ReleaseComObject(src); if(dst!=null) Marshal.ReleaseComObject(dst);",
-            "}",
-            "}",
-            "}",
-            "'@",
-            "if(-not ('PhoneFileOperation' -as [type])){Add-Type -TypeDefinition $code -Language CSharp}",
-            "$hr=[PhoneFileOperation]::Copy($SourcePath,$DestinationFolder)",
-            "if($hr -ne 0){$hrHex=('{0:X8}' -f ([int64]$hr -band 0xFFFFFFFFL));throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + $hrHex + ')')}",
-            "'OK'"
-        ].join("\r\n");
-    var ts = fso.CreateTextFile(psPath, true);
-    ts.Write(ps);
-    ts.Close();
-    window.iFileOpScriptPath = psPath;
-    return psPath;
 }
 
 </script>
