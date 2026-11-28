@@ -310,14 +310,13 @@ function copyOneFileUsingIFileOp(sourceParsingPath, destinationFolderPath, fso){
 }
 
 function ensureIFileOpScriptPath(fso){
-    if (window.iFileOpScriptPath && fso.FileExists(window.iFileOpScriptPath)) {
-        return window.iFileOpScriptPath;
-    }
     var wsh = new ActiveXObject("WScript.Shell");
     var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
-    var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp.ps1";
-    if (!fso.FileExists(psPath)) {
-        var ps = [
+    var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp_v2.ps1";
+    if (window.iFileOpScriptPath === psPath && fso.FileExists(psPath)) {
+        return psPath;
+    }
+    var ps = [
             "param([string]$SourcePath,[string]$DestinationFolder)",
             "$ErrorActionPreference='Stop'",
             "$code=@'",
@@ -358,13 +357,12 @@ function ensureIFileOpScriptPath(fso){
             "'@",
             "if(-not ('PhoneFileOperation' -as [type])){Add-Type -TypeDefinition $code -Language CSharp}",
             "$hr=[PhoneFileOperation]::Copy($SourcePath,$DestinationFolder)",
-            "if($hr -ne 0){throw ('IFileOperation failed. HRESULT=0x{0:X8}' -f ([uint32]$hr))}",
+            "if($hr -ne 0){$hrHex=('{0:X8}' -f ([int64]$hr -band 0xFFFFFFFFL));throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + $hrHex + ')')}",
             "'OK'"
         ].join("\r\n");
-        var ts = fso.CreateTextFile(psPath, true);
-        ts.Write(ps);
-        ts.Close();
-    }
+    var ts = fso.CreateTextFile(psPath, true);
+    ts.Write(ps);
+    ts.Close();
     window.iFileOpScriptPath = psPath;
     return psPath;
 }
