@@ -145,6 +145,7 @@ function scanSourceFiles(){
 	setStatus("Scanning source...");
 	window.setTimeout( function(){
 		var strSourcePath = document.getElementById("sourceInput").value;
+		var relativeFolderNames = [];
 		var relativeFileNames = [];
 		var shell = new ActiveXObject("Shell.Application");
 		var parts = strSourcePath.split("\\");
@@ -167,10 +168,10 @@ function scanSourceFiles(){
             var items = folder.Items();
             for (var n = new Enumerator(items); !n.atEnd(); n.moveNext()) {
                 var child = n.item();
-                var name = String(child.Name || "");
-                if (!name) { continue; }
+                var name = child.Name;
                 var relPath = prefix ? (prefix + "\\" + name) : name;
                 if (child.IsFolder) {
+					relativeFolderNames.push(relPath);
                     collectRelativePaths(child.GetFolder, relPath);
                 } else {
                     relativeFileNames.push(relPath);
@@ -178,14 +179,15 @@ function scanSourceFiles(){
             }
         }
         collectRelativePaths(storageFolder, "");
-		window.relativeFileNames = relativeFileNames;		
+		window.relativeFileNames = relativeFileNames;	
+		window.relativeFolderNames = relativeFolderNames;
 		displayScannedFiles();
 	}, 0); //End of setTimeout	
 }
 
 function displayScannedFiles(){
-	var relativeFileNames = window.relativeFileNames;
-	setStatus("Collected " + relativeFileNames.length + " relative file name(s).");
+	var relativeFileNames = window.relativeFolderNames;
+	setStatus("Scanned " + relativeFileNames.length + " file(s)");
 	window.setTimeout( function(){
         var rowsBody = document.getElementById("rows");
         while (rowsBody.rows.length > 0) {
@@ -195,10 +197,10 @@ function displayScannedFiles(){
             var row = rowsBody.insertRow(-1);
             row.insertCell(-1).innerText = (i + 1);
             row.insertCell(-1).innerText = relativeFileNames[i];
-            row.insertCell(-1).innerText = "Pending";
-            row.insertCell(-1).innerText = "";
-        }		
-	}, 0); //End of setTimeout	
+            row.insertCell(-1).innerText = "Identified";
+            row.insertCell(-1).innerText = "Identified during scan";
+        }
+	}, 500); //End of setTimeout
 }
 
 
