@@ -8,7 +8,7 @@ $SOURCE_FOLDER = 'This PC\Apple iPhone\Internal Storage'
 $DESTINATION_FOLDER = 'D:\Padmakumar\PhotosAndVideos'
 $RELATIVE_PATH = '202604__\IMG_0082.MOV'
 
-$sourcePath = $SOURCE_FOLDER.TrimEnd('\\') + '\\' + $RELATIVE_PATH
+$sourcePath = $SOURCE_FOLDER.TrimEnd('\') + '\' + $RELATIVE_PATH
 $destinationSubFolder = Split-Path -Path $RELATIVE_PATH -Parent
 $destinationFolder = if ([string]::IsNullOrWhiteSpace($destinationSubFolder)) {
     $DESTINATION_FOLDER
