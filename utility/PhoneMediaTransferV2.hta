@@ -143,12 +143,14 @@ var PARALLEL_COUNT = 1;
 var fso = null;
 var sh = null;
 var runDir = "";
+var messageDir = "";
 var psPath = "";
 var stopFilePath = "";
 var pollHandle = null;
 var isBusy = false;
 var lastStateText = "";
 var lastInventoryText = "";
+var rowsBySerial = {};
 
 function byId(id) { return document.getElementById(id); }
 
@@ -181,6 +183,110 @@ function setStatus(text) {
     byId("status").innerText = text;
 }
 
+function resetRowsCache() {
+    rowsBySerial = {};
+    renderRows([]);
+}
+
+function getSerialValue(row, fallback) {
+    var n = parseInt(row && row.serial, 10);
+    if (!isNaN(n) && n > 0) { return n; }
+    return fallback;
+}
+
+function upsertRow(row, fallbackSerial) {
+    if (!row) { return false; }
+    var serial = getSerialValue(row, fallbackSerial || 0);
+    if (!serial || serial < 1) { return false; }
+
+    var existing = rowsBySerial[serial];
+    if (!existing) {
+        rowsBySerial[serial] = {
+            serial: serial,
+            relativePath: row.relativePath || "",
+            status: row.status || "",
+            message: row.message || "",
+            destinationPath: row.destinationPath || "",
+            attemptCount: row.attemptCount || 0,
+            lastUpdatedUtc: row.lastUpdatedUtc || ""
+        };
+        return true;
+    }
+
+    var changed = false;
+    var fields = ["relativePath", "status", "message", "destinationPath", "attemptCount", "lastUpdatedUtc"];
+    for (var i = 0; i < fields.length; i++) {
+        var key = fields[i];
+        if (row[key] !== undefined && existing[key] !== row[key]) {
+            existing[key] = row[key];
+            changed = true;
+        }
+    }
+
+    if (existing.serial !== serial) {
+        existing.serial = serial;
+        changed = true;
+    }
+
+    return changed;
+}
+
+function replaceRowsFromInventory(rows) {
+    rowsBySerial = {};
+    for (var i = 0; i < rows.length; i++) {
+        upsertRow(rows[i], i + 1);
+    }
+    renderRowsFromCache();
+}
+
+function renderRowsFromCache() {
+    var rows = [];
+    for (var k in rowsBySerial) {
+        if (rowsBySerial.hasOwnProperty(k)) {
+            rows.push(rowsBySerial[k]);
+        }
+    }
+
+    rows.sort(function (a, b) {
+        return getSerialValue(a, 0) - getSerialValue(b, 0);
+    });
+
+    renderRows(rows);
+}
+
+function applyThreadMessages() {
+    if (!messageDir || !fso.FolderExists(messageDir)) { return; }
+
+    var changed = false;
+    try {
+        var folder = fso.GetFolder(messageDir);
+        var files = new Enumerator(folder.Files);
+        for (; !files.atEnd(); files.moveNext()) {
+            var file = files.item();
+            var name = String(file.Name || "");
+            if (!/^\d+\.json$/i.test(name)) { continue; }
+
+            var text = readTextUnicode(file.Path);
+            if (!text) { continue; }
+
+            try {
+                var row = JSON.parse(text);
+                if (upsertRow(row, 0)) {
+                    changed = true;
+                }
+            } catch (e1) {
+                // Ignore transient parse errors while writer is swapping files.
+            }
+        }
+    } catch (e2) {
+        // Best effort only.
+    }
+
+    if (changed) {
+        renderRowsFromCache();
+    }
+}
+
 function launch(action, extraArgs) {
     var cmd = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "' + psPath + '" -Action ' + action + ' -RunDir "' + runDir + '"';
     if (extraArgs) { cmd += " " + extraArgs; }
@@ -199,6 +305,7 @@ function startCopy() {
     byId("parallelInput").value = n;
     writeTextUnicode(runDir + "\\parallel.txt", String(n));
     writeTextUnicode(runDir + "\\inventory.json", "[]");
+    resetRowsCache();
     writeTextUnicode(runDir + "\\state.json", '{"action":"Copy","phase":"Scanning","percent":0,"message":"Scanning source...","running":true}');
 
     setBusyUI(true);
@@ -235,7 +342,7 @@ function startRetry() {
 function startResetAll() {
     writeTextUnicode(runDir + "\\inventory.json", "[]");
     lastInventoryText = "[]";
-    renderRows([]);
+    resetRowsCache();
     writeTextUnicode(runDir + "\\state.json", '{"action":"ResetAll","phase":"Resetting","percent":0,"message":"Resetting...","running":true}');
     setBusyUI(true);
     setStatus("Resetting...");
@@ -303,11 +410,13 @@ function poll() {
         lastInventoryText = inventoryText;
         try {
             var rows = JSON.parse(inventoryText);
-            renderRows(rows);
+            replaceRowsFromInventory(rows);
         } catch (e2) {
             setStatus("Inventory parse error: " + e2.message);
         }
     }
+
+    applyThreadMessages();
 }
 
 function init() {
@@ -321,6 +430,10 @@ function init() {
     runDir = sh.ExpandEnvironmentStrings("%TEMP%") + "\\PhoneMediaTransferV2";
     if (!fso.FolderExists(runDir)) {
         fso.CreateFolder(runDir);
+    }
+    messageDir = runDir + "\\threads-message";
+    if (!fso.FolderExists(messageDir)) {
+        fso.CreateFolder(messageDir);
     }
     stopFilePath = runDir + "\\stop.request";
     try {
@@ -421,25 +534,174 @@ $sourcePathFile = Join-Path $RunDir 'source.txt'
 $destinationPathFile = Join-Path $RunDir 'destination.txt'
 $parallelPathFile = Join-Path $RunDir 'parallel.txt'
 $stopPath = Join-Path $RunDir 'stop.request'
+$threadMessageDir = Join-Path $RunDir 'threads-message'
 
 function Write-TextAtomic {
     param([string]$Path, [string]$Text)
-    $tmp = "$Path.tmp"
-    [IO.File]::WriteAllText($tmp, $Text, [Text.Encoding]::Unicode)
-    if (Test-Path -LiteralPath $Path) { Remove-Item -LiteralPath $Path -Force }
-    Move-Item -LiteralPath $tmp -Destination $Path -Force
+    Invoke-WithFileRetry -Operation "write '$Path'" -Action {
+        $tmp = "{0}.{1}.tmp" -f $Path, ([guid]::NewGuid().ToString('N'))
+        [IO.File]::WriteAllText($tmp, $Text, [Text.Encoding]::Unicode)
+
+        try {
+            if (Test-Path -LiteralPath $Path) {
+                [IO.File]::Replace($tmp, $Path, $null, $true)
+            } else {
+                [IO.File]::Move($tmp, $Path)
+            }
+        }
+        finally {
+            if (Test-Path -LiteralPath $tmp) {
+                Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
 }
 
 function Read-Text {
     param([string]$Path)
     if (!(Test-Path -LiteralPath $Path)) { return '' }
-    return (Get-Content -LiteralPath $Path -Raw -Encoding Unicode)
+    return (Invoke-WithFileRetry -Operation "read '$Path'" -Action {
+        Get-Content -LiteralPath $Path -Raw -Encoding Unicode
+    })
+}
+
+function Test-IsFileLockException {
+    param([System.Exception]$Exception)
+
+    $current = $Exception
+    while ($null -ne $current) {
+        if ($current -is [System.IO.IOException] -or $current -is [System.UnauthorizedAccessException]) {
+            $h = $current.HResult
+            if ($h -eq -2147024864 -or $h -eq -2147024863) {
+                return $true
+            }
+
+            $msg = [string]$current.Message
+            if ($msg -match 'being used by another process' -or $msg -match 'cannot access the file') {
+                return $true
+            }
+        }
+        $current = $current.InnerException
+    }
+
+    return $false
+}
+
+function Invoke-WithFileRetry {
+    param(
+        [scriptblock]$Action,
+        [string]$Operation = 'file operation',
+        [int]$MaxAttempts = 80,
+        [int]$DelayMilliseconds = 75
+    )
+
+    for ($attempt = 1; $attempt -le $MaxAttempts; $attempt++) {
+        try {
+            return (& $Action)
+        }
+        catch {
+            $isLock = Test-IsFileLockException -Exception $_.Exception
+            if (-not $isLock -or $attempt -ge $MaxAttempts) {
+                throw
+            }
+            Start-Sleep -Milliseconds $DelayMilliseconds
+        }
+    }
+
+    throw "File retry exhausted for $Operation."
 }
 
 function Write-JsonAtomic {
     param([string]$Path, $Object)
     $json = ConvertTo-Json -InputObject $Object -Depth 20
     Write-TextAtomic -Path $Path -Text $json
+}
+
+function Ensure-ThreadMessageDirectory {
+    if (!(Test-Path -LiteralPath $threadMessageDir -PathType Container)) {
+        [void](New-Item -ItemType Directory -Path $threadMessageDir -Force)
+    }
+}
+
+function Clear-ThreadMessages {
+    Ensure-ThreadMessageDirectory
+    Get-ChildItem -LiteralPath $threadMessageDir -File -ErrorAction SilentlyContinue |
+        ForEach-Object {
+            try { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction Stop } catch { }
+        }
+}
+
+function Get-ThreadMessagePath {
+    param([int]$Serial)
+    Ensure-ThreadMessageDirectory
+    return (Join-Path $threadMessageDir ("{0}.json" -f $Serial))
+}
+
+function Write-ThreadMessage {
+    param($Row)
+
+    [int]$serial = 0
+    if ($null -eq $Row -or -not [int]::TryParse([string]$Row.serial, [ref]$serial) -or $serial -le 0) {
+        return
+    }
+
+    $payload = [pscustomobject]@{
+        serial = $serial
+        relativePath = [string]$Row.relativePath
+        status = [string]$Row.status
+        message = [string]$Row.message
+        destinationPath = [string]$Row.destinationPath
+        attemptCount = [int]$Row.attemptCount
+        lastUpdatedUtc = [string]$Row.lastUpdatedUtc
+    }
+
+    Write-JsonAtomic -Path (Get-ThreadMessagePath -Serial $serial) -Object $payload
+}
+
+function Apply-ThreadMessagesToRows {
+    param([object[]]$Rows)
+
+    if ($null -eq $Rows -or $Rows.Count -eq 0) { return $Rows }
+
+    Ensure-ThreadMessageDirectory
+    $rowMap = @{}
+    foreach ($row in $Rows) {
+        $rowMap[[string]$row.serial] = $row
+    }
+
+    $messageFiles = Get-ChildItem -LiteralPath $threadMessageDir -Filter '*.json' -File -ErrorAction SilentlyContinue
+    foreach ($msgFile in $messageFiles) {
+        [int]$serial = 0
+        if (-not [int]::TryParse($msgFile.BaseName, [ref]$serial) -or $serial -le 0) {
+            continue
+        }
+
+        $row = $rowMap[[string]$serial]
+        if ($null -eq $row) {
+            continue
+        }
+
+        $msg = $null
+        try {
+            $msg = Read-Json -Path $msgFile.FullName
+        }
+        catch {
+            $msg = $null
+        }
+
+        if ($null -eq $msg) {
+            continue
+        }
+
+        if ($msg.PSObject.Properties['relativePath']) { $row.relativePath = [string]$msg.relativePath }
+        if ($msg.PSObject.Properties['status']) { $row.status = [string]$msg.status }
+        if ($msg.PSObject.Properties['message']) { $row.message = [string]$msg.message }
+        if ($msg.PSObject.Properties['destinationPath']) { $row.destinationPath = [string]$msg.destinationPath }
+        if ($msg.PSObject.Properties['attemptCount']) { $row.attemptCount = [int]$msg.attemptCount }
+        if ($msg.PSObject.Properties['lastUpdatedUtc']) { $row.lastUpdatedUtc = [string]$msg.lastUpdatedUtc }
+    }
+
+    return $Rows
 }
 
 function Read-Json {
@@ -529,6 +791,17 @@ function Reset-RunDirectoryState {
                 ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue }
         } catch { }
     }
+
+    $threadDir = Join-Path $CurrentRunDir 'threads-message'
+    try {
+        if (Test-Path -LiteralPath $threadDir -PathType Container) {
+            Remove-Item -LiteralPath $threadDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    } catch { }
+
+    try {
+        [void](New-Item -ItemType Directory -Path $threadDir -Force)
+    } catch { }
 
     Write-TextAtomic -Path (Join-Path $CurrentRunDir 'inventory.json') -Text '[]'
     Write-TextAtomic -Path (Join-Path $CurrentRunDir 'state.json') -Text '{"action":"Idle","phase":"Idle","percent":0,"message":"Ready","running":false}'
@@ -1014,8 +1287,19 @@ function Start-WorkerProcess {
         [int]$RowIndex
     )
 
-    $taskPath = Join-Path $RunDir ("task_{0}.json" -f $WorkerId)
-    $resultPath = Join-Path $RunDir ("task_{0}.result.json" -f $WorkerId)
+    Ensure-ThreadMessageDirectory
+
+    [int]$serial = 0
+    if (-not [int]::TryParse([string]$Row.serial, [ref]$serial) -or $serial -le 0) {
+        $serial = $WorkerId
+    }
+
+    $taskPath = Join-Path $threadMessageDir ("{0}.task.json" -f $serial)
+    $resultPath = Join-Path $threadMessageDir ("{0}.json" -f $serial)
+
+    if (Test-Path -LiteralPath $taskPath) {
+        try { Remove-Item -LiteralPath $taskPath -Force -ErrorAction Stop } catch { }
+    }
 
     Write-JsonAtomic -Path $taskPath -Object $Row
 
@@ -1099,11 +1383,19 @@ function Run-ParallelCopy {
                 }
 
                 if ($res -and $res.ok) {
-                    $row.status = 'Copied'
+                    if ($res.PSObject.Properties['status'] -and $res.status) {
+                        $row.status = [string]$res.status
+                    } else {
+                        $row.status = 'Copied'
+                    }
                     $row.message = [string]$res.message
                     $row.destinationPath = [string]$res.destinationPath
                 } else {
-                    $row.status = 'Errored'
+                    if ($res -and $res.PSObject.Properties['status'] -and $res.status) {
+                        $row.status = [string]$res.status
+                    } else {
+                        $row.status = 'Errored'
+                    }
                     if ($res -and $res.message) {
                         $row.message = [string]$res.message
                     } elseif ($timedOut) {
@@ -1113,11 +1405,15 @@ function Run-ParallelCopy {
                     }
                 }
 
+                if ($res -and $res.PSObject.Properties['attemptCount']) {
+                    $row.attemptCount = [int]$res.attemptCount
+                }
+
                 $row.lastUpdatedUtc = (Get-Date).ToUniversalTime().ToString('o')
+                Write-ThreadMessage -Row $row
                 $done++
                 $percent = [math]::Floor(($done * 100) / [math]::Max(1, $total))
 
-                Save-Inventory -Rows $Rows
                 Set-State -ActionName $ActionName -Phase $Phase -Percent $percent -Message ($LabelPrefix + ' ' + $percent + '%') -Running $true
 
                 [void]$active.RemoveAt($j)
@@ -1139,6 +1435,7 @@ function Run-CopyAction {
         [int]$Parallel
     )
 
+    Clear-ThreadMessages
     Save-Inventory -Rows @()
     Set-State -ActionName 'Copy' -Phase 'Scanning' -Percent 0 -Message 'Scanning source...' -Running $true
 
@@ -1160,6 +1457,7 @@ function Run-AnalyseAction {
     param([string]$DestinationRoot)
 
     $rows = Read-Inventory
+    $rows = Apply-ThreadMessagesToRows -Rows $rows
     if ($rows.Count -eq 0) {
         Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent 100 -Message 'Analyzing... 100%' -Running $false
         return
@@ -1193,11 +1491,11 @@ function Run-AnalyseAction {
         }
 
         $row.lastUpdatedUtc = (Get-Date).ToUniversalTime().ToString('o')
+        Write-ThreadMessage -Row $row
 
         $done++
         if (($done % 10) -eq 0 -or $done -eq $total) {
             $percent = [math]::Floor(($done * 100) / [math]::Max(1, $total))
-            Save-Inventory -Rows $rows
             Set-State -ActionName 'Analyse' -Phase 'Analyzing' -Percent $percent -Message ('Analyzing... ' + $percent + '%') -Running $true
         }
     }
@@ -1215,6 +1513,7 @@ function Run-RetryAction {
     )
 
     $rows = Read-Inventory
+    $rows = Apply-ThreadMessagesToRows -Rows $rows
     if ($rows.Count -eq 0) {
         Set-State -ActionName 'Retry' -Phase 'Retrying' -Percent 100 -Message 'Reattempt copy... 100%' -Running $false
         return
@@ -1243,6 +1542,7 @@ try {
     if ([string]::IsNullOrWhiteSpace($destinationRoot)) { throw 'Destination path configuration is empty.' }
 
     Ensure-Directory -Path $destinationRoot
+    Ensure-ThreadMessageDirectory
 
     $parts = $sourceCfg.Trim('\') -split '\\'
     if ($parts.Count -lt 3) {
@@ -1263,11 +1563,11 @@ try {
         $task = Read-Json -Path $TaskFile
         if ($null -eq $task) { throw 'Task JSON is empty or invalid.' }
 
-        $result = $null
+        $copyResult = $null
         try {
-            $result = Invoke-CopyOne -Row $task -DestinationRoot $destinationRoot -SourceRootName $sourceRootName -StorageName $storageName
+            $copyResult = Invoke-CopyOne -Row $task -DestinationRoot $destinationRoot -SourceRootName $sourceRootName -StorageName $storageName
         } catch {
-            $result = [pscustomobject]@{
+            $copyResult = [pscustomobject]@{
                 ok = $false
                 status = 'Errored'
                 message = $_.Exception.Message
@@ -1275,8 +1575,26 @@ try {
             }
         }
 
-        $workerId = [IO.Path]::GetFileNameWithoutExtension($TaskFile).Replace('task_', '')
-        $resultPath = Join-Path $RunDir ("task_{0}.result.json" -f $workerId)
+        [int]$taskSerial = 0
+        [void][int]::TryParse([string]$task.serial, [ref]$taskSerial)
+
+        $result = [pscustomobject]@{
+            serial = $taskSerial
+            relativePath = [string]$task.relativePath
+            ok = [bool]$copyResult.ok
+            status = [string]$copyResult.status
+            message = [string]$copyResult.message
+            destinationPath = [string]$copyResult.destinationPath
+            attemptCount = [int]$task.attemptCount + 1
+            lastUpdatedUtc = (Get-Date).ToUniversalTime().ToString('o')
+        }
+
+        $taskFileName = [IO.Path]::GetFileName($TaskFile)
+        $resultFileName = $taskFileName
+        if ($taskFileName -like '*.task.json') {
+            $resultFileName = $taskFileName.Substring(0, $taskFileName.Length - '.task.json'.Length) + '.json'
+        }
+        $resultPath = Join-Path $threadMessageDir $resultFileName
         Write-JsonAtomic -Path $resultPath -Object $result
         exit
     }
