@@ -234,12 +234,6 @@ function copyFiles(){
     copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
 }
 
-function getSourceStorageFolderRoot(shell){
-    var sourceParts = document.getElementById("sourceInput").value.split("\\");
-    var phoneFolder = findChildFolderSource(shell.Namespace(17), sourceParts[1]);
-    return phoneFolder ? findChildFolderSource(phoneFolder, sourceParts[2]) : null;
-}
-
 function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){
     if (arrayRows.length === 0) {
         setStatus("Copy completed");
@@ -251,9 +245,8 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
         var relativePath = row.cells[1].innerText;
         var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
         var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
-        var fileName = relativePath.substring(relativePath.lastIndexOf("\\") + 1);
         var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
-        var errorText = sourceItem ? copyOneFileUsingIFileOp(String(sourceItem.Path), destinationFolderPath, fileName, fso) : "Source item not found";
+        var errorText = sourceItem ? copyOneFileUsingIFileOp(String(sourceItem.Path), destinationFolderPath, fso) : "Source item not found";
         updateRowCopyResult(row, destinationFilePath, errorText, fso);
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
@@ -262,11 +255,11 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
     }, 500);
 }
 
-function copyOneFileUsingIFileOp(sourceParsingPath, destinationFolderPath, destinationName, fso){
+function copyOneFileUsingIFileOp(sourceParsingPath, destinationFolderPath, fso){
     try {
         var scriptPath = ensureIFileOpScriptPath(fso);
         var wsh = new ActiveXObject("WScript.Shell");
-        var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -STA -File \"" + scriptPath + "\" -SourcePath \"" + String(sourceParsingPath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\"";
+        var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -STA -File \"" + scriptPath + "\" -SourcePath \"" + String(sourceParsingPath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\"";
         var exec = wsh.Exec(cmd);
         while (exec.Status === 0) {}
         if (exec.ExitCode !== 0) {
@@ -309,16 +302,16 @@ function copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRo
     }, 500);
 }
 
-
 function ensureIFileOpScriptPath(fso){
+    if (window.iFileOpScriptPath && fso.FileExists(window.iFileOpScriptPath)) {
+        return window.iFileOpScriptPath;
+    }
     var wsh = new ActiveXObject("WScript.Shell");
     var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
-    var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp_v2.ps1";
-    if (window.iFileOpScriptPath === psPath && fso.FileExists(psPath)) {
-        return psPath;
-    }
-    var ps = [
-            "param([string]$SourcePath,[string]$DestinationFolder,[string]$DestinationName)",
+    var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp.ps1";
+    if (!fso.FileExists(psPath)) {
+        var ps = [
+            "param([string]$SourcePath,[string]$DestinationFolder)",
             "$ErrorActionPreference='Stop'",
             "$code=@'",
             "using System;",
@@ -339,14 +332,14 @@ function ensureIFileOpScriptPath(fso){
             "[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHCreateItemFromParsingName(string path,IntPtr bind,ref Guid iid,out IShellItem item);",
             "}",
             "public static class PhoneFileOperation {",
-            "public static int Copy(string sourceParsingName,string destinationFolder,string destinationName){",
+            "public static int Copy(string sourceParsingName,string destinationFolder){",
             "Guid iid=new Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"); IShellItem src=null,dst=null; IFileOperation op=null;",
             "int srcHr=Native.SHCreateItemFromParsingName(sourceParsingName,IntPtr.Zero,ref iid,out src); if(srcHr!=0) return srcHr;",
             "int dstHr=Native.SHCreateItemFromParsingName(destinationFolder,IntPtr.Zero,ref iid,out dst); if(dstHr!=0) return dstHr;",
             "try{",
             "op=(IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\")));",
             "op.SetOperationFlags(0x10|0x4|0x400|0x200);",
-            "int q=op.CopyItem(src,dst,destinationName,IntPtr.Zero); if(q!=0) return q;",
+            "int q=op.CopyItem(src,dst,null,IntPtr.Zero); if(q!=0) return q;",
             "int hr=op.PerformOperations(); bool aborted; op.GetAnyOperationsAborted(out aborted);",
             "if(aborted && hr==0) return unchecked((int)0x80004004);",
             "return hr;",
@@ -357,15 +350,23 @@ function ensureIFileOpScriptPath(fso){
             "}",
             "'@",
             "if(-not ('PhoneFileOperation' -as [type])){Add-Type -TypeDefinition $code -Language CSharp}",
-            "$hr=[PhoneFileOperation]::Copy($SourcePath,$DestinationFolder,$DestinationName)",
-            "if($hr -ne 0){$hrHex=('{0:X8}' -f ([int64]$hr -band 0xFFFFFFFFL));throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + $hrHex + ')')}",
+            "$hr=[PhoneFileOperation]::Copy($SourcePath,$DestinationFolder)",
+            "if($hr -ne 0){throw ('IFileOperation failed. HRESULT=0x{0:X8}' -f ([uint32]$hr))}",
             "'OK'"
         ].join("\r\n");
-    var ts = fso.CreateTextFile(psPath, true);
-    ts.Write(ps);
-    ts.Close();
+        var ts = fso.CreateTextFile(psPath, true);
+        ts.Write(ps);
+        ts.Close();
+    }
     window.iFileOpScriptPath = psPath;
     return psPath;
+}
+
+
+function getSourceStorageFolderRoot(shell){
+    var sourceParts = document.getElementById("sourceInput").value.split("\\");
+    var phoneFolder = findChildFolderSource(shell.Namespace(17), sourceParts[1]);
+    return phoneFolder ? findChildFolderSource(phoneFolder, sourceParts[2]) : null;
 }
 
 function getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath){
@@ -399,6 +400,7 @@ function updateRowCopyResult(row, destinationFilePath, errorText, fso){
     row.cells[2].innerText = "Errored";
     row.cells[3].innerText = errorText || "Copy failed - destination missing";
 }
+
 
 </script>
 </head>
