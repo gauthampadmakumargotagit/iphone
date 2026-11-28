@@ -540,11 +540,12 @@ function Write-TextAtomic {
     param([string]$Path, [string]$Text)
     Invoke-WithFileRetry -Operation "write '$Path'" -Action {
         $tmp = "{0}.{1}.tmp" -f $Path, ([guid]::NewGuid().ToString('N'))
+        $bak = "{0}.{1}.bak" -f $Path, ([guid]::NewGuid().ToString('N'))
         [IO.File]::WriteAllText($tmp, $Text, [Text.Encoding]::Unicode)
 
         try {
             if (Test-Path -LiteralPath $Path) {
-                [IO.File]::Replace($tmp, $Path, $null, $true)
+                [IO.File]::Replace($tmp, $Path, $bak, $true)
             } else {
                 [IO.File]::Move($tmp, $Path)
             }
@@ -552,6 +553,9 @@ function Write-TextAtomic {
         finally {
             if (Test-Path -LiteralPath $tmp) {
                 Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
+            }
+            if (Test-Path -LiteralPath $bak) {
+                Remove-Item -LiteralPath $bak -Force -ErrorAction SilentlyContinue
             }
         }
     }
