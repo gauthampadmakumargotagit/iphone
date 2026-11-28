@@ -178,14 +178,28 @@ function scanSourceFiles(){
             }
         }
         collectRelativePaths(storageFolder, "");
-		window.relativeFileNames = relativeFileNames;
-		setStatus("Collected " + relativeFileNames.length + " relative file name(s).");
+		window.relativeFileNames = relativeFileNames;		
 		displayScannedFiles();
 	}, 0); //End of setTimeout	
 }
 
 function displayScannedFiles(){
-
+	var relativeFileNames = window.relativeFileNames;
+	setStatus("Collected " + relativeFileNames.length + " relative file name(s).");
+	window.setTimeout( function(){
+		//Insert your code here
+        var rowsBody = document.getElementById("rows");
+        var html = "";
+        for (var i = 0; i < relativeFileNames.length; i++) {
+            html += "<tr>" +
+                "<td class='colSerial'>" + (i + 1) + "</td>" +
+                "<td>" + relativeFileNames[i] + "</td>" +
+                "<td class='colStatus'>Pending</td>" +
+                "<td class='colMessage'></td>" +
+            "</tr>";
+        }
+        rowsBody.innerHTML = html;		
+	}, 0); //End of setTimeout	
 }
 
 
