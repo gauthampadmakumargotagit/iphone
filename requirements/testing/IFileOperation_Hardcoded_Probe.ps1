@@ -36,4 +36,5 @@ Write-Output ('COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -STA -File 
 $exitCode = $LASTEXITCODE
 
 Write-Output ('EXIT_CODE=' + $exitCode)
+if ((Get-Process -Id (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").ParentProcessId -ErrorAction SilentlyContinue).ProcessName -eq 'explorer') { Read-Host 'Press Enter to close' | Out-Null }
 exit $exitCode
