@@ -5,3 +5,10 @@ At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:41 char:1
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : InvalidArgument: (:) [], ParentContainsErrorRecordException
     + FullyQualifiedErrorId : InvalidCastIConvertible
+===========================
+IFileOperation failed. HRESULT=-2147024809 (0x80070057)
+At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp_v2.ps1:41 char:67
++ ... FFFFFFFFL));throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (IFileOperation ...09 (0x80070057):String) [], RuntimeException
+    + FullyQualifiedErrorId : IFileOperation failed. HRESULT=-2147024809 (0x80070057)
