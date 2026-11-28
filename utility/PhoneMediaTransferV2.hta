@@ -566,14 +566,18 @@ function Create-SubfoldersSingleThread {
 
     Ensure-Directory -Path $DestinationRoot
 
-    $dirs = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    $dirs = @{}
     foreach ($row in $Rows) {
         if (![string]::IsNullOrWhiteSpace($row.relativeDir)) {
-            [void]$dirs.Add([string]$row.relativeDir)
+            $dir = [string]$row.relativeDir
+            $key = $dir.ToLowerInvariant()
+            if (-not $dirs.ContainsKey($key)) {
+                $dirs[$key] = $dir
+            }
         }
     }
 
-    $ordered = @($dirs.ToArray() | Sort-Object)
+    $ordered = @($dirs.Values | Sort-Object)
     foreach ($dir in $ordered) {
         Ensure-Directory -Path (Join-Path $DestinationRoot $dir)
     }
