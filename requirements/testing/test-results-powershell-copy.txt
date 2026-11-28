@@ -13,3 +13,20 @@ At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:55 char:1
 
 EXIT_CODE=1
 Press Enter to close:
+================
+SOURCE_DISPLAY_PATH=This PC\Apple iPhone\Internal Storage\202604__\IMG_0082.MOV
+SOURCE_PATH=::{20D04FE0-3AEA-1069-A2D8-08002B30309D}\\\?\usb#vid_05ac&pid_12a8#00008030000910980285402e#{6ac27878-a6fa-4155-ba85-f98f491d4f33}\SID-{10001,Internal Storage,64000000000}\{00000586-0000-0000-8605-000000000000}\{000005EC-0000-0000-EC05-000000000000}
+DESTINATION_FOLDER=D:\Padmakumar\PhotosAndVideos\202604__
+DESTINATION_NAME=IMG_0082.MOV
+DIAG=SRC_HR=-2147024809;DST_HR=0;COPY_Q_HR=0;PERFORM_HR=0;ABORTED=False;COPY_NULL_Q_HR=0;PERFORM_NULL_HR=0;ABORTED_NULL=False
+SCRIPT=C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -STA -File "C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1" -SourcePath "::{20D04FE0-3AEA-1069-A2D8-08002B30309D}\\\?\usb#vid_05ac&pid_12a8#00008030000910980285402e#{6ac27878-a6fa-4155-ba85-f98f491d4f33}\SID-{10001,Internal Storage,64000000000}\{00000586-0000-0000-8605-000000000000}\{000005EC-0000-0000-EC05-000000000000}" -DestinationFolder "D:\Padmakumar\PhotosAndVideos\202604__" -DestinationName "IMG_0082.MOV"
+IFileOperation failed. HRESULT=-2147024809 (0x80070057)
+At C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV3_IFileOp.ps1:55 char:15
++ ... ($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (IFileOperation ...09 (0x80070057):String) [], RuntimeException
+    + FullyQualifiedErrorId : IFileOperation failed. HRESULT=-2147024809 (0x80070057)
+
+EXIT_CODE=1
+Press Enter to close:
