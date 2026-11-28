@@ -1,0 +1,22 @@
+Scanning completed. Copy also started.
+
+Results table for first 4 rows copied here:
+
+S.No
+Relative Path (with extension)
+Status
+Message
+
+1 202604__\IMG_0082.MOV Copied Copy completed via Shell fallback. 
+2 202604__\IMG_0082.JPG Copied Copy completed via Shell fallback. 
+3 202604__\IMG_0075.MOV Identified Found during source scan. 
+4 202604__\IMG_0074.MOV Identified Found during source scan. 
+
+So it started working. Then I got this error message in the Label.
+
+ERROR: The process cannot access the file 'C:\Users\u11501\AppData\Local\Temp\PhoneMediaTransferV2\inventory.json' because it is being used by another process.
+
+I was using only 1 parallel count. So this error was totally unexpected.
+
+Sideline thoughts:
+We were supposed to use an inmemory array/json object. The concept of off loading array to file, and updating atomic status using file does not seem to be right approach.
