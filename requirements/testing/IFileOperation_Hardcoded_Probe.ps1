@@ -165,4 +165,6 @@ if ($hr -eq 0 -and -not $aborted -and (Test-Path -LiteralPath $destinationFile -
 }
 
 Write-Output ('EXIT_CODE=' + $exitCode)
+$parentName = (Get-Process -Id (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").ParentProcessId -ErrorAction SilentlyContinue).ProcessName
+if ($parentName -in @('explorer', 'mshta')) { Read-Host 'Press Enter to close' | Out-Null }
 exit $exitCode
