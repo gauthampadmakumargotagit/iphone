@@ -90,6 +90,12 @@ interface ProbeIFileOperation {
 static class Native {
     [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
     public static extern int SHCreateItemFromParsingName(string path, IntPtr bind, ref Guid iid, out ProbeIShellItem item);
+
+    [DllImport("shell32.dll", PreserveSig = true)]
+    public static extern int SHGetIDListFromObject([MarshalAs(UnmanagedType.IUnknown)] object punk, out IntPtr ppidl);
+
+    [DllImport("shell32.dll", PreserveSig = true)]
+    public static extern int SHCreateItemFromIDList(IntPtr pidl, ref Guid iid, out ProbeIShellItem item);
 }
 
 public static class IFileOpSimpleV2 {
@@ -100,19 +106,17 @@ public static class IFileOpSimpleV2 {
         ProbeIShellItem src = null;
         ProbeIShellItem dst = null;
         ProbeIFileOperation op = null;
-        IntPtr unk = IntPtr.Zero;
-        IntPtr srcPtr = IntPtr.Zero;
+        IntPtr pidl = IntPtr.Zero;
         int hr;
 
         try {
-            unk = Marshal.GetIUnknownForObject(sourceCom);
-            hr = Marshal.QueryInterface(unk, ref iid, out srcPtr);
-            if (hr != 0 || srcPtr == IntPtr.Zero) return hr != 0 ? hr : unchecked((int)0x80004003);
-            src = (ProbeIShellItem)Marshal.GetObjectForIUnknown(srcPtr);
+            hr = Native.SHGetIDListFromObject(sourceCom, out pidl);
+            if (hr != 0 || pidl == IntPtr.Zero) return hr != 0 ? hr : unchecked((int)0x80004003);
+            hr = Native.SHCreateItemFromIDList(pidl, ref iid, out src);
+            if (hr != 0 || src == null) return hr != 0 ? hr : unchecked((int)0x80004003);
         }
         finally {
-            if (srcPtr != IntPtr.Zero) Marshal.Release(srcPtr);
-            if (unk != IntPtr.Zero) Marshal.Release(unk);
+            if (pidl != IntPtr.Zero) Marshal.FreeCoTaskMem(pidl);
         }
 
         hr = Native.SHCreateItemFromParsingName(destinationFolder, IntPtr.Zero, ref iid, out dst);
