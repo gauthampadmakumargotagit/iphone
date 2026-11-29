@@ -3,6 +3,22 @@ param()
 
 $ErrorActionPreference = 'Stop'
 
+function Wait-ForClose {
+    Write-Output 'Press Enter to close...'
+    try {
+        $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+    } catch {
+        Read-Host | Out-Null
+    }
+}
+
+trap {
+    Write-Output ('UNHANDLED_ERROR=' + $_.Exception.Message)
+    Write-Output 'EXIT_CODE=1'
+    Wait-ForClose
+    break
+}
+
 # Hardcoded source and destination.
 $SOURCE_FOLDER = 'This PC\Apple iPhone\Internal Storage'
 $RELATIVE_FILE = '202604__\IMG_0082.MOV'
@@ -43,8 +59,7 @@ if (-not $sourceItem) {
     Write-Output 'RESULT=FAILED'
     Write-Output ('ERROR=Could not resolve source file from: ' + $SOURCE_FOLDER + '\\' + $RELATIVE_FILE)
     Write-Output 'EXIT_CODE=1'
-    Write-Output 'Press any key to close...'
-    $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+    Wait-ForClose
     return
 }
 
@@ -171,5 +186,4 @@ if ($hr -eq 0 -and -not $aborted -and (Test-Path -LiteralPath $destinationFile -
 }
 
 Write-Output ('EXIT_CODE=' + $exitCode)
-Write-Output 'Press any key to close...'
-$null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+Wait-ForClose
