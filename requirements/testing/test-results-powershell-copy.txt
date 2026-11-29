@@ -1,3 +1,4 @@
-UNHANDLED_ERROR=Unable to cast COM object of type 'System.__ComObject' to interface type 'ProbeIFileOperation'. This operation failed because the QueryInterface call on the COM component for the interface with IID '{947AAB5F-0A5C-4C13-B4D6-4EB6C8BE2BD7}' failed due to the following error: No such interface supported (Exception from HRESULT: 0x80004002 (E_NOINTERFACE)).
-EXIT_CODE=1
+RESULT=SUCCESS
+DESTINATION_FILE=D:\Padmakumar\PhotosAndVideos\202604__\IMG_0082.MOV
+EXIT_CODE=0
 Press Enter to close...:
