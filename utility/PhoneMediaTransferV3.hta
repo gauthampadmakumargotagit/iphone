@@ -58,6 +58,10 @@ html, body {
     border: 1px solid #ccd3dc;
     background: #fff;
     padding: 6px;
+    overflow: hidden;
+}
+#toolbarButtons {
+    float: right;
 }
 button {
     min-width: 90px;
@@ -65,13 +69,13 @@ button {
     margin-right: 6px;
     font: 12px Segoe UI, Tahoma, Arial;
 }
-#resetBtn {
-    float: right;
+#toolbarButtons button:last-child {
     margin-right: 0;
 }
 #status {
-    display: inline-block;
-    margin-left: 8px;
+    float: left;
+    line-height: 28px;
+    text-align: left;
     color: #444;
     font-weight: bold;
 }
@@ -141,7 +145,7 @@ function onActionClickAnalyse(){
     scanSourceFiles();
 }
 
-function onActionClickCopy(){
+function onActionClickCopyOrRetryCopy(){
     startCopyFiles();
 }
 
@@ -405,11 +409,11 @@ function updateRowCopyResult(row, destinationFilePath, errorText, fso){
     </table>
 
     <div id="toolbar">
-        <button id="copyBtn" onclick="onActionClickCopy()">Copy</button>
-        <button id="analyseBtn" onclick="onActionClickAnalyse()">Analyse</button>
-        <button id="retryBtn" onclick="onActionClickRetry()">Retry</button>
-        <button id="resetBtn" onclick="onActionClickResetALL()">Reset-All</button>
         <span id="status">Ready</span>
+        <div id="toolbarButtons">
+            <button id="analyseBtn" onclick="onActionClickAnalyse()">Analyse</button>
+            <button id="copyBtn" onclick="onActionClickCopyOrRetryCopy()">Copy/Retry</button>
+        </div>
     </div>
 </div>
 
