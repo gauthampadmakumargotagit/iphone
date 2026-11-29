@@ -1,0 +1,2023 @@
+
+S.No
+
+Relative Path (with extension)
+
+Status
+
+Comment
+
+
+1 202409__\IMG_8478.MOV Copied Copied 15668983 bytes 
+2 202409__\IMG_1827.JPG Copied Copied 513833 bytes 
+3 202409__\IMG_8475.PNG Copied Copied 5287556 bytes 
+4 202409__\IMG_8473.MOV Copied Copied 10050345 bytes 
+5 202409__\IMG_8473.JPG Copied Copied 5429540 bytes 
+6 202409__\IMG_8470.MOV Copied Copied 10433130 bytes 
+7 202409__\IMG_8470.JPG Copied Copied 4842976 bytes 
+8 202409__\IMG_8468.MOV Copied Copied 9376444 bytes 
+9 202409__\IMG_8468.JPG Copied Copied 3023392 bytes 
+10 202409__\IMG_8465.MOV Copied Copied 6841214 bytes 
+11 202409__\IMG_8465.JPG Copied Copied 4805598 bytes 
+12 202409__\IMG_8463.MOV Copied Copied 11870804 bytes 
+13 202409__\IMG_8463.JPG Copied Copied 4949024 bytes 
+14 202409__\IMG_8461.MOV Copied Copied 10183261 bytes 
+15 202409__\IMG_8461.JPG Copied Copied 4837720 bytes 
+16 202409__\IMG_8457.MOV Copied Copied 9329216 bytes 
+17 202409__\IMG_8457.JPG Copied Copied 4909666 bytes 
+18 202409__\IMG_8456.MOV Copied Copied 11298502 bytes 
+19 202409__\IMG_8456.JPG Copied Copied 5020834 bytes 
+20 202409__\IMG_8455.MOV Copied Copied 9797130 bytes 
+21 202409__\IMG_8455.JPG Copied Copied 5880738 bytes 
+22 202409__\IMG_8453.MOV Copied Copied 10793818 bytes 
+23 202409__\IMG_8453.JPG Copied Copied 5368544 bytes 
+24 202409__\IMG_8452.MOV Copied Copied 12274156 bytes 
+25 202409__\IMG_8452.JPG Copied Copied 5734916 bytes 
+26 202409__\IMG_8451.MOV Copied Copied 13553830 bytes 
+27 202409__\IMG_8451.JPG Copied Copied 5669730 bytes 
+28 202409__\IMG_8449.MOV Copied Copied 12265462 bytes 
+29 202409__\IMG_8449.JPG Copied Copied 5961996 bytes 
+30 202409__\IMG_8447.MOV Copied Copied 12561643 bytes 
+31 202409__\IMG_8447.JPG Copied Copied 5603294 bytes 
+32 202409__\IMG_8442.MOV Copied Copied 11185477 bytes 
+33 202409__\IMG_8442.JPG Copied Copied 7134484 bytes 
+34 202409__\IMG_8440.MOV Copied Copied 10567220 bytes 
+35 202409__\IMG_8440.JPG Copied Copied 6664210 bytes 
+36 202409__\IMG_8439.MOV Copied Copied 13230393 bytes 
+37 202409__\IMG_8439.JPG Copied Copied 6157440 bytes 
+38 202409__\IMG_8438.MOV Copied Copied 10791074 bytes 
+39 202409__\IMG_8438.JPG Copied Copied 7115496 bytes 
+40 202409__\IMG_8437.MOV Copied Copied 10272099 bytes 
+41 202409__\IMG_8437.JPG Copied Copied 5129026 bytes 
+42 202409__\IMG_8436.MOV Copied Copied 14888391 bytes 
+43 202409__\IMG_8435.MOV Copied Copied 23993896 bytes 
+44 202409__\IMG_8434.AAE Copied Copied 957 bytes 
+45 202409__\IMG_E8434.MOV Errored Copy failed - 0 size 
+46 202409__\IMG_8434.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+47 202409__\IMG_E8434.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+48 202409__\IMG_8434.JPG Copied Copied 2561424 bytes 
+49 202409__\IMG_8433.MOV Copied Copied 6283570 bytes 
+50 202409__\IMG_8433.JPG Copied Copied 6457502 bytes 
+51 202409__\IMG_8430.MOV Copied Copied 6457502 bytes 
+52 202409__\IMG_8430.JPG Copied Copied 4455366 bytes 
+53 202409__\IMG_8429.MOV Copied Copied 4455366 bytes 
+54 202409__\IMG_8429.JPG Copied Copied 5622322 bytes 
+55 202409__\IMG_8428.MOV Copied Copied 5622322 bytes 
+56 202409__\IMG_8428.JPG Copied Copied 4306278 bytes 
+57 202409__\IMG_8413.MOV Copied Copied 4306278 bytes 
+58 202409__\IMG_8411.MOV Copied Copied 9256196 bytes 
+59 202409__\IMG_8411.JPG Copied Copied 2254920 bytes 
+60 202409__\IMG_8410.MOV Copied Copied 2254920 bytes 
+61 202409__\IMG_8409.MOV Copied Copied 9507588 bytes 
+62 202409__\IMG_8407.MOV Copied Copied 7332520 bytes 
+63 202409__\IMG_8407.JPG Copied Copied 4011715 bytes 
+64 202409__\IMG_8406.AAE Copied Copied 1002 bytes 
+65 202409__\IMG_E8406.JPG Copied Copied 1002 bytes 
+66 202409__\IMG_E8406.MOV Copied Copied 4175712 bytes 
+67 202409__\IMG_8406.MOV Errored Copy failed - 0 size 
+68 202409__\IMG_8406.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+69 202409__\IMG_8405.AAE Copied Copied 1002 bytes 
+70 202409__\IMG_E8405.JPG Copied Copied 1002 bytes 
+71 202409__\IMG_E8405.MOV Copied Copied 3957520 bytes 
+72 202409__\IMG_8405.MOV Errored Copy failed - 0 size 
+73 202409__\IMG_8405.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+74 202409__\IMG_8403.MOV Copied Copied 4006245 bytes 
+75 202409__\IMG_8403.JPG Copied Copied 4460158 bytes 
+76 202409__\IMG_8401.MOV Copied Copied 4460158 bytes 
+77 202409__\IMG_8401.JPG Copied Copied 4295530 bytes 
+78 202409__\IMG_8400.MOV Copied Copied 4295530 bytes 
+79 202409__\IMG_8400.JPG Copied Copied 3456506 bytes 
+80 202409__\IMG_8393.MOV Copied Copied 3456506 bytes 
+81 202409__\IMG_8393.JPG Copied Copied 3899461 bytes 
+82 202409__\IMG_8392.MOV Copied Copied 3899461 bytes 
+83 202409__\IMG_8392.JPG Errored Copy failed - 0 size 
+84 202409__\IMG_8390.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+85 202409__\IMG_8390.JPG Copied Copied 4291850 bytes 
+86 202409__\IMG_8389.MOV Copied Copied 4291850 bytes 
+87 202409__\IMG_8389.JPG Copied Copied 4094795 bytes 
+88 202409__\IMG_8387.MOV Copied Copied 4094795 bytes 
+89 202409__\IMG_8387.JPG Copied Copied 3548637 bytes 
+90 202409__\IMG_8381.MOV Copied Copied 3548637 bytes 
+91 202409__\IMG_8369.MOV Copied Copied 40324911 bytes 
+92 202409__\IMG_8364.MOV Copied Copied 38795712 bytes 
+93 202409__\IMG_8363.MOV Copied Copied 35658720 bytes 
+94 202409__\IMG_8360.MOV Copied Copied 11456898 bytes 
+95 202409__\IMG_8360.JPG Copied Copied 5860784 bytes 
+96 202409__\IMG_8359.MOV Copied Copied 5860784 bytes 
+97 202409__\IMG_8359.JPG Copied Copied 4473460 bytes 
+98 202409__\IMG_1620.MOV Copied Copied 4473460 bytes 
+99 202409__\IMG_1613.MOV Copied Copied 123944918 bytes 
+100 202409__\IMG_1612.MOV Copied Copied 123944918 bytes 
+101 202409__\IMG_1611.MOV Copied Copied 80152616 bytes 
+102 202409__\IMG_1610.MOV Copied Copied 80152616 bytes 
+103 202409__\IMG_1609.MOV Copied Copied 122468889 bytes 
+104 202409__\IMG_1606.MOV Copied Copied 68967674 bytes 
+105 202409__\IMG_1600.MOV Copied Copied 68967674 bytes 
+106 202409__\IMG_1593.MOV Copied Copied 157034260 bytes 
+107 202409__\IMG_1591.MOV Copied Copied 115003372 bytes 
+108 202409__\IMG_1565.MOV Copied Copied 115003372 bytes 
+109 202409__\IMG_1563.MOV Copied Copied 88529563 bytes 
+110 202409__\IMG_8299.MOV Copied Copied 18924840 bytes 
+111 202409__\IMG_8297.MOV Copied Copied 12957278 bytes 
+112 202409__\IMG_8292.MOV Copied Copied 12957278 bytes 
+113 202409__\IMG_8280.MOV Copied Copied 18241836 bytes 
+114 202409__\IMG_8277.MOV Copied Copied 18241836 bytes 
+115 202409__\IMG_8276.MOV Copied Copied 37942995 bytes 
+116 202409__\IMG_1558.MOV Copied Copied 9575130 bytes 
+117 202409__\IMG_1558.JPG Copied Copied 3141247 bytes 
+118 202409__\IMG_8272.MOV Copied Copied 3141247 bytes 
+119 202409__\IMG_8271.MOV Copied Copied 10109013 bytes 
+120 202409__\IMG_8271.JPG Copied Copied 4357113 bytes 
+121 202409__\IMG_8270.MOV Copied Copied 4357113 bytes 
+122 202409__\IMG_8270.JPG Copied Copied 4940322 bytes 
+123 202409__\KJNY9074.MOV Copied Copied 4940322 bytes 
+124 202512__\IMG_9878.MOV Copied Copied 8324692 bytes 
+125 202512__\IMG_9878.JPG Copied Copied 3468958 bytes 
+126 202512__\IMG_4984.JPG Copied Copied 3468958 bytes 
+127 202512__\IMG_4983.JPG Copied Copied 5341839 bytes 
+128 202512__\IMG_4982.JPG Copied Copied 5652683 bytes 
+129 202512__\IMG_4981.JPG Copied Copied 5789128 bytes 
+130 202512__\IMG_9864.AAE Copied Copied 1303 bytes 
+131 202512__\IMG_O9864.AAE Copied Copied 1303 bytes 
+132 202512__\IMG_E9864.JPG Copied Copied 1303 bytes 
+133 202512__\IMG_9864.JPG Copied Copied 2792025 bytes 
+134 202512__\IMG_9863.JPG Copied Copied 216845 bytes 
+135 202512__\IMG_9862.JPG Copied Copied 216845 bytes 
+136 202512__\IMG_9861.JPG Copied Copied 468038 bytes 
+137 202512__\IMG_9860.JPG Copied Copied 377819 bytes 
+138 202512__\IMG_9859.MOV Copied Copied 377819 bytes 
+139 202512__\IMG_9849.MOV Copied Copied 6596295 bytes 
+140 202512__\IMG_9849.JPG Copied Copied 3800140 bytes 
+141 202512__\IMG_9847.MOV Copied Copied 3800140 bytes 
+142 202512__\IMG_9846.MOV Copied Copied 111023074 bytes 
+143 202512__\IMG_9845.MOV Copied Copied 72923658 bytes 
+144 202512__\IMG_9844.MOV Copied Copied 46567008 bytes 
+145 202512__\IMG_9843.MOV Copied Copied 9908374 bytes 
+146 202407__\IMG_O7873.AAE Copied Copied 691 bytes 
+147 202407__\IMG_7873.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+148 202407__\IMG_7871.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+149 202407__\IMG_7866.MOV Copied Copied 4454872 bytes 
+150 202407__\IMG_7865.MOV Copied Copied 1197013840 bytes 
+151 202407__\IMG_7864.MOV Copied Copied 708205822 bytes 
+152 202407__\IMG_7863.MOV Copied Copied 314170241 bytes 
+153 202407__\IMG_7852.AAE Copied Copied 1295 bytes 
+154 202407__\IMG_E7852.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+155 202407__\IMG_O7852.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+156 202407__\IMG_7852.JPG Copied Copied 1235 bytes 
+157 202407__\IMG_7851.AAE Copied Copied 1287 bytes 
+158 202407__\IMG_O7851.AAE Copied Copied 1227 bytes 
+159 202407__\IMG_E7851.JPG Copied Copied 1227 bytes 
+160 202407__\IMG_7851.JPG Copied Copied 3622608 bytes 
+161 202408_a\IMG_8249.MOV Copied Copied 4024574 bytes 
+162 202408_a\IMG_8249.JPG Copied Copied 4024574 bytes 
+163 202408_a\IMG_8248.MOV Copied Copied 4484058 bytes 
+164 202408_a\IMG_8248.JPG Copied Copied 4080751 bytes 
+165 202408_a\IMG_8246.MOV Copied Copied 4080751 bytes 
+166 202408_a\IMG_8246.JPG Copied Copied 3806704 bytes 
+167 202408_a\DBZP7035.JPG Copied Copied 115188 bytes 
+168 202408_a\IMG_8227.MOV Copied Copied 115188 bytes 
+169 202408_a\IMG_8227.JPG Copied Copied 3158493 bytes 
+170 202408_a\IMG_8221.MOV Copied Copied 3158493 bytes 
+171 202408_a\IMG_8220.MOV Copied Copied 16735932 bytes 
+172 202408_a\IMG_8219.MOV Copied Copied 9141011 bytes 
+173 202408_a\IMG_8219.JPG Copied Copied 3550769 bytes 
+174 202408_a\IMG_8218.MOV Copied Copied 3550769 bytes 
+175 202408_a\IMG_8218.JPG Copied Copied 3510770 bytes 
+176 202408_a\IMG_8216.MOV Copied Copied 3510770 bytes 
+177 202408_a\IMG_8214.MOV Copied Copied 11678761 bytes 
+178 202408_a\IMG_8214.JPG Copied Copied 6364610 bytes 
+179 202408_a\IMG_8213.MOV Copied Copied 6364610 bytes 
+180 202408_a\IMG_8213.JPG Copied Copied 3749266 bytes 
+181 202408_a\IMG_8212.AAE Copied Copied 948 bytes 
+182 202408_a\IMG_E8212.JPG Copied Copied 948 bytes 
+183 202408_a\IMG_8212.MOV Copied Copied 1279674 bytes 
+184 202408_a\IMG_E8212.MOV Copied Copied 7138368 bytes 
+185 202408_a\IMG_8212.JPG Errored Copy failed - 0 size 
+186 202408_a\IMG_8211.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+187 202408_a\IMG_8211.JPG Copied Copied 5480828 bytes 
+188 202408_a\IMG_8210.MOV Copied Copied 5480828 bytes 
+189 202408_a\IMG_8210.JPG Copied Copied 7098758 bytes 
+190 202408_a\IMG_8209.MOV Copied Copied 7098758 bytes 
+191 202408_a\IMG_8209.JPG Copied Copied 4887940 bytes 
+192 202408_a\IMG_8208.MOV Copied Copied 4887940 bytes 
+193 202408_a\IMG_8208.JPG Copied Copied 5027702 bytes 
+194 202408_a\IMG_8206.MOV Copied Copied 4501013 bytes 
+195 202408_a\IMG_8205.MOV Copied Copied 4501013 bytes 
+196 202408_a\IMG_8205.JPG Copied Copied 4373884 bytes 
+197 202408_a\IMG_8204.MOV Copied Copied 4373884 bytes 
+198 202408_a\IMG_8204.JPG Copied Copied 6469510 bytes 
+199 202408_a\IMG_8203.JPG Copied Copied 240811 bytes 
+200 202408_a\IMG_8202.JPG Copied Copied 193224 bytes 
+201 202408_a\IMG_8201.JPG Copied Copied 192762 bytes 
+202 202408_a\IMG_8200.JPG Copied Copied 192762 bytes 
+203 202408_a\IMG_8199.JPG Copied Copied 239547 bytes 
+204 202408_a\IMG_8197.MOV Copied Copied 239547 bytes 
+205 202408_a\IMG_8196.MOV Copied Copied 107964697 bytes 
+206 202408_a\IMG_8195.MOV Copied Copied 47596415 bytes 
+207 202408_a\IMG_8193.MOV Copied Copied 31557898 bytes 
+208 202408_a\IMG_8192.MOV Copied Copied 31557898 bytes 
+209 202408_a\IMG_8191.MOV Copied Copied 8386534 bytes 
+210 202408_a\IMG_8191.JPG Copied Copied 4860886 bytes 
+211 202408_a\IMG_8190.AAE Copied Copied 977 bytes 
+212 202408_a\IMG_E8190.MOV Copied Copied 977 bytes 
+213 202408_a\IMG_O8190.AAE Copied Copied 691 bytes 
+214 202408_a\IMG_8190.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+215 202510__\IMG_9770.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+216 202510__\IMG_9769.MOV Copied Copied 9984055 bytes 
+217 202510__\IMG_9769.JPG Copied Copied 3715686 bytes 
+218 202510__\IMG_9768.MOV Copied Copied 3715686 bytes 
+219 202510__\IMG_9768.JPG Copied Copied 4331044 bytes 
+220 202510__\IMG_9767.AAE Copied Copied 957 bytes 
+221 202510__\IMG_E9767.MOV Copied Copied 957 bytes 
+222 202510__\IMG_E9767.JPG Errored Copy failed - 0 size 
+223 202510__\IMG_9767.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+224 202510__\IMG_9767.JPG Copied Copied 4492330 bytes 
+225 202510__\IMG_9766.AAE Copied Copied 977 bytes 
+226 202510__\IMG_E9766.MOV Copied Copied 977 bytes 
+227 202510__\IMG_9766.MOV Copied Copied 26782102 bytes 
+228 202510__\IMG_9757.AAE Copied Copied 1065 bytes 
+229 202510__\IMG_E9757.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+230 202510__\IMG_9757.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+231 202510__\IMG_E9757.JPG Copied Copied 6577844 bytes 
+232 202510__\IMG_9757.JPG Copied Copied 6577844 bytes 
+233 202510__\IMG_9724.MOV Copied Copied 6946370 bytes 
+234 202510__\IMG_9724.JPG Copied Copied 3368676 bytes 
+235 202510__\IMG_9723.MOV Copied Copied 3368676 bytes 
+236 202510__\IMG_9723.JPG Copied Copied 2745130 bytes 
+237 202510__\IMG_9722.MOV Copied Copied 2745130 bytes 
+238 202510__\IMG_9722.JPG Copied Copied 2751704 bytes 
+239 202510__\IMG_9721.AAE Copied Copied 961 bytes 
+240 202510__\IMG_E9721.JPG Copied Copied 961 bytes 
+241 202510__\IMG_E9721.MOV Copied Copied 826992 bytes 
+242 202510__\IMG_9721.MOV Errored Copy failed - 0 size 
+243 202510__\IMG_9721.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+244 202510__\IMG_9720.MOV Copied Copied 2448000 bytes 
+245 202510__\IMG_9720.JPG Copied Copied 2427909 bytes 
+246 202510__\IMG_9719.MOV Copied Copied 2427909 bytes 
+247 202510__\IMG_9719.JPG Copied Copied 2464850 bytes 
+248 202510__\IMG_9718.AAE Copied Copied 957 bytes 
+249 202510__\IMG_9718.MOV Copied Copied 957 bytes 
+250 202510__\IMG_E9718.JPG Copied Copied 793110 bytes 
+251 202510__\IMG_E9718.MOV Copied Copied 793110 bytes 
+252 202510__\IMG_9718.JPG Errored Copy failed - 0 size 
+253 202510__\IMG_9716.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+254 202510__\IMG_9716.JPG Copied Copied 5030216 bytes 
+255 202510__\IMG_9715.MOV Copied Copied 5030216 bytes 
+256 202510__\IMG_9715.JPG Copied Copied 4882948 bytes 
+257 202510__\IMG_9714.AAE Copied Copied 961 bytes 
+258 202510__\IMG_9714.MOV Copied Copied 961 bytes 
+259 202510__\IMG_E9714.MOV Copied Copied 11148585 bytes 
+260 202510__\IMG_E9714.JPG Errored Copy failed - 0 size 
+261 202510__\IMG_9714.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+262 202509__\IMG_9688.MOV Copied Copied 4832156 bytes 
+263 202509__\IMG_9688.JPG Copied Copied 5513704 bytes 
+264 202509__\IMG_9680.MOV Copied Copied 5513704 bytes 
+265 202509__\IMG_9679.AAE Copied Copied 1084 bytes 
+266 202509__\IMG_O9679.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+267 202509__\IMG_E9679.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+268 202509__\IMG_9679.MOV Copied Copied 102353034 bytes 
+269 202509__\IMG_9678.AAE Copied Copied 994 bytes 
+270 202509__\IMG_E9678.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+271 202509__\IMG_O9678.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+272 202509__\IMG_9678.MOV Copied Copied 994 bytes 
+273 202509__\IMG_9668.PNG Copied Copied 275897 bytes 
+274 202509__\IMG_9667.PNG Copied Copied 275897 bytes 
+275 202509__\IMG_9665.PNG Copied Copied 309787 bytes 
+276 202509__\IMG_9662.PNG Copied Copied 296186 bytes 
+277 202509__\IMG_9661.PNG Copied Copied 296186 bytes 
+278 202509__\IMG_9660.PNG Copied Copied 377852 bytes 
+279 202509__\IMG_9654.PNG Copied Copied 460578 bytes 
+280 202509__\IMG_9655.PNG Copied Copied 1187945 bytes 
+281 202509__\UPPR4041.JPG Copied Copied 402654 bytes 
+282 202509__\IMG_9652.MOV Copied Copied 402654 bytes 
+283 202509__\IMG_9650.AAE Copied Copied 1329 bytes 
+284 202509__\IMG_E9650.JPG Copied Copied 1329 bytes 
+285 202509__\IMG_O9650.AAE Copied Copied 1329 bytes 
+286 202509__\IMG_9650.JPG Copied Copied 1329 bytes 
+287 202509__\IMG_9646.AAE Copied Copied 1299 bytes 
+288 202509__\IMG_E9646.JPG Copied Copied 1299 bytes 
+289 202509__\IMG_O9646.AAE Copied Copied 1299 bytes 
+290 202509__\IMG_9646.JPG Copied Copied 1299 bytes 
+291 202509__\IMG_9644.AAE Copied Copied 1435 bytes 
+292 202509__\IMG_E9644.JPG Copied Copied 1435 bytes 
+293 202509__\IMG_O9644.AAE Copied Copied 1435 bytes 
+294 202509__\IMG_9644.JPG Copied Copied 1435 bytes 
+295 202509__\IMG_9640.AAE Copied Copied 952 bytes 
+296 202509__\IMG_E9640.MOV Copied Copied 952 bytes 
+297 202509__\IMG_9640.MOV Errored Copy failed - 0 size 
+298 202509__\IMG_E9640.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+299 202509__\IMG_9640.JPG Copied Copied 1910484 bytes 
+300 202509__\IMG_9639.AAE Copied Copied 1299 bytes 
+301 202509__\IMG_E9639.JPG Copied Copied 1299 bytes 
+302 202509__\IMG_O9639.AAE Copied Copied 1299 bytes 
+303 202509__\IMG_9639.JPG Copied Copied 1299 bytes 
+304 202509__\IMG_9637.AAE Copied Copied 1006 bytes 
+305 202509__\IMG_E9637.MOV Copied Copied 1006 bytes 
+306 202509__\IMG_9637.MOV Errored Copy failed - 0 size 
+307 202509__\IMG_E9637.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+308 202509__\IMG_9637.JPG Copied Copied 1425940 bytes 
+309 202509__\IMG_9636.MOV Copied Copied 4104883 bytes 
+310 202509__\IMG_9636.JPG Copied Copied 4393503 bytes 
+311 202509__\IMG_9634.AAE Copied Copied 1295 bytes 
+312 202509__\IMG_O9634.AAE Copied Copied 1295 bytes 
+313 202509__\IMG_E9634.JPG Copied Copied 1295 bytes 
+314 202509__\IMG_9634.JPG Copied Copied 2774850 bytes 
+315 202509__\IMG_9633.MOV Copied Copied 6906668 bytes 
+316 202509__\IMG_9632.AAE Copied Copied 1295 bytes 
+317 202509__\IMG_O9632.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+318 202509__\IMG_E9632.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+319 202509__\IMG_9632.JPG Copied Copied 2825658 bytes 
+320 202509__\IMG_9631.JPG Copied Copied 5352864 bytes 
+321 202509__\IMG_9629.AAE Copied Copied 1295 bytes 
+322 202509__\IMG_O9629.AAE Copied Copied 1295 bytes 
+323 202509__\IMG_E9629.JPG Copied Copied 1295 bytes 
+324 202509__\IMG_9629.JPG Copied Copied 3092151 bytes 
+325 202509__\IMG_9627.AAE Copied Copied 1291 bytes 
+326 202509__\IMG_E9627.JPG Copied Copied 1291 bytes 
+327 202509__\IMG_O9627.AAE Copied Copied 1291 bytes 
+328 202509__\IMG_9627.JPG Copied Copied 1291 bytes 
+329 202509__\IMG_9626.MOV Copied Copied 5663010 bytes 
+330 202509__\IMG_9626.JPG Copied Copied 3783341 bytes 
+331 202509__\IMG_9622.MOV Copied Copied 3783341 bytes 
+332 202509__\IMG_9622.JPG Copied Copied 3994094 bytes 
+333 202509__\IMG_9621.MOV Copied Copied 3994094 bytes 
+334 202509__\IMG_9618.MOV Copied Copied 11132721 bytes 
+335 202509__\IMG_9618.JPG Copied Copied 3698988 bytes 
+336 202509__\IMG_9611.MOV Copied Copied 3698988 bytes 
+337 202509__\IMG_9610.AAE Copied Copied 1246 bytes 
+338 202509__\IMG_O9610.AAE Copied Copied 1127 bytes 
+339 202509__\IMG_E9610.JPG Copied Copied 1127 bytes 
+340 202509__\IMG_9610.JPG Copied Copied 4531676 bytes 
+341 202509__\IMG_9609.AAE Copied Copied 1443 bytes 
+342 202509__\IMG_O9609.AAE Copied Copied 1443 bytes 
+343 202509__\IMG_E9609.JPG Copied Copied 1443 bytes 
+344 202509__\IMG_9609.JPG Copied Copied 2558403 bytes 
+345 202509__\IMG_9605.MOV Copied Copied 5231562 bytes 
+346 202509__\IMG_9605.JPG Copied Copied 4444230 bytes 
+347 202509__\IMG_9602.MOV Copied Copied 4444230 bytes 
+348 202509__\IMG_9602.JPG Copied Copied 3942758 bytes 
+349 202509__\IMG_9600.MOV Copied Copied 3942758 bytes 
+350 202509__\IMG_9600.JPG Copied Copied 3793548 bytes 
+351 202509__\IMG_9599.AAE Copied Copied 990 bytes 
+352 202509__\IMG_E9599.JPG Copied Copied 990 bytes 
+353 202509__\IMG_E9599.MOV Copied Copied 4157670 bytes 
+354 202509__\IMG_9599.MOV Errored Copy failed - 0 size 
+355 202509__\IMG_9599.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+356 202509__\STWJ9115.JPG Copied Copied 1657090 bytes 
+357 202405__\IMG_7723.MOV Copied Copied 1657090 bytes 
+358 202405__\IMG_7720.JPG Copied Copied 3368938 bytes 
+359 202405__\IMG_7719.JPG Copied Copied 3368938 bytes 
+360 202405__\IMG_7717.MOV Copied Copied 5315674 bytes 
+361 202405__\IMG_7715.JPG Copied Copied 3559958 bytes 
+362 202405__\IMG_7714.JPG Copied Copied 3502255 bytes 
+363 202405__\IMG_7713.JPG Copied Copied 3502255 bytes 
+364 202405__\IMG_7712.JPG Copied Copied 5915528 bytes 
+365 202405__\IMG_7707.JPG Copied Copied 2880750 bytes 
+366 202405__\IMG_7706.JPG Copied Copied 2880750 bytes 
+367 202405__\IMG_7702.JPG Copied Copied 3418282 bytes 
+368 202405__\IMG_7701.JPG Copied Copied 3033548 bytes 
+369 202405__\IMG_7700.JPG Copied Copied 3033548 bytes 
+370 202405__\IMG_7698.JPG Copied Copied 3865462 bytes 
+371 202405__\IMG_7688.JPG Copied Copied 3952078 bytes 
+372 202405__\NOCM8557.JPG Copied Copied 127692 bytes 
+373 202405__\ASKZ8390.JPG Copied Copied 116424 bytes 
+374 202507__\IMG_9484.MOV Copied Copied 116424 bytes 
+375 202507__\IMG_9476.MOV Copied Copied 6957324 bytes 
+376 202507__\IMG_9476.JPG Copied Copied 3705150 bytes 
+377 202507__\IMG_9470.MOV Copied Copied 3705150 bytes 
+378 202507__\IMG_9470.JPG Copied Copied 3869777 bytes 
+379 202507__\IMG_9432.MOV Copied Copied 3869777 bytes 
+380 202507__\IMG_9432.JPG Copied Copied 3868813 bytes 
+381 202507__\IMG_9411.MOV Copied Copied 3868813 bytes 
+382 202507__\IMG_9410.MOV Copied Copied 15906928 bytes 
+383 202507__\IMG_9410.JPG Copied Copied 10847204 bytes 
+384 202507__\IMG_9408.MOV Copied Copied 9415518 bytes 
+385 202507__\IMG_9408.JPG Copied Copied 3845958 bytes 
+386 202507__\IMG_9407.MOV Copied Copied 3845958 bytes 
+387 202507__\IMG_9407.JPG Copied Copied 3566812 bytes 
+388 202507__\IMG_9374.MOV Copied Copied 3566812 bytes 
+389 202507__\IMG_9374.JPG Copied Copied 3607715 bytes 
+390 202507__\IMG_9373.MOV Copied Copied 3607715 bytes 
+391 202507__\IMG_9373.JPG Copied Copied 3678136 bytes 
+392 202507__\IMG_9372.MOV Copied Copied 3678136 bytes 
+393 202507__\IMG_9372.JPG Copied Copied 3479313 bytes 
+394 202507__\IMG_9371.MOV Copied Copied 3479313 bytes 
+395 202507__\IMG_9371.JPG Copied Copied 3756327 bytes 
+396 202507__\JUGS5882.JPG Copied Copied 44872 bytes 
+397 202507__\IMG_9346.AAE Copied Copied 994 bytes 
+398 202507__\IMG_E9346.MOV Copied Copied 994 bytes 
+399 202507__\IMG_O9346.AAE Copied Copied 994 bytes 
+400 202507__\IMG_9346.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+401 202507__\IMG_9345.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+402 202507__\IMG_9342.MOV Copied Copied 9333825 bytes 
+403 202507__\IMG_9342.JPG Copied Copied 4327608 bytes 
+404 202507__\IMG_9341.MOV Copied Copied 4327608 bytes 
+405 202507__\IMG_9340.MOV Copied Copied 44665850 bytes 
+406 202507__\IMG_9339.MOV Copied Copied 44665850 bytes 
+407 202507__\IMG_9338.MOV Copied Copied 50593418 bytes 
+408 202507__\IMG_9337.MOV Copied Copied 9953233 bytes 
+409 202507__\IMG_9337.JPG Copied Copied 4758716 bytes 
+410 202507__\IMG_9336.MOV Copied Copied 4758716 bytes 
+411 202507__\IMG_9336.JPG Copied Copied 4385872 bytes 
+412 202507__\IMG_9334.MOV Copied Copied 4385872 bytes 
+413 202507__\IMG_9333.AAE Copied Copied 961 bytes 
+414 202507__\IMG_9333.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+415 202507__\IMG_E9333.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+416 202507__\IMG_E9333.JPG Errored Copy failed - 0 size 
+417 202507__\IMG_9333.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+418 202507__\IMG_9332.MOV Copied Copied 4520284 bytes 
+419 202507__\IMG_9331.MOV Copied Copied 28534571 bytes 
+420 202507__\IMG_9330.MOV Copied Copied 10083576 bytes 
+421 202507__\IMG_9330.JPG Copied Copied 6867822 bytes 
+422 202507__\IMG_9329.MOV Copied Copied 6867822 bytes 
+423 202507__\IMG_9328.MOV Copied Copied 7988811 bytes 
+424 202507__\IMG_9328.JPG Copied Copied 2344071 bytes 
+425 202507__\IMG_9327.MOV Copied Copied 2344071 bytes 
+426 202507__\IMG_9327.JPG Copied Copied 4410462 bytes 
+427 202507__\IMG_9326.MOV Copied Copied 4410462 bytes 
+428 202507__\IMG_9326.JPG Copied Copied 4374942 bytes 
+429 202507__\IMG_9325.MOV Copied Copied 4374942 bytes 
+430 202507__\IMG_9324.MOV Copied Copied 47871718 bytes 
+431 202507__\IMG_9323.MOV Copied Copied 23022699 bytes 
+432 202610__\IMG_0571.MOV Copied Copied 7912924 bytes 
+433 202610__\CFKR1547.JPG Copied Copied 2235056 bytes 
+434 202610__\IMG_0532.MOV Copied Copied 2235056 bytes 
+435 202610__\IMG_0532.JPG Copied Copied 4820686 bytes 
+436 202610__\IMG_0531.MOV Copied Copied 4820686 bytes 
+437 202610__\IMG_0531.JPG Copied Copied 4599118 bytes 
+438 202505__\IMG_9090.MOV Copied Copied 3465345 bytes 
+439 202505__\IMG_9090.JPG Copied Copied 3465345 bytes 
+440 202505__\IMG_9080.MOV Copied Copied 3834141 bytes 
+441 202505__\IMG_9080.JPG Copied Copied 10499956 bytes 
+442 202505__\IMG_9079.MOV Copied Copied 10437970 bytes 
+443 202505__\IMG_9079.JPG Copied Copied 10027766 bytes 
+444 202505__\IMG_9077.MOV Copied Copied 10027766 bytes 
+445 202609__\IGNI8880.PNG Copied Copied 1953056 bytes 
+446 202609__\DWZT4231.PNG Copied Copied 1953056 bytes 
+447 202609__\DGPF4881.JPG Copied Copied 224366 bytes 
+448 202609__\RAEE8345.PNG Copied Copied 224366 bytes 
+449 202609__\BRQE6335.JPG Copied Copied 575183 bytes 
+450 202609__\XFNV2458.PNG Copied Copied 575183 bytes 
+451 202503__\IMG_9008.MOV Copied Copied 2746238 bytes 
+452 202503__\IMG_9008.JPG Copied Copied 4403034 bytes 
+453 202503__\IMG_8998.MOV Copied Copied 4403034 bytes 
+454 202503__\IMG_8998.JPG Copied Copied 3284616 bytes 
+455 202503__\IMG_8996.MOV Copied Copied 3284616 bytes 
+456 202503__\IMG_8996.JPG Copied Copied 3070127 bytes 
+457 202503__\IMG_8995.MOV Copied Copied 3070127 bytes 
+458 202503__\IMG_8995.JPG Errored Copy failed - 0 size 
+459 202503__\IMG_8974.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+460 202503__\IMG_8973.MOV Copied Copied 117753909 bytes 
+461 202503__\IMG_8972.MOV Copied Copied 9339193 bytes 
+462 202503__\IMG_8972.JPG Copied Copied 3668950 bytes 
+463 202503__\IMG_8971.MOV Copied Copied 3668950 bytes 
+464 202503__\IMG_8971.JPG Copied Copied 3778759 bytes 
+465 202503__\IMG_8970.MOV Copied Copied 3778759 bytes 
+466 202503__\IMG_8970.JPG Copied Copied 4163080 bytes 
+467 202503__\IMG_8968.MOV Copied Copied 4163080 bytes 
+468 202503__\IMG_8968.JPG Copied Copied 3937100 bytes 
+469 202503__\IMG_8947.MOV Copied Copied 3937100 bytes 
+470 202503__\IMG_8947.JPG Copied Copied 4086590 bytes 
+471 202411__\IMG_8642.MOV Copied Copied 4086590 bytes 
+472 202411__\IMG_8642.JPG Copied Copied 5511536 bytes 
+473 202411__\IMG_8641.MOV Copied Copied 5511536 bytes 
+474 202411__\IMG_8641.JPG Copied Copied 5331330 bytes 
+475 202411__\IMG_8640.MOV Copied Copied 5331330 bytes 
+476 202411__\IMG_8640.JPG Copied Copied 3205089 bytes 
+477 202411__\IMG_8639.MOV Copied Copied 3205089 bytes 
+478 202411__\IMG_8639.JPG Copied Copied 3818581 bytes 
+479 202411__\IMG_8638.MOV Copied Copied 3818581 bytes 
+480 202411__\IMG_8638.JPG Copied Copied 3263032 bytes 
+481 202411__\IMG_8636.MOV Copied Copied 3263032 bytes 
+482 202411__\IMG_8636.JPG Copied Copied 3657517 bytes 
+483 202411__\IMG_8634.MOV Copied Copied 3657517 bytes 
+484 202411__\IMG_8634.JPG Copied Copied 2910001 bytes 
+485 202411__\IMG_8629.MOV Copied Copied 2910001 bytes 
+486 202411__\IMG_8629.JPG Copied Copied 4191289 bytes 
+487 202411__\IMG_8620.MOV Copied Copied 4191289 bytes 
+488 202411__\IMG_8620.JPG Copied Copied 3525083 bytes 
+489 202411__\IMG_8619.MOV Copied Copied 3525083 bytes 
+490 202411__\IMG_8619.JPG Copied Copied 3782568 bytes 
+491 202411__\IMG_8601.MOV Copied Copied 3782568 bytes 
+492 202411__\IMG_8601.JPG Copied Copied 7488458 bytes 
+493 202411__\IMG_8599.MOV Copied Copied 7488458 bytes 
+494 202411__\IMG_8599.JPG Copied Copied 7332966 bytes 
+495 202411__\IMG_8592.MOV Copied Copied 7332966 bytes 
+496 202411__\IMG_8592.JPG Copied Copied 3169719 bytes 
+497 202411__\IMG_8591.MOV Copied Copied 3169719 bytes 
+498 202411__\IMG_8591.JPG Copied Copied 3245969 bytes 
+499 202411__\IMG_8587.MOV Copied Copied 3245969 bytes 
+500 202411__\IMG_8587.JPG Copied Copied 3850248 bytes 
+501 202411__\IMG_8583.MOV Copied Copied 3850248 bytes 
+502 202411__\IMG_8583.JPG Copied Copied 3778837 bytes 
+503 202607__\IMG_0274.MOV Copied Copied 3778837 bytes 
+504 202607__\IMG_0274.JPG Copied Copied 5482180 bytes 
+505 202607__\IMG_0273.MOV Copied Copied 5482180 bytes 
+506 202607__\IMG_0273.JPG Copied Copied 4867350 bytes 
+507 202607__\IMG_0272.MOV Copied Copied 4867350 bytes 
+508 202607__\IMG_0272.JPG Copied Copied 8494554 bytes 
+509 202607__\IMG_0271.MOV Copied Copied 8494554 bytes 
+510 202607__\IMG_0271.JPG Copied Copied 8192292 bytes 
+511 202607__\IMG_0270.MOV Copied Copied 8192292 bytes 
+512 202607__\IMG_0269.MOV Copied Copied 22412748 bytes 
+513 202607__\IMG_0253.MOV Copied Copied 9234225 bytes 
+514 202607__\IMG_0253.JPG Copied Copied 7603206 bytes 
+515 202607__\IMG_0244.MOV Copied Copied 7603206 bytes 
+516 202607__\IMG_0242.MOV Copied Copied 9118606 bytes 
+517 202607__\IMG_0242.JPG Copied Copied 2861809 bytes 
+518 202607__\IMG_0240.MOV Copied Copied 2861809 bytes 
+519 202607__\IMG_0239.MOV Copied Copied 8868285 bytes 
+520 202607__\IMG_0232.MOV Copied Copied 8017726 bytes 
+521 202607__\IMG_0232.JPG Copied Copied 4193003 bytes 
+522 202607__\IMG_0226.MOV Copied Copied 4193003 bytes 
+523 202607__\IMG_0226.JPG Copied Copied 2264968 bytes 
+524 202501__\IMG_8891.MOV Copied Copied 2264968 bytes 
+525 202501__\IMG_8891.JPG Copied Copied 3416661 bytes 
+526 202501__\IMG_8889.MOV Copied Copied 3416661 bytes 
+527 202501__\IMG_8884.MOV Copied Copied 10827608 bytes 
+528 202501__\IMG_8876.MOV Copied Copied 10827608 bytes 
+529 202501__\IMG_8873.MOV Copied Copied 13238818 bytes 
+530 202501__\IMG_8871.MOV Copied Copied 21557856 bytes 
+531 202501__\IMG_8866.MOV Copied Copied 21557856 bytes 
+532 202501__\IMG_8862.MOV Copied Copied 41422737 bytes 
+533 202501__\IMG_8859.MOV Copied Copied 13324378 bytes 
+534 202501__\IMG_8846.MOV Copied Copied 8153761 bytes 
+535 202501__\IMG_8846.JPG Copied Copied 3993427 bytes 
+536 202501__\MXWK0141.MOV Copied Copied 3993427 bytes 
+537 202501__\OYQA9863.JPG Copied Copied 338270 bytes 
+538 202501__\TNZR7666.JPG Copied Copied 338270 bytes 
+539 202501__\IMG_8790.MOV Copied Copied 368206 bytes 
+540 202501__\IMG_8788.MOV Copied Copied 9197456 bytes 
+541 202501__\IMG_8788.JPG Copied Copied 2722845 bytes 
+542 202501__\IMG_8785.MOV Copied Copied 2722845 bytes 
+543 202501__\IMG_8784.MOV Copied Copied 9753266 bytes 
+544 202501__\IMG_8784.JPG Copied Copied 3434219 bytes 
+545 202501__\IMG_8782.MOV Copied Copied 3434219 bytes 
+546 202501__\IMG_8780.MOV Copied Copied 25625381 bytes 
+547 202501__\IMG_8779.MOV Copied Copied 54243769 bytes 
+548 202501__\IMG_8778.MOV Copied Copied 21666287 bytes 
+549 202501__\IMG_8776.MOV Copied Copied 7982491 bytes 
+550 202501__\IMG_8776.JPG Copied Copied 3311201 bytes 
+551 202501__\IMG_8773.MOV Copied Copied 3311201 bytes 
+552 202501__\IMG_8773.JPG Copied Copied 1934787 bytes 
+553 202501__\IMG_8771.MOV Copied Copied 1934787 bytes 
+554 202501__\IMG_8771.JPG Copied Copied 3581440 bytes 
+555 202501__\IMG_8770.MOV Copied Copied 3581440 bytes 
+556 202501__\IMG_8769.MOV Copied Copied 70104911 bytes 
+557 202501__\IMG_8765.AAE Copied Copied 999 bytes 
+558 202501__\IMG_8765.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+559 202501__\IMG_E8765.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+560 202501__\IMG_E8765.JPG Errored Copy failed - 0 size 
+561 202501__\IMG_8765.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+562 202605__\IMG_0133.MOV Copied Copied 3427811 bytes 
+563 202605__\IMG_0133.JPG Copied Copied 3257181 bytes 
+564 202605__\IMG_0132.MOV Copied Copied 3257181 bytes 
+565 202605__\IMG_0132.JPG Copied Copied 4376606 bytes 
+566 202605__\IMG_0130.AAE Copied Copied 1015 bytes 
+567 202605__\IMG_E0130.JPG Copied Copied 1015 bytes 
+568 202605__\IMG_E0130.MOV Copied Copied 440190 bytes 
+569 202605__\IMG_0130.MOV Errored Copy failed - 0 size 
+570 202605__\IMG_0130.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+571 202605__\IMG_0122.MOV Copied Copied 6177508 bytes 
+572 202605__\IMG_0122.JPG Copied Copied 2673800 bytes 
+573 202605__\IMG_0121.MOV Copied Copied 2673800 bytes 
+574 202605__\IMG_0121.JPG Copied Copied 3256919 bytes 
+575 202605__\IMG_0120.MOV Copied Copied 3256919 bytes 
+576 202605__\IMG_0120.JPG Copied Copied 7464862 bytes 
+577 202605__\IMG_0115.MOV Copied Copied 7464862 bytes 
+578 202605__\IMG_0110.MOV Copied Copied 8709349 bytes 
+579 202605__\IMG_0110.JPG Copied Copied 4043516 bytes 
+580 202605__\IMG_0106.MOV Copied Copied 4043516 bytes 
+581 202605__\IMG_0106.JPG Copied Copied 2683665 bytes 
+582 202605__\IMG_0104.MOV Copied Copied 2551835 bytes 
+583 202605__\IMG_0104.JPG Copied Copied 2518960 bytes 
+584 202605__\IMG_0103.MOV Copied Copied 2518960 bytes 
+585 202605__\IMG_0103.JPG Copied Copied 2934156 bytes 
+586 202605__\IMG_0101.MOV Copied Copied 2934156 bytes 
+587 202605__\IMG_0101.JPG Copied Copied 6108266 bytes 
+588 202605__\IMG_0099.MOV Copied Copied 6108266 bytes 
+589 202605__\IMG_0099.JPG Copied Copied 4009444 bytes 
+590 202603__\IMG_9966.MOV Copied Copied 4009444 bytes 
+591 202603__\IMG_9966.JPG Copied Copied 4092564 bytes 
+592 202603__\IMG_9965.MOV Copied Copied 4092564 bytes 
+593 202603__\IMG_9965.JPG Copied Copied 4418787 bytes 
+594 202603__\IMG_9958.MOV Copied Copied 4418787 bytes 
+595 202603__\IMG_9958.JPG Copied Copied 4408874 bytes 
+596 202603__\IMG_9957.MOV Copied Copied 4408874 bytes 
+597 202603__\IMG_9957.JPG Copied Copied 2578070 bytes 
+598 202603__\IMG_9956.MOV Copied Copied 2578070 bytes 
+599 202603__\IMG_9956.JPG Copied Copied 3448422 bytes 
+600 202603__\IMG_9955.MOV Copied Copied 3448422 bytes 
+601 202603__\IMG_9955.JPG Copied Copied 3890861 bytes 
+602 202603__\IMG_9954.MOV Copied Copied 3890861 bytes 
+603 202603__\IMG_9954.JPG Copied Copied 4049902 bytes 
+604 202603__\IMG_9951.MOV Copied Copied 4049902 bytes 
+605 202603__\IMG_9950.MOV Copied Copied 11073581 bytes 
+606 202603__\IMG_9950.JPG Copied Copied 3990414 bytes 
+607 202603__\IMG_9948.MOV Copied Copied 3990414 bytes 
+608 202603__\IMG_9948.JPG Copied Copied 4500212 bytes 
+609 202603__\IMG_9947.MOV Copied Copied 4500212 bytes 
+610 202603__\IMG_9947.JPG Copied Copied 3082708 bytes 
+611 202603__\IMG_9946.MOV Copied Copied 3082708 bytes 
+612 202603__\IMG_9946.JPG Copied Copied 4387358 bytes 
+613 202603__\IMG_9943.MOV Copied Copied 4387358 bytes 
+614 202603__\IMG_9943.JPG Copied Copied 3987031 bytes 
+615 202408__\IMG_8190.AAE Copied Copied 977 bytes 
+616 202408__\IMG_E8190.MOV Copied Copied 977 bytes 
+617 202408__\IMG_8190.MOV Copied Copied 16012592 bytes 
+618 202408__\IMG_8189.MOV Copied Copied 18631650 bytes 
+619 202408__\IMG_8184.JPG Copied Copied 142293 bytes 
+620 202408__\IMG_8183.JPG Copied Copied 138218 bytes 
+621 202408__\IMG_8182.JPG Copied Copied 138218 bytes 
+622 202408__\IMG_8181.JPG Copied Copied 115378 bytes 
+623 202408__\IMG_8177.MOV Copied Copied 115378 bytes 
+624 202408__\IMG_8177.JPG Copied Copied 3965531 bytes 
+625 202408__\IMG_8176.MOV Copied Copied 3965531 bytes 
+626 202408__\IMG_8176.JPG Copied Copied 4083843 bytes 
+627 202408__\IMG_8165.MOV Copied Copied 4083843 bytes 
+628 202408__\IMG_8165.JPG Copied Copied 3569075 bytes 
+629 202408__\IMG_8163.JPG Copied Copied 118059 bytes 
+630 202408__\IMG_8162.JPG Copied Copied 110989 bytes 
+631 202408__\IMG_8161.JPG Copied Copied 102515 bytes 
+632 202408__\IMG_8160.JPG Copied Copied 93195 bytes 
+633 202408__\IMG_8159.JPG Copied Copied 93195 bytes 
+634 202408__\IMG_8158.JPG Copied Copied 94594 bytes 
+635 202408__\IMG_8157.JPG Copied Copied 111651 bytes 
+636 202408__\IMG_8156.JPG Copied Copied 93494 bytes 
+637 202408__\IMG_8155.JPG Copied Copied 93250 bytes 
+638 202408__\IMG_8154.MOV Copied Copied 93250 bytes 
+639 202408__\IMG_8154.JPG Copied Copied 3756649 bytes 
+640 202408__\IMG_8152.MOV Copied Copied 3756649 bytes 
+641 202408__\IMG_8152.JPG Copied Copied 4087286 bytes 
+642 202408__\IMG_8148.MOV Copied Copied 4087286 bytes 
+643 202408__\IMG_8148.JPG Copied Copied 3822418 bytes 
+644 202408__\IMG_8147.MOV Copied Copied 3822418 bytes 
+645 202408__\IMG_8147.JPG Copied Copied 3683236 bytes 
+646 202408__\FFOO7126.AAE Copied Copied 1007 bytes 
+647 202408__\SUZKE1450.JPG Copied Copied 1007 bytes 
+648 202408__\FRIO4667.JPG Copied Copied 341907 bytes 
+649 202408__\NUXT0993.JPG Copied Copied 321268 bytes 
+650 202408__\IMG_8119.MOV Copied Copied 321268 bytes 
+651 202408__\IMG_8119.JPG Copied Copied 1879716 bytes 
+652 202408__\IMG_8117.MOV Copied Copied 1879716 bytes 
+653 202408__\IMG_8117.JPG Copied Copied 3224825 bytes 
+654 202408__\IMG_8115.MOV Copied Copied 3224825 bytes 
+655 202408__\IMG_8115.JPG Copied Copied 3174258 bytes 
+656 202408__\IMG_8112.MOV Copied Copied 3174258 bytes 
+657 202408__\IMG_8112.JPG Copied Copied 2888075 bytes 
+658 202408__\IMG_8102.MOV Copied Copied 2888075 bytes 
+659 202408__\IMG_8102.JPG Copied Copied 3144359 bytes 
+660 202408__\IMG_8101.MOV Copied Copied 3144359 bytes 
+661 202408__\IMG_8101.JPG Copied Copied 3279891 bytes 
+662 202408__\IMG_8100.MOV Copied Copied 3279891 bytes 
+663 202408__\IMG_8100.JPG Copied Copied 3328987 bytes 
+664 202408__\IMG_8099.MOV Copied Copied 3328987 bytes 
+665 202408__\IMG_8099.JPG Copied Copied 2161349 bytes 
+666 202408__\IMG_8098.MOV Copied Copied 2161349 bytes 
+667 202408__\IMG_8098.JPG Copied Copied 3176210 bytes 
+668 202511__\IMG_9811.MOV Copied Copied 3176210 bytes 
+669 202511__\IMG_9811.JPG Copied Copied 3299389 bytes 
+670 202511__\IMG_9809.AAE Copied Copied 904 bytes 
+671 202511__\IMG_E9809.MOV Copied Copied 904 bytes 
+672 202511__\IMG_9809.MOV Copied Copied 6034623 bytes 
+673 202511__\IMG_9807.MOV Copied Copied 6182743 bytes 
+674 202511__\IMG_9806.MOV Copied Copied 148444219 bytes 
+675 202511__\IMG_9804.AAE Copied Copied 834 bytes 
+676 202511__\IMG_E9804.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+677 202511__\IMG_O9804.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+678 202511__\IMG_9804.JPG Copied Copied 834 bytes 
+679 202511__\IMG_9802.MOV Copied Copied 1156801 bytes 
+680 202511__\IMG_9792.MOV Copied Copied 8193596 bytes 
+681 202511__\IMG_9792.JPG Copied Copied 5664366 bytes 
+682 202511__\IMG_9788.MOV Copied Copied 5664366 bytes 
+683 202511__\IMG_9788.JPG Copied Copied 3519469 bytes 
+684 202601__\IMG_9895.MOV Copied Copied 3519469 bytes 
+685 202601__\IMG_9895.JPG Copied Copied 3858353 bytes 
+686 202406__\IMG_7817.JPG Copied Copied 3858353 bytes 
+687 202406__\IMG_7816.JPG Copied Copied 3967656 bytes 
+688 202406__\IMG_7815.MOV Copied Copied 3986509 bytes 
+689 202406__\IMG_7812.MOV Copied Copied 43455480 bytes 
+690 202406__\IMG_7811.JPG Copied Copied 3567727 bytes 
+691 202406__\IMG_7803.MOV Copied Copied 3567727 bytes 
+692 202406__\IMG_7796.AAE Copied Copied 1006 bytes 
+693 202406__\IMG_E7796.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+694 202406__\IMG_7796.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+695 202406__\IMG_7792.MOV Copied Copied 3263428 bytes 
+696 202406__\IMG_7791.JPG Copied Copied 2883082 bytes 
+697 202406__\IMG_7790.JPG Copied Copied 2883082 bytes 
+698 202406__\IMG_7789.JPG Copied Copied 6563810 bytes 
+699 202406__\IMG_7788.JPG Copied Copied 6563810 bytes 
+700 202406__\IMG_7787.JPG Copied Copied 6947694 bytes 
+701 202406__\IMG_7786.JPG Copied Copied 8235358 bytes 
+702 202406__\IMG_7785.JPG Copied Copied 8658184 bytes 
+703 202406__\IMG_7784.JPG Copied Copied 8658184 bytes 
+704 202406__\IMG_7783.MOV Copied Copied 9821298 bytes 
+705 202406__\IMG_7782.JPG Copied Copied 7630724 bytes 
+706 202406__\IMG_7781.JPG Copied Copied 7414062 bytes 
+707 202406__\IMG_7780.JPG Copied Copied 6301718 bytes 
+708 202406__\IMG_7779.JPG Copied Copied 6301718 bytes 
+709 202406__\IMG_7778.JPG Copied Copied 8473262 bytes 
+710 202406__\IMG_7777.JPG Copied Copied 7765484 bytes 
+711 202406__\IMG_7776.JPG Copied Copied 7765484 bytes 
+712 202406__\IMG_7775.JPG Copied Copied 7995934 bytes 
+713 202406__\IMG_7774.JPG Copied Copied 2370642 bytes 
+714 202406__\IMG_7773.JPG Copied Copied 2370642 bytes 
+715 202406__\IMG_7772.JPG Copied Copied 2449440 bytes 
+716 202406__\IMG_7771.JPG Copied Copied 7954042 bytes 
+717 202406__\IMG_7770.JPG Copied Copied 7954042 bytes 
+718 202406__\IMG_7769.JPG Copied Copied 7771418 bytes 
+719 202406__\IMG_7768.JPG Copied Copied 7771418 bytes 
+720 202406__\IMG_7767.JPG Copied Copied 8738878 bytes 
+721 202406__\IMG_7766.MOV Copied Copied 9784086 bytes 
+722 202406__\IMG_7763.JPG Copied Copied 4766406 bytes 
+723 202406__\IMG_7762.JPG Copied Copied 3784594 bytes 
+724 202406__\IMG_7761.JPG Copied Copied 3784594 bytes 
+725 202406__\IMG_7760.JPG Copied Copied 3519140 bytes 
+726 202406__\IMG_7759.JPG Copied Copied 3519140 bytes 
+727 202406__\IMG_7757.JPG Copied Copied 4469049 bytes 
+728 202406__\IMG_7742.JPG Copied Copied 3978348 bytes 
+729 202406__\IMG_7738.JPG Copied Copied 3978348 bytes 
+730 202407_a\IMG_8091.MOV Copied Copied 4054444 bytes 
+731 202407_a\IMG_8091.JPG Copied Copied 3536489 bytes 
+732 202407_a\IMG_8090.MOV Copied Copied 3536489 bytes 
+733 202407_a\IMG_8089.MOV Copied Copied 10012710 bytes 
+734 202407_a\IMG_8089.JPG Copied Copied 4895170 bytes 
+735 202407_a\IMG_8087.MOV Copied Copied 4895170 bytes 
+736 202407_a\IMG_8087.JPG Copied Copied 6375162 bytes 
+737 202407_a\IMG_8086.MOV Copied Copied 6375162 bytes 
+738 202407_a\IMG_8085.MOV Copied Copied 15027416 bytes 
+739 202407_a\IMG_8084.AAE Copied Copied 948 bytes 
+740 202407_a\IMG_E8084.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+741 202407_a\IMG_8084.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+742 202407_a\IMG_E8084.MOV Copied Copied 7334494 bytes 
+743 202407_a\IMG_8084.JPG Errored Copy failed - 0 size 
+744 202407_a\IMG_8080.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+745 202407_a\IMG_E8080.JPG Copied Copied 948 bytes 
+746 202407_a\IMG_8080.MOV Copied Copied 1368093 bytes 
+747 202407_a\IMG_E8080.MOV Copied Copied 6765290 bytes 
+748 202407_a\IMG_8080.JPG Errored Copy failed - 0 size 
+749 202407_a\IMG_8078.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+750 202407_a\IMG_8078.JPG Copied Copied 2479549 bytes 
+751 202407_a\IMG_8076.MOV Copied Copied 2479549 bytes 
+752 202407_a\IMG_8076.JPG Errored Copy failed - 0 size 
+753 202407_a\IMG_8073.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+754 202407_a\IMG_8073.JPG Copied Copied 4008902 bytes 
+755 202407_a\IMG_8072.JPG Copied Copied 3854891 bytes 
+756 202407_a\IMG_8071.MOV Copied Copied 3854891 bytes 
+757 202407_a\IMG_8071.JPG Errored Copy failed - 0 size 
+758 202407_a\IMG_8069.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+759 202407_a\IMG_8069.JPG Copied Copied 4302651 bytes 
+760 202407_a\IMG_8067.MOV Copied Copied 4302651 bytes 
+761 202407_a\IMG_8067.JPG Copied Copied 5585326 bytes 
+762 202407_a\IMG_8063.MOV Copied Copied 5585326 bytes 
+763 202407_a\IMG_8063.JPG Copied Copied 4922460 bytes 
+764 202407_a\IMG_8062.MOV Copied Copied 4922460 bytes 
+765 202407_a\IMG_8062.JPG Copied Copied 5488644 bytes 
+766 202407_a\IMG_8061.MOV Copied Copied 5488644 bytes 
+767 202407_a\IMG_8061.JPG Copied Copied 4178694 bytes 
+768 202407_a\IMG_8060.MOV Copied Copied 4178694 bytes 
+769 202407_a\IMG_8060.JPG Copied Copied 4301122 bytes 
+770 202407_a\IMG_8059.MOV Copied Copied 4301122 bytes 
+771 202407_a\IMG_8059.JPG Errored Copy failed - 0 size 
+772 202407_a\IMG_8057.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+773 202407_a\IMG_E8057.MOV Copied Copied 957 bytes 
+774 202407_a\IMG_E8057.JPG Errored Copy failed - 0 size 
+775 202407_a\IMG_8057.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+776 202407_a\IMG_8057.JPG Errored Copy failed - 0 size 
+777 202407_a\HGXC6798.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+778 202407_a\IMG_8055.JPG Copied Copied 374965 bytes 
+779 202407_a\FDVP9574.JPG Copied Copied 230967 bytes 
+780 202407_a\QAAJ1134.JPG Copied Copied 193840 bytes 
+781 202407_a\LKFX2075.JPG Copied Copied 139082 bytes 
+782 202407_a\IMG_8045.MOV Copied Copied 139082 bytes 
+783 202407_a\IMG_8044.AAE Copied Copied 1011 bytes 
+784 202407_a\IMG_E8044.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+785 202407_a\IMG_8044.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+786 202407_a\IMG_8040.AAE Copied Copied 1291 bytes 
+787 202407_a\IMG_O8040.AAE Copied Copied 1231 bytes 
+788 202407_a\IMG_E8040.JPG Copied Copied 1231 bytes 
+789 202407_a\IMG_8040.JPG Copied Copied 2047896 bytes 
+790 202407_a\IMG_8039.MOV Copied Copied 4055314 bytes 
+791 202407_a\IMG_8039.JPG Copied Copied 2827829 bytes 
+792 202407_a\IMG_8038.MOV Copied Copied 2827829 bytes 
+793 202407_a\IMG_8038.JPG Copied Copied 3933701 bytes 
+794 202407_a\IMG_8037.MOV Copied Copied 3933701 bytes 
+795 202407_a\IMG_8037.JPG Copied Copied 4068586 bytes 
+796 202407_a\IMG_8035.MOV Copied Copied 4068586 bytes 
+797 202407_a\IMG_8035.JPG Copied Copied 4531522 bytes 
+798 202407_a\IMG_8032.MOV Copied Copied 4531522 bytes 
+799 202407_a\IMG_8032.JPG Copied Copied 3761017 bytes 
+800 202407_a\IMG_8031.AAE Copied Copied 843 bytes 
+801 202407_a\IMG_E8031.JPG Copied Copied 843 bytes 
+802 202407_a\IMG_8031.MOV Copied Copied 979779 bytes 
+803 202407_a\IMG_E8031.MOV Copied Copied 7095349 bytes 
+804 202407_a\IMG_8031.JPG Errored Copy failed - 0 size 
+805 202407_a\IMG_8029.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+806 202407_a\IMG_E8029.JPG Copied Copied 987 bytes 
+807 202407_a\IMG_8029.MOV Copied Copied 1783977 bytes 
+808 202407_a\IMG_E8029.MOV Copied Copied 8890008 bytes 
+809 202407_a\IMG_8029.JPG Errored Copy failed - 0 size 
+810 202407_a\IMG_8019.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+811 202407_a\IMG_E8019.JPG Copied Copied 957 bytes 
+812 202407_a\IMG_8019.MOV Copied Copied 1188831 bytes 
+813 202407_a\IMG_E8019.MOV Copied Copied 9500620 bytes 
+814 202407_a\IMG_8019.JPG Errored Copy failed - 0 size 
+815 202407_a\IMG_8016.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+816 202407_a\IMG_8016.JPG Copied Copied 2581094 bytes 
+817 202407_a\IMG_8014.MOV Copied Copied 2581094 bytes 
+818 202407_a\IMG_8014.JPG Copied Copied 3955507 bytes 
+819 202407_a\IMG_8013.MOV Copied Copied 3955507 bytes 
+820 202407_a\IMG_8012.MOV Copied Copied 9369652 bytes 
+821 202407_a\IMG_8012.JPG Copied Copied 4503546 bytes 
+822 202407_a\IMG_8003.MOV Copied Copied 4503546 bytes 
+823 202407_a\IMG_8003.JPG Copied Copied 3976132 bytes 
+824 202407_a\IMG_8002.MOV Copied Copied 3976132 bytes 
+825 202407_a\IMG_8002.JPG Copied Copied 8870034 bytes 
+826 202407_a\IMG_8001.MOV Copied Copied 8870034 bytes 
+827 202407_a\IMG_7998.MOV Copied Copied 7663653 bytes 
+828 202407_a\IMG_7998.JPG Copied Copied 3974519 bytes 
+829 202407_a\IMG_7997.MOV Copied Copied 3974519 bytes 
+830 202407_a\IMG_7997.JPG Copied Copied 4281898 bytes 
+831 202407_a\RHDS6440.JPG Copied Copied 671309 bytes 
+832 202407_a\VKFE7425.JPG Copied Copied 671309 bytes 
+833 202407_a\IMG_7992.MOV Copied Copied 996464 bytes 
+834 202407_a\IMG_7992.JPG Copied Copied 4073444 bytes 
+835 202407_a\IMG_7991.MOV Copied Copied 4073444 bytes 
+836 202407_a\IMG_7991.JPG Copied Copied 4067319 bytes 
+837 202407_a\IMG_7982.MOV Copied Copied 4067319 bytes 
+838 202407_a\IMG_7982.JPG Copied Copied 3440763 bytes 
+839 202407_a\IMG_7981.MOV Copied Copied 3440763 bytes 
+840 202407_a\IMG_7981.JPG Errored Copy failed - 0 size 
+841 202407_a\IMG_7969.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+842 202407_a\IMG_7968.MOV Copied Copied 9935631 bytes 
+843 202407_a\IMG_7968.JPG Copied Copied 2565279 bytes 
+844 202407_a\IMG_7941.MOV Copied Copied 2565279 bytes 
+845 202407_a\IMG_7940.MOV Copied Copied 33771052 bytes 
+846 202407_a\IMG_7939.MOV Copied Copied 8335536 bytes 
+847 202407_a\IMG_7939.JPG Copied Copied 4473065 bytes 
+848 202407_a\IMG_7937.MOV Copied Copied 4473065 bytes 
+849 202407_a\IMG_7935.MOV Copied Copied 6175789 bytes 
+850 202407_a\IMG_7935.JPG Copied Copied 4492389 bytes 
+851 202407_a\IMG_7931.AAE Copied Copied 1035 bytes 
+852 202407_a\IMG_E7931.JPG Copied Copied 1035 bytes 
+853 202407_a\IMG_7931.JPG Copied Copied 1247289 bytes 
+854 202407_a\IMG_7921.MOV Copied Copied 2168562 bytes 
+855 202407_a\IMG_7920.JPG Copied Copied 4068364 bytes 
+856 202407_a\IMG_7919.JPG Copied Copied 4068364 bytes 
+857 202407_a\IMG_7917.JPG Copied Copied 4073132 bytes 
+858 202407_a\IMG_7916.MOV Copied Copied 4073132 bytes 
+859 202407_a\IMG_7909.MOV Copied Copied 23293078 bytes 
+860 202407_a\IMG_7908.MOV Copied Copied 23293078 bytes 
+861 202407_a\IMG_7907.MOV Copied Copied 33029446 bytes 
+862 202407_a\IMG_7904.MOV Copied Copied 46188850 bytes 
+863 202407_a\IMG_7903.MOV Copied Copied 36950284 bytes 
+864 202407_a\IMG_7902.JPG Copied Copied 4506562 bytes 
+865 202407_a\IMG_7901.MOV Copied Copied 4506562 bytes 
+866 202407_a\IMG_7900.AAE Copied Copied 1035 bytes 
+867 202407_a\IMG_E7900.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+868 202407_a\IMG_7900.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+869 202407_a\IMG_7899.MOV Copied Copied 5073082 bytes 
+870 202407_a\IMG_7898.MOV Copied Copied 30634300 bytes 
+871 202407_a\IMG_7897.MOV Copied Copied 30634300 bytes 
+872 202407_a\IMG_7896.MOV Copied Copied 90895802 bytes 
+873 202407_a\IMG_7895.MOV Copied Copied 104933567 bytes 
+874 202407_a\IMG_7893.MOV Copied Copied 198336347 bytes 
+875 202407_a\IMG_7892.MOV Copied Copied 91750686 bytes 
+876 202407_a\IMG_7891.MOV Copied Copied 31403884 bytes 
+877 202407_a\IMG_7890.MOV Copied Copied 31403884 bytes 
+878 202407_a\IMG_7889.MOV Copied Copied 40519824 bytes 
+879 202407_a\IMG_7888.MOV Copied Copied 32255118 bytes 
+880 202407_a\IMG_7887.MOV Copied Copied 32255118 bytes 
+881 202407_a\IMG_7886.MOV Copied Copied 36235820 bytes 
+882 202407_a\IMG_7884.MOV Copied Copied 20749938 bytes 
+883 202407_a\IMG_7883.MOV Copied Copied 20749938 bytes 
+884 202407_a\IMG_7882.MOV Copied Copied 53927859 bytes 
+885 202407_a\IMG_7881.JPG Copied Copied 6173706 bytes 
+886 202407_a\IMG_7879.MOV Copied Copied 6173706 bytes 
+887 202407_a\IMG_7878.MOV Copied Copied 45245563 bytes 
+888 202407_a\IMG_7877.JPG Copied Copied 5904968 bytes 
+889 202407_a\IMG_7876.JPG Copied Copied 5904968 bytes 
+890 202407_a\IMG_7874.JPG Copied Copied 5669456 bytes 
+891 202407_a\IMG_O7873.AAE Copied Copied 691 bytes 
+892 202407_a\IMG_7873.MOV Copied Copied 691 bytes 
+893 202508__\IMG_9571.MOV Copied Copied 109421902 bytes 
+894 202508__\IMG_9553.MOV Copied Copied 210677401 bytes 
+895 202508__\IMG_9552.AAE Copied Copied 957 bytes 
+896 202508__\IMG_E9552.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+897 202508__\IMG_9552.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+898 202508__\IMG_E9552.JPG Copied Copied 1247358 bytes 
+899 202508__\IMG_9552.JPG Copied Copied 1247358 bytes 
+900 202508__\IMG_9550.MOV Copied Copied 3674884 bytes 
+901 202508__\IMG_9550.JPG Copied Copied 3367600 bytes 
+902 202508__\IMG_9546.MOV Copied Copied 3367600 bytes 
+903 202508__\IMG_9546.JPG Copied Copied 3294648 bytes 
+904 202508__\IMG_9544.MOV Copied Copied 3294648 bytes 
+905 202508__\IMG_9544.JPG Copied Copied 4554975 bytes 
+906 202508__\IMG_9531.MOV Copied Copied 4554975 bytes 
+907 202508__\IMG_9531.JPG Copied Copied 4776418 bytes 
+908 202508__\IMG_9530.MOV Copied Copied 4776418 bytes 
+909 202508__\IMG_9530.JPG Copied Copied 4703534 bytes 
+910 202508__\IMG_9529.MOV Copied Copied 4703534 bytes 
+911 202508__\IMG_9529.JPG Copied Copied 4394113 bytes 
+912 202508__\IMG_9528.MOV Copied Copied 4394113 bytes 
+913 202508__\IMG_9528.JPG Copied Copied 4466724 bytes 
+914 202508__\IMG_9527.AAE Copied Copied 961 bytes 
+915 202508__\IMG_E9527.MOV Copied Copied 961 bytes 
+916 202508__\IMG_9527.MOV Errored Copy failed - 0 size 
+917 202508__\IMG_E9527.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+918 202508__\IMG_9527.JPG Copied Copied 1577382 bytes 
+919 202508__\IMG_9523.MOV Copied Copied 4485377 bytes 
+920 202508__\IMG_9523.JPG Copied Copied 6568568 bytes 
+921 202508__\IMG_9521.MOV Copied Copied 6568568 bytes 
+922 202508__\IMG_9521.JPG Copied Copied 7535856 bytes 
+923 202508__\IMG_9520.MOV Copied Copied 7535856 bytes 
+924 202508__\IMG_9520.JPG Copied Copied 7548228 bytes 
+925 202508__\IMG_9519.AAE Copied Copied 957 bytes 
+926 202508__\IMG_E9519.MOV Copied Copied 957 bytes 
+927 202508__\IMG_9519.MOV Errored Copy failed - 0 size 
+928 202508__\IMG_E9519.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+929 202508__\IMG_9519.JPG Copied Copied 3454404 bytes 
+930 202508__\IMG_9518.MOV Copied Copied 8067742 bytes 
+931 202508__\IMG_9518.JPG Copied Copied 7684744 bytes 
+932 202508__\IMG_9517.AAE Copied Copied 961 bytes 
+933 202508__\IMG_9517.MOV Copied Copied 961 bytes 
+934 202508__\IMG_E9517.MOV Copied Copied 9522471 bytes 
+935 202508__\IMG_E9517.JPG Errored Copy failed - 0 size 
+936 202508__\IMG_9517.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+937 202508__\IMG_9513.MOV Copied Copied 7156078 bytes 
+938 202508__\IMG_9513.JPG Copied Copied 7831392 bytes 
+939 202508__\IMG_9512.MOV Copied Copied 7831392 bytes 
+940 202508__\IMG_9512.JPG Copied Copied 8856954 bytes 
+941 202508__\IMG_9511.MOV Copied Copied 8856954 bytes 
+942 202508__\IMG_9511.JPG Copied Copied 7988606 bytes 
+943 202611__\IMG_0616.MOV Copied Copied 7988606 bytes 
+944 202611__\IMG_0616.JPG Copied Copied 2945942 bytes 
+945 202611__\IMG_0615.MOV Copied Copied 2945942 bytes 
+946 202611__\IMG_0615.JPG Copied Copied 2936683 bytes 
+947 202506__\IMG_9320.MOV Copied Copied 2936683 bytes 
+948 202506__\IMG_9308.MOV Copied Copied 75141448 bytes 
+949 202506__\IMG_9305.MOV Copied Copied 6093357 bytes 
+950 202506__\IMG_9305.JPG Copied Copied 3507463 bytes 
+951 202506__\IMG_9304.MOV Copied Copied 3507463 bytes 
+952 202506__\IMG_9304.JPG Errored Copy failed - 0 size 
+953 202506__\IMG_9303.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+954 202506__\IMG_9303.JPG Copied Copied 3965894 bytes 
+955 202506__\IMG_9302.MOV Copied Copied 3965894 bytes 
+956 202506__\IMG_9302.JPG Copied Copied 5542836 bytes 
+957 202506__\IMG_9295.MOV Copied Copied 5542836 bytes 
+958 202506__\IMG_9295.JPG Copied Copied 3522999 bytes 
+959 202506__\IMG_9292.MOV Copied Copied 3522999 bytes 
+960 202506__\IMG_9292.JPG Copied Copied 3579080 bytes 
+961 202506__\IMG_9291.MOV Copied Copied 3579080 bytes 
+962 202506__\IMG_9291.JPG Copied Copied 3795528 bytes 
+963 202506__\IMG_9290.MOV Copied Copied 3795528 bytes 
+964 202506__\IMG_9290.JPG Copied Copied 5959738 bytes 
+965 202506__\IMG_9288.MOV Copied Copied 5959738 bytes 
+966 202506__\IMG_9288.JPG Copied Copied 6535532 bytes 
+967 202506__\IMG_9287.MOV Copied Copied 6535532 bytes 
+968 202506__\IMG_9287.JPG Copied Copied 7614024 bytes 
+969 202506__\IMG_9286.MOV Copied Copied 7614024 bytes 
+970 202506__\IMG_9286.JPG Copied Copied 6588612 bytes 
+971 202506__\IMG_9284.MOV Copied Copied 6588612 bytes 
+972 202506__\IMG_9284.JPG Copied Copied 3803608 bytes 
+973 202506__\IMG_9283.MOV Copied Copied 3803608 bytes 
+974 202506__\IMG_9283.JPG Copied Copied 3935010 bytes 
+975 202506__\IMG_9282.MOV Copied Copied 3935010 bytes 
+976 202506__\IMG_9282.JPG Copied Copied 3811201 bytes 
+977 202506__\IMG_9281.MOV Copied Copied 3811201 bytes 
+978 202506__\IMG_9281.JPG Copied Copied 4080492 bytes 
+979 202506__\IMG_9277.MOV Copied Copied 4080492 bytes 
+980 202506__\IMG_9277.JPG Copied Copied 3928140 bytes 
+981 202506__\IMG_9276.MOV Copied Copied 3928140 bytes 
+982 202506__\IMG_9276.JPG Copied Copied 3948713 bytes 
+983 202506__\IMG_9275.MOV Copied Copied 3948713 bytes 
+984 202506__\IMG_9275.JPG Copied Copied 3819274 bytes 
+985 202506__\IMG_9274.MOV Copied Copied 3819274 bytes 
+986 202506__\IMG_9274.JPG Copied Copied 3838656 bytes 
+987 202506__\IMG_9273.MOV Copied Copied 3838656 bytes 
+988 202506__\IMG_9273.JPG Copied Copied 3844429 bytes 
+989 202506__\IMG_9272.MOV Copied Copied 3844429 bytes 
+990 202506__\IMG_9272.JPG Copied Copied 3656868 bytes 
+991 202506__\IMG_9270.MOV Copied Copied 3656868 bytes 
+992 202506__\IMG_9270.JPG Copied Copied 3724691 bytes 
+993 202506__\IMG_9269.MOV Copied Copied 3724691 bytes 
+994 202506__\IMG_9269.JPG Copied Copied 3365116 bytes 
+995 202506__\IMG_9268.MOV Copied Copied 3365116 bytes 
+996 202506__\IMG_9268.JPG Copied Copied 3837853 bytes 
+997 202506__\IMG_9267.MOV Copied Copied 3837853 bytes 
+998 202506__\IMG_9267.JPG Copied Copied 3282428 bytes 
+999 202506__\IMG_9266.MOV Copied Copied 3282428 bytes 
+1000 202506__\IMG_9266.JPG Copied Copied 3360076 bytes 
+1001 202506__\IMG_9265.MOV Copied Copied 3360076 bytes 
+1002 202506__\IMG_9265.JPG Copied Copied 3402056 bytes 
+1003 202506__\IMG_9264.MOV Copied Copied 3402056 bytes 
+1004 202506__\IMG_9263.MOV Copied Copied 8099715 bytes 
+1005 202506__\IMG_9263.JPG Copied Copied 4128430 bytes 
+1006 202506__\IMG_9262.MOV Copied Copied 4128430 bytes 
+1007 202506__\IMG_9262.JPG Copied Copied 3103270 bytes 
+1008 202506__\IMG_2863.MOV Copied Copied 3103270 bytes 
+1009 202506__\IMG_2862.MOV Copied Copied 88164998 bytes 
+1010 202506__\IMG_2860.MOV Copied Copied 32079178 bytes 
+1011 202506__\IMG_2859.MOV Copied Copied 5489881 bytes 
+1012 202506__\IMG_2859.JPG Copied Copied 5489881 bytes 
+1013 202506__\IMG_2858.MOV Copied Copied 5988517 bytes 
+1014 202506__\IMG_2857.MOV Copied Copied 60950927 bytes 
+1015 202506__\IMG_2855.MOV Copied Copied 4782701 bytes 
+1016 202506__\IMG_2855.JPG Copied Copied 4782701 bytes 
+1017 202506__\IMG_2854.MOV Copied Copied 6577136 bytes 
+1018 202506__\IMG_2852.MOV Copied Copied 107972097 bytes 
+1019 202506__\IMG_2851.MOV Copied Copied 107972097 bytes 
+1020 202506__\IMG_2850.MOV Copied Copied 174422594 bytes 
+1021 202506__\IMG_2849.MOV Copied Copied 54859089 bytes 
+1022 202506__\IMG_2847.MOV Copied Copied 5501641 bytes 
+1023 202506__\IMG_2847.JPG Copied Copied 5073399 bytes 
+1024 202506__\BSFA5658.MOV Copied Copied 5073399 bytes 
+1025 202506__\BKFU4413.JPG Copied Copied 2154800 bytes 
+1026 202506__\IMG_2843.MOV Copied Copied 2154800 bytes 
+1027 202506__\IMG_2842.MOV Copied Copied 87088346 bytes 
+1028 202506__\IMG_2841.MOV Copied Copied 3550503 bytes 
+1029 202506__\IMG_2841.JPG Copied Copied 3550503 bytes 
+1030 202506__\IMG_2840.MOV Copied Copied 4134317 bytes 
+1031 202506__\IMG_2839.MOV Copied Copied 69127880 bytes 
+1032 202506__\IMG_2838.MOV Copied Copied 3919896 bytes 
+1033 202506__\IMG_2838.JPG Copied Copied 2633074 bytes 
+1034 202506__\IMG_2837.MOV Copied Copied 2633074 bytes 
+1035 202506__\IMG_2835.MOV Copied Copied 89011114 bytes 
+1036 202506__\IMG_9206.MOV Copied Copied 161864469 bytes 
+1037 202506__\IMG_9205.MOV Copied Copied 31878304 bytes 
+1038 202506__\IMG_2834.MOV Copied Copied 5160709 bytes 
+1039 202506__\IMG_2834.JPG Copied Copied 2815666 bytes 
+1040 202506__\QIJL8002.MOV Copied Copied 2815666 bytes 
+1041 202506__\WIPA8401.JPG Copied Copied 1427171 bytes 
+1042 202506__\HNKW9684.MOV Copied Copied 1427171 bytes 
+1043 202506__\MPOW9252.JPG Copied Copied 1739959 bytes 
+1044 202506__\IMG_9204.AAE Copied Copied 961 bytes 
+1045 202506__\IMG_9204.MOV Copied Copied 961 bytes 
+1046 202506__\IMG_E9204.MOV Copied Copied 10513956 bytes 
+1047 202506__\IMG_E9204.JPG Errored Copy failed - 0 size 
+1048 202506__\IMG_9204.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1049 202506__\IMG_9203.MOV Copied Copied 9192082 bytes 
+1050 202506__\IMG_9202.MOV Copied Copied 8659039 bytes 
+1051 202506__\IMG_9202.JPG Copied Copied 4198663 bytes 
+1052 202506__\IMG_9198.MOV Copied Copied 4198663 bytes 
+1053 202506__\IMG_9198.JPG Copied Copied 4793454 bytes 
+1054 202506__\IMG_9197.AAE Copied Copied 957 bytes 
+1055 202506__\IMG_9197.MOV Copied Copied 957 bytes 
+1056 202506__\IMG_E9197.JPG Copied Copied 3067656 bytes 
+1057 202506__\IMG_E9197.MOV Copied Copied 3067656 bytes 
+1058 202506__\IMG_9197.JPG Errored Copy failed - 0 size 
+1059 202506__\IMG_9196.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1060 202506__\IMG_9195.MOV Copied Copied 8217068 bytes 
+1061 202506__\IMG_9195.JPG Copied Copied 7417708 bytes 
+1062 202506__\IMG_9194.MOV Copied Copied 7417708 bytes 
+1063 202506__\IMG_9194.JPG Copied Copied 6921000 bytes 
+1064 202506__\IMG_9192.MOV Copied Copied 6921000 bytes 
+1065 202506__\IMG_2829.MOV Copied Copied 5674125 bytes 
+1066 202506__\IMG_2829.JPG Copied Copied 4123212 bytes 
+1067 202506__\IMG_9191.AAE Copied Copied 973 bytes 
+1068 202506__\IMG_E9191.MOV Copied Copied 973 bytes 
+1069 202506__\IMG_9191.MOV Copied Copied 40471876 bytes 
+1070 202506__\IMG_9190.MOV Copied Copied 41536144 bytes 
+1071 202506__\IMG_9189.MOV Copied Copied 10347400 bytes 
+1072 202506__\IMG_9189.JPG Copied Copied 4854158 bytes 
+1073 202506__\IMG_9188.MOV Copied Copied 4854158 bytes 
+1074 202506__\IMG_9186.MOV Copied Copied 11618653 bytes 
+1075 202506__\IMG_9186.JPG Copied Copied 6279640 bytes 
+1076 202506__\IMG_9185.MOV Copied Copied 6279640 bytes 
+1077 202506__\IMG_9185.JPG Copied Copied 6807026 bytes 
+1078 202506__\IMG_9184.MOV Copied Copied 6807026 bytes 
+1079 202506__\IMG_9184.JPG Copied Copied 6195942 bytes 
+1080 202506__\IMG_9183.MOV Copied Copied 6195942 bytes 
+1081 202506__\IMG_9183.JPG Copied Copied 7032544 bytes 
+1082 202506__\IMG_9182.MOV Copied Copied 7032544 bytes 
+1083 202506__\IMG_9181.MOV Copied Copied 22034478 bytes 
+1084 202506__\IMG_9180.MOV Copied Copied 11697127 bytes 
+1085 202506__\IMG_9180.JPG Copied Copied 7238056 bytes 
+1086 202506__\IMG_9178.AAE Copied Copied 961 bytes 
+1087 202506__\IMG_E9178.MOV Copied Copied 961 bytes 
+1088 202506__\IMG_9178.MOV Errored Copy failed - 0 size 
+1089 202506__\IMG_E9178.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1090 202506__\IMG_9178.JPG Copied Copied 3169332 bytes 
+1091 202506__\IMG_9176.MOV Copied Copied 6673986 bytes 
+1092 202506__\IMG_9174.MOV Copied Copied 7738042 bytes 
+1093 202506__\IMG_9174.JPG Copied Copied 6682682 bytes 
+1094 202506__\IMG_9173.MOV Copied Copied 6682682 bytes 
+1095 202506__\IMG_9173.JPG Copied Copied 7496310 bytes 
+1096 202506__\IMG_2828.JPG Copied Copied 1430528 bytes 
+1097 202506__\IMG_9172.AAE Copied Copied 977 bytes 
+1098 202506__\IMG_E9172.MOV Copied Copied 977 bytes 
+1099 202506__\IMG_9172.MOV Copied Copied 136265423 bytes 
+1100 202506__\IMG_2827.MOV Copied Copied 3500782 bytes 
+1101 202506__\IMG_2827.JPG Copied Copied 3464106 bytes 
+1102 202506__\IMG_2825.MOV Copied Copied 3464106 bytes 
+1103 202506__\IMG_2825.JPG Copied Copied 4534810 bytes 
+1104 202506__\IMG_9171.MOV Copied Copied 5567853 bytes 
+1105 202506__\IMG_2824.MOV Copied Copied 4655748 bytes 
+1106 202506__\IMG_2824.JPG Copied Copied 4655748 bytes 
+1107 202506__\IMG_2823.MOV Copied Copied 4713174 bytes 
+1108 202506__\IMG_2823.JPG Copied Copied 4713174 bytes 
+1109 202506__\IMG_9170.AAE Copied Copied 961 bytes 
+1110 202506__\IMG_E9170.MOV Copied Copied 961 bytes 
+1111 202506__\IMG_E9170.JPG Errored Copy failed - 0 size 
+1112 202506__\IMG_9170.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1113 202506__\IMG_9170.JPG Copied Copied 5662142 bytes 
+1114 202506__\IMG_2819.MOV Copied Copied 4853627 bytes 
+1115 202506__\IMG_2819.JPG Copied Copied 4810750 bytes 
+1116 202506__\IMG_9169.MOV Copied Copied 4810750 bytes 
+1117 202506__\IMG_2817.MOV Copied Copied 4790780 bytes 
+1118 202506__\IMG_2817.JPG Copied Copied 4790780 bytes 
+1119 202506__\IMG_2815.MOV Copied Copied 5281615 bytes 
+1120 202506__\IMG_2815.JPG Copied Copied 5747370 bytes 
+1121 202506__\UTVR3781.MOV Copied Copied 5747370 bytes 
+1122 202506__\QXXJ8790.JPG Copied Copied 3104496 bytes 
+1123 202506__\IMG_9168.MOV Copied Copied 3104496 bytes 
+1124 202506__\IMG_2813.MOV Copied Copied 5097214 bytes 
+1125 202506__\IMG_2813.JPG Copied Copied 4584111 bytes 
+1126 202506__\IMG_9167.MOV Copied Copied 4584111 bytes 
+1127 202506__\IMG_2804.JPG Copied Copied 4021221 bytes 
+1128 202506__\IMG_9166.AAE Copied Copied 1299 bytes 
+1129 202506__\IMG_E9166.JPG Copied Copied 1299 bytes 
+1130 202506__\IMG_O9166.AAE Copied Copied 1299 bytes 
+1131 202506__\IMG_9166.JPG Copied Copied 1299 bytes 
+1132 202506__\IMG_9165.MOV Copied Copied 6697614 bytes 
+1133 202506__\IMG_2803.JPG Copied Copied 4404852 bytes 
+1134 202506__\IMG_2801.MOV Copied Copied 4404852 bytes 
+1135 202506__\IMG_2801.JPG Copied Copied 5668362 bytes 
+1136 202506__\IMG_9164.MOV Copied Copied 6049669 bytes 
+1137 202506__\IMG_2800.MOV Copied Copied 5593639 bytes 
+1138 202506__\IMG_2800.JPG Copied Copied 5477723 bytes 
+1139 202506__\IMG_2799.JPG Copied Copied 1529431 bytes 
+1140 202506__\IMG_9162.MOV Copied Copied 1529431 bytes 
+1141 202506__\IMG_9162.JPG Copied Copied 4345850 bytes 
+1142 202506__\IMG_9160.MOV Copied Copied 4345850 bytes 
+1143 202506__\IMG_9160.JPG Copied Copied 6709138 bytes 
+1144 202506__\IMG_9159.MOV Copied Copied 6709138 bytes 
+1145 202506__\IMG_9159.JPG Copied Copied 5245184 bytes 
+1146 202506__\IMG_2796.MOV Copied Copied 5245184 bytes 
+1147 202506__\IMG_2796.JPG Copied Copied 5442897 bytes 
+1148 202506__\IMG_9158.MOV Copied Copied 5442897 bytes 
+1149 202506__\IMG_9158.JPG Copied Copied 7895555 bytes 
+1150 202506__\IMG_9157.MOV Copied Copied 8190378 bytes 
+1151 202506__\IMG_9157.JPG Copied Copied 7772494 bytes 
+1152 202506__\IMG_2795.JPG Copied Copied 2919483 bytes 
+1153 202506__\IMG_9156.MOV Copied Copied 2919483 bytes 
+1154 202506__\IMG_9154.MOV Copied Copied 12561430 bytes 
+1155 202506__\IMG_9154.JPG Copied Copied 7939504 bytes 
+1156 202506__\IMG_9153.AAE Copied Copied 961 bytes 
+1157 202506__\IMG_9153.MOV Copied Copied 961 bytes 
+1158 202506__\IMG_E9153.MOV Copied Copied 8701022 bytes 
+1159 202506__\IMG_E9153.JPG Errored Copy failed - 0 size 
+1160 202506__\IMG_9153.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1161 202506__\IMG_9152.AAE Copied Copied 957 bytes 
+1162 202506__\IMG_E9152.MOV Copied Copied 957 bytes 
+1163 202506__\IMG_E9152.JPG Errored Copy failed - 0 size 
+1164 202506__\IMG_9152.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1165 202506__\IMG_9152.JPG Copied Copied 7169162 bytes 
+1166 202506__\IMG_9151.MOV Copied Copied 7169162 bytes 
+1167 202506__\IMG_9150.MOV Copied Copied 26002433 bytes 
+1168 202506__\IMG_9149.MOV Copied Copied 14240018 bytes 
+1169 202506__\IMG_9147.AAE Copied Copied 1077 bytes 
+1170 202506__\IMG_E9147.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1171 202506__\IMG_9147.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1172 202506__\IMG_2794.MOV Copied Copied 5644946 bytes 
+1173 202506__\IMG_2794.JPG Copied Copied 4191656 bytes 
+1174 202506__\IMG_9146.MOV Copied Copied 4191656 bytes 
+1175 202506__\AKPO4755.MOV Copied Copied 3682123 bytes 
+1176 202506__\KFNG6802.JPG Copied Copied 1563740 bytes 
+1177 202506__\IMG_2791.MOV Copied Copied 1563740 bytes 
+1178 202506__\IMG_2791.JPG Copied Copied 2189507 bytes 
+1179 202506__\IMG_2790.MOV Copied Copied 2189507 bytes 
+1180 202506__\IMG_2790.JPG Copied Copied 4149782 bytes 
+1181 202506__\IMG_9145.MOV Copied Copied 4149782 bytes 
+1182 202506__\IMG_2788.MOV Copied Copied 4057607 bytes 
+1183 202506__\IMG_2788.JPG Copied Copied 3484507 bytes 
+1184 202506__\IMG_9144.MOV Copied Copied 3484507 bytes 
+1185 202506__\IMG_9143.MOV Copied Copied 16383625 bytes 
+1186 202506__\IMG_9142.MOV Copied Copied 16383625 bytes 
+1187 202506__\IMG_9141.MOV Copied Copied 25101055 bytes 
+1188 202506__\IMG_9140.MOV Copied Copied 9644969 bytes 
+1189 202506__\IMG_9140.JPG Copied Copied 6304200 bytes 
+1190 202506__\IMG_9139.MOV Copied Copied 6304200 bytes 
+1191 202506__\IMG_9139.JPG Copied Copied 8202600 bytes 
+1192 202506__\IMG_9138.MOV Copied Copied 8202600 bytes 
+1193 202506__\IMG_9138.JPG Copied Copied 6339266 bytes 
+1194 202506__\IMG_9131.AAE Copied Copied 1423 bytes 
+1195 202506__\IMG_O9131.AAE Copied Copied 1423 bytes 
+1196 202506__\IMG_E9131.JPG Copied Copied 1423 bytes 
+1197 202506__\IMG_9131.JPG Copied Copied 2983916 bytes 
+1198 202506__\IMG_9130.AAE Copied Copied 1427 bytes 
+1199 202506__\IMG_O9130.AAE Copied Copied 1427 bytes 
+1200 202506__\IMG_E9130.JPG Copied Copied 1427 bytes 
+1201 202506__\IMG_9130.JPG Copied Copied 2543337 bytes 
+1202 202506__\IMG_9115.MOV Copied Copied 6260286 bytes 
+1203 202506__\IMG_9115.JPG Copied Copied 4503104 bytes 
+1204 202506__\IMG_9113.MOV Copied Copied 4503104 bytes 
+1205 202506__\IMG_9113.JPG Copied Copied 6813508 bytes 
+1206 202506__\IMG_9112.MOV Copied Copied 6813508 bytes 
+1207 202506__\IMG_9112.JPG Copied Copied 6568714 bytes 
+1208 202506__\IMG_9111.MOV Copied Copied 6568714 bytes 
+1209 202506__\IMG_9097.MOV Copied Copied 9252728 bytes 
+1210 202506__\IMG_9097.JPG Copied Copied 3962729 bytes 
+1211 202506__\IMG_9094.MOV Copied Copied 3962729 bytes 
+1212 202506__\IMG_9094.JPG Copied Copied 2278179 bytes 
+1213 202504__\IMG_9054.MOV Copied Copied 2278179 bytes 
+1214 202504__\IMG_9053.AAE Copied Copied 1015 bytes 
+1215 202504__\IMG_E9053.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1216 202504__\IMG_9053.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1217 202504__\IMG_E9053.MOV Copied Copied 8849517 bytes 
+1218 202504__\IMG_9053.JPG Errored Copy failed - 0 size 
+1219 202504__\IMG_9052.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1220 202504__\IMG_E9052.MOV Copied Copied 1011 bytes 
+1221 202504__\IMG_E9052.JPG Errored Copy failed - 0 size 
+1222 202504__\IMG_9052.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1223 202504__\IMG_9052.JPG Copied Copied 3959622 bytes 
+1224 202504__\IMG_9051.AAE Copied Copied 1011 bytes 
+1225 202504__\IMG_E9051.JPG Copied Copied 1011 bytes 
+1226 202504__\IMG_E9051.MOV Copied Copied 418848 bytes 
+1227 202504__\IMG_9051.MOV Errored Copy failed - 0 size 
+1228 202504__\IMG_9051.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1229 202504__\IMG_9045.AAE Copied Copied 977 bytes 
+1230 202504__\IMG_E9045.MOV Copied Copied 977 bytes 
+1231 202504__\IMG_9045.MOV Copied Copied 85078769 bytes 
+1232 202504__\IMG_9043.AAE Copied Copied 957 bytes 
+1233 202504__\IMG_9043.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1234 202504__\IMG_E9043.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1235 202504__\IMG_E9043.JPG Errored Copy failed - 0 size 
+1236 202504__\IMG_9043.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1237 202504__\IMG_9042.MOV Copied Copied 3702829 bytes 
+1238 202504__\IMG_9042.JPG Copied Copied 4671956 bytes 
+1239 202504__\IMG_9041.MOV Copied Copied 4671956 bytes 
+1240 202504__\IMG_9041.JPG Copied Copied 4360568 bytes 
+1241 202504__\IMG_9040.MOV Copied Copied 4360568 bytes 
+1242 202504__\IMG_9039.MOV Copied Copied 53865437 bytes 
+1243 202504__\IMG_9038.MOV Copied Copied 53865437 bytes 
+1244 202504__\IMG_9037.MOV Copied Copied 133530399 bytes 
+1245 202504__\IMG_9036.MOV Copied Copied 134407846 bytes 
+1246 202504__\IMG_9035.MOV Copied Copied 131990249 bytes 
+1247 202504__\IMG_9034.MOV Copied Copied 8716774 bytes 
+1248 202504__\IMG_9034.JPG Copied Copied 2650474 bytes 
+1249 202504__\IMG_9024.MOV Copied Copied 2650474 bytes 
+1250 202504__\IMG_9024.JPG Copied Copied 4128590 bytes 
+1251 202504__\IMG_9023.MOV Copied Copied 4128590 bytes 
+1252 202504__\IMG_9023.JPG Copied Copied 4065302 bytes 
+1253 202504__\IMG_9022.MOV Copied Copied 4065302 bytes 
+1254 202504__\IMG_9021.MOV Copied Copied 7497925 bytes 
+1255 202504__\IMG_9020.MOV Copied Copied 7497925 bytes 
+1256 202504__\IMG_9019.MOV Copied Copied 7050512 bytes 
+1257 202504__\IMG_9018.MOV Copied Copied 7050512 bytes 
+1258 202412__\XQEP4976.JPG Copied Copied 228306 bytes 
+1259 202412__\IMG_8758.MOV Copied Copied 228306 bytes 
+1260 202412__\IMG_8757.MOV Copied Copied 23508635 bytes 
+1261 202412__\IMG_8756.MOV Copied Copied 9114619 bytes 
+1262 202412__\IMG_8756.JPG Copied Copied 4797884 bytes 
+1263 202412__\IMG_8755.AAE Copied Copied 961 bytes 
+1264 202412__\IMG_E8755.JPG Copied Copied 961 bytes 
+1265 202412__\IMG_8755.MOV Copied Copied 2376663 bytes 
+1266 202412__\IMG_E8755.MOV Copied Copied 9516141 bytes 
+1267 202412__\IMG_8755.JPG Errored Copy failed - 0 size 
+1268 202412__\IMG_8754.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1269 202412__\IMG_8754.JPG Copied Copied 5085328 bytes 
+1270 202412__\IMG_8747.MOV Copied Copied 5085328 bytes 
+1271 202412__\IMG_8747.JPG Copied Copied 1766284 bytes 
+1272 202412__\IMG_8746.MOV Copied Copied 1766284 bytes 
+1273 202412__\IMG_8746.JPG Copied Copied 1980456 bytes 
+1274 202412__\IMG_8745.MOV Copied Copied 1980456 bytes 
+1275 202412__\IMG_8745.JPG Copied Copied 3699839 bytes 
+1276 202412__\IMG_8743.MOV Copied Copied 3699839 bytes 
+1277 202412__\IMG_8743.JPG Copied Copied 3785868 bytes 
+1278 202412__\IMG_8742.MOV Copied Copied 3785868 bytes 
+1279 202412__\IMG_8742.JPG Copied Copied 4135259 bytes 
+1280 202412__\IMG_8738.AAE Copied Copied 1048 bytes 
+1281 202412__\IMG_E8738.JPG Copied Copied 1048 bytes 
+1282 202412__\IMG_8738.MOV Copied Copied 2026158 bytes 
+1283 202412__\IMG_E8738.MOV Copied Copied 8129668 bytes 
+1284 202412__\IMG_8738.JPG Errored Copy failed - 0 size 
+1285 202412__\IMG_8732.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1286 202412__\IMG_8732.JPG Copied Copied 3483803 bytes 
+1287 202412__\IMG_8731.AAE Copied Copied 990 bytes 
+1288 202412__\IMG_E8731.JPG Copied Copied 990 bytes 
+1289 202412__\IMG_E8731.MOV Copied Copied 3335542 bytes 
+1290 202412__\IMG_8731.MOV Errored Copy failed - 0 size 
+1291 202412__\IMG_8731.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1292 202412__\IMG_8729.AAE Copied Copied 990 bytes 
+1293 202412__\IMG_E8729.JPG Copied Copied 990 bytes 
+1294 202412__\IMG_8729.JPG Copied Copied 3401453 bytes 
+1295 202412__\IMG_8727.MOV Copied Copied 3420925 bytes 
+1296 202412__\IMG_8727.JPG Copied Copied 3944631 bytes 
+1297 202412__\IMG_8725.JPG Copied Copied 3106941 bytes 
+1298 202412__\IMG_8723.MOV Copied Copied 3106941 bytes 
+1299 202412__\IMG_8723.JPG Copied Copied 3139741 bytes 
+1300 202412__\IMG_8722.MOV Copied Copied 3139741 bytes 
+1301 202412__\IMG_8722.JPG Copied Copied 4071680 bytes 
+1302 202412__\IMG_8721.MOV Copied Copied 4071680 bytes 
+1303 202412__\IMG_8721.JPG Copied Copied 3010736 bytes 
+1304 202412__\IMG_8720.MOV Copied Copied 3010736 bytes 
+1305 202412__\IMG_8720.JPG Copied Copied 3420449 bytes 
+1306 202412__\IMG_8716.MOV Copied Copied 3420449 bytes 
+1307 202412__\IMG_8716.JPG Copied Copied 4288028 bytes 
+1308 202412__\IMG_8715.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1309 202412__\IMG_8715.JPG Copied Copied 3243177 bytes 
+1310 202412__\IMG_8713.MOV Copied Copied 3243177 bytes 
+1311 202412__\IMG_8713.JPG Copied Copied 3605567 bytes 
+1312 202412__\IMG_8712.MOV Copied Copied 3605567 bytes 
+1313 202412__\IMG_8712.JPG Copied Copied 3593434 bytes 
+1314 202412__\IMG_8710.AAE Copied Copied 957 bytes 
+1315 202412__\IMG_E8710.JPG Copied Copied 957 bytes 
+1316 202412__\IMG_8710.MOV Copied Copied 1547988 bytes 
+1317 202412__\IMG_E8710.MOV Copied Copied 14278358 bytes 
+1318 202412__\IMG_8710.JPG Errored Copy failed - 0 size 
+1319 202412__\IMG_8707.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1320 202412__\IMG_E8707.JPG Copied Copied 999 bytes 
+1321 202412__\IMG_8707.MOV Copied Copied 2950920 bytes 
+1322 202412__\IMG_E8707.MOV Copied Copied 12599284 bytes 
+1323 202412__\IMG_8707.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1324 202412__\IMG_8706.AAE Copied Copied 999 bytes 
+1325 202412__\IMG_8706.MOV Copied Copied 999 bytes 
+1326 202412__\IMG_E8706.MOV Copied Copied 13232524 bytes 
+1327 202412__\IMG_E8706.JPG Errored Copy failed - 0 size 
+1328 202412__\IMG_8706.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1329 202412__\IMG_8698.MOV Copied Copied 3109873 bytes 
+1330 202412__\IMG_8698.JPG Copied Copied 3708611 bytes 
+1331 202412__\YBYE1437.MOV Copied Copied 3708611 bytes 
+1332 202412__\IMG_8691.MOV Copied Copied 13836550 bytes 
+1333 202412__\IMG_8689.MOV Copied Copied 7268685 bytes 
+1334 202412__\IMG_8689.JPG Copied Copied 3860078 bytes 
+1335 202412__\IMG_8688.MOV Copied Copied 3860078 bytes 
+1336 202412__\IMG_8688.JPG Copied Copied 4310660 bytes 
+1337 202412__\IMG_8685.MOV Copied Copied 4310660 bytes 
+1338 202412__\IMG_8685.JPG Copied Copied 4094979 bytes 
+1339 202412__\IMG_8681.MOV Copied Copied 4094979 bytes 
+1340 202412__\IMG_8681.JPG Copied Copied 3658239 bytes 
+1341 202412__\IMG_8680.MOV Copied Copied 3658239 bytes 
+1342 202412__\IMG_8680.JPG Copied Copied 4283152 bytes 
+1343 202412__\IMG_8679.MOV Copied Copied 4283152 bytes 
+1344 202412__\IMG_8679.JPG Copied Copied 3750695 bytes 
+1345 202412__\IMG_8678.AAE Copied Copied 1015 bytes 
+1346 202412__\IMG_E8678.MOV Copied Copied 1015 bytes 
+1347 202412__\IMG_E8678.JPG Errored Copy failed - 0 size 
+1348 202412__\IMG_8678.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1349 202412__\IMG_8678.JPG Copied Copied 3784932 bytes 
+1350 202412__\IMG_4744.JPG Copied Copied 3784932 bytes 
+1351 202412__\IMG_4743.JPG Copied Copied 5132764 bytes 
+1352 202412__\IMG_4742.JPG Copied Copied 5132764 bytes 
+1353 202412__\IMG_4741.JPG Copied Copied 5107908 bytes 
+1354 202412__\IMG_4740.JPG Copied Copied 5107908 bytes 
+1355 202412__\IMG_4739.JPG Copied Copied 5167441 bytes 
+1356 202412__\IMG_8667.MOV Copied Copied 5167441 bytes 
+1357 202412__\IMG_8667.JPG Errored Copy failed - 0 size 
+1358 202412__\IMG_8657.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1359 202412__\IMG_8657.JPG Copied Copied 3895404 bytes 
+1360 202412__\IMG_8656.MOV Copied Copied 3895404 bytes 
+1361 202412__\IMG_8656.JPG Copied Copied 3892204 bytes 
+1362 202412__\IMG_8654.MOV Copied Copied 3892204 bytes 
+1363 202412__\IMG_8652.MOV Copied Copied 12300633 bytes 
+1364 202412__\IMG_8652.JPG Copied Copied 1630950 bytes 
+1365 202412__\IMG_8643.MOV Copied Copied 1630950 bytes 
+1366 202412__\IMG_8643.JPG Copied Copied 6526542 bytes 
+1367 202608__\GCDL2753.PNG Copied Copied 1996242 bytes 
+1368 202608__\IMG_0422.MOV Copied Copied 1996242 bytes 
+1369 202608__\IMG_0420.MOV Copied Copied 5476681 bytes 
+1370 202608__\IMG_0420.JPG Copied Copied 5366030 bytes 
+1371 202608__\IMG_0419.MOV Copied Copied 5366030 bytes 
+1372 202608__\IMG_0419.JPG Copied Copied 6538812 bytes 
+1373 202608__\IMG_0418.MOV Copied Copied 6538812 bytes 
+1374 202608__\IMG_0417.MOV Copied Copied 7676488 bytes 
+1375 202608__\IMG_0417.JPG Copied Copied 2575770 bytes 
+1376 202608__\IMG_0416.MOV Copied Copied 2575770 bytes 
+1377 202608__\IMG_0416.JPG Copied Copied 4007996 bytes 
+1378 202608__\IMG_0415.MOV Copied Copied 4007996 bytes 
+1379 202608__\IMG_0414.MOV Copied Copied 31518858 bytes 
+1380 202608__\IMG_0412.MOV Copied Copied 8594883 bytes 
+1381 202608__\IMG_0412.JPG Copied Copied 4340240 bytes 
+1382 202608__\CJFZ8513.PNG Copied Copied 2361940 bytes 
+1383 202608__\IMG_0407.MOV Copied Copied 2361940 bytes 
+1384 202608__\IMG_0406.MOV Copied Copied 6809545 bytes 
+1385 202608__\IMG_0406.JPG Copied Copied 3781202 bytes 
+1386 202608__\IMG_0405.MOV Copied Copied 3781202 bytes 
+1387 202608__\IMG_0405.JPG Copied Copied 3722398 bytes 
+1388 202608__\IMG_0404.MOV Copied Copied 3722398 bytes 
+1389 202608__\IMG_0404.JPG Copied Copied 3897094 bytes 
+1390 202608__\IMG_0402.MOV Copied Copied 3897094 bytes 
+1391 202608__\IMG_0401.MOV Copied Copied 7891897 bytes 
+1392 202608__\IMG_0401.JPG Copied Copied 3451497 bytes 
+1393 202608__\IMG_0399.MOV Copied Copied 3451497 bytes 
+1394 202608__\IMG_0399.JPG Copied Copied 3373055 bytes 
+1395 202608__\IMG_0398.AAE Copied Copied 999 bytes 
+1396 202608__\IMG_0398.MOV Copied Copied 999 bytes 
+1397 202608__\IMG_E0398.MOV Errored Copy failed - 0 size 
+1398 202608__\IMG_E0398.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1399 202608__\IMG_0398.JPG Copied Copied 3397548 bytes 
+1400 202608__\IMG_0397.AAE Copied Copied 1002 bytes 
+1401 202608__\IMG_E0397.JPG Copied Copied 1002 bytes 
+1402 202608__\IMG_0397.MOV Copied Copied 2294845 bytes 
+1403 202608__\IMG_E0397.MOV Copied Copied 9104616 bytes 
+1404 202608__\IMG_0397.JPG Errored Copy failed - 0 size 
+1405 202608__\IMG_0388.MOV Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1406 202608__\IMG_0388.JPG Copied Copied 4397413 bytes 
+1407 202608__\IMG_0387.MOV Errored Copy failed - 0 size 
+1408 202608__\IMG_0387.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1409 202608__\IMG_0384.MOV Errored Copy failed - 0 size 
+1410 202608__\IMG_0384.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1411 202608__\IMG_0382.MOV Errored Copy failed - 0 size 
+1412 202608__\IMG_0382.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1413 202608__\IMG_0381.MOV Errored Copy failed - 0 size 
+1414 202608__\IMG_0381.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1415 202608__\IMG_0380.MOV Errored Copy failed - 0 size 
+1416 202608__\IMG_0380.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1417 202608__\IMG_0379.MOV Errored Copy failed - 0 size 
+1418 202608__\IMG_0379.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1419 202608__\IMG_0378.MOV Errored Copy failed - 0 size 
+1420 202608__\IMG_0378.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1421 202608__\IMG_0377.MOV Errored Copy failed - 0 size 
+1422 202608__\IMG_0377.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1423 202608__\IMG_0376.MOV Errored Copy failed - 0 size 
+1424 202608__\IMG_0376.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1425 202608__\IMG_0372.AAE Errored Copy failed - 0 size 
+1426 202608__\IMG_E0372.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1427 202608__\IMG_O0372.AAE Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1428 202608__\IMG_0372.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1429 202608__\IMG_0371.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1430 202608__\IMG_E0371.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1431 202608__\IMG_O0371.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1432 202608__\IMG_0371.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1433 202608__\IMG_0370.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1434 202608__\IMG_E0370.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1435 202608__\IMG_O0370.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1436 202608__\IMG_0370.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1437 202608__\IMG_0369.MOV Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1438 202608__\IMG_0369.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1439 202608__\IMG_0366.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1440 202608__\IMG_0366.MOV Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1441 202608__\IMG_E0366.MOV Errored Copy failed - 0 size 
+1442 202608__\IMG_E0366.JPG Copied Copied 11 bytes 
+1443 202608__\IMG_0366.JPG Errored ﻿UNHANDLED_ERROR=Exception calling "Copy" with "3" argument(s): "Operation aborted."
+EXIT_CODE=1
+ 
+1444 202608__\IMG_0356.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1445 202608__\IMG_E0356.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1446 202608__\IMG_0356.MOV Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1447 202608__\IMG_0356.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1448 202608__\IMG_0353.MOV Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1449 202608__\IMG_0353.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1450 202608__\IMG_0352.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1451 202608__\IMG_E0352.MOV Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1452 202608__\IMG_0352.MOV Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1453 202608__\IMG_E0352.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1454 202608__\IMG_0352.JPG Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1455 202608__\IMG_0349.AAE Errored ﻿UNHANDLED_ERROR=You cannot call a method on a null-valued expression.
+EXIT_CODE=1
+ 
+1456 202608__\IMG_E0349.JPG Errored Copy failed - 0 size 
+1457 202608__\IMG_O0349.AAE Copied Copied 11 bytes 
+1458 202608__\IMG_0349.JPG Copied Copied 460 bytes 
+1459 202608__\IMG_0347.JPG Copied Copied 460 bytes 
+1460 202608__\IMG_0346.MOV Copied Copied 11 bytes 
+1461 202608__\IMG_0346.JPG Copied Copied 546 bytes 
+1462 202608__\IMG_0345.MOV Copied Copied 520 bytes 
+1463 202608__\IMG_0345.JPG Copied Copied 546 bytes 
+1464 202608__\IMG_0344.MOV Copied Copied 520 bytes 
+1465 202608__\IMG_0344.JPG Copied Copied 546 bytes 
+1466 202608__\IMG_0342.MOV Copied Copied 520 bytes 
+1467 202608__\IMG_0342.JPG Copied Copied 546 bytes 
+1468 202608__\IMG_0341.MOV Copied Copied 498 bytes 
+1469 202608__\IMG_0338.MOV Copied Copied 474 bytes 
+1470 202608__\IMG_0337.MOV Copied Copied 520 bytes 
+1471 202608__\IMG_0337.JPG Copied Copied 546 bytes 
+1472 202608__\IMG_0336.MOV Copied Copied 520 bytes 
+1473 202608__\IMG_0336.JPG Copied Copied 546 bytes 
+1474 202608__\IMG_0334.MOV Copied Copied 474 bytes 
+1475 202608__\IMG_0331.MOV Copied Copied 518 bytes 
+1476 202608__\IMG_0331.JPG Copied Copied 544 bytes 
+1477 202608__\IMG_0329.MOV Copied Copied 476 bytes 
+1478 202608__\IMG_0328.MOV Copied Copied 498 bytes 
+1479 202608__\IMG_0327.MOV Copied Copied 498 bytes 
+1480 202608__\IMG_0324.AAE Copied Copied 530 bytes 
+1481 202608__\IMG_0324.MOV Copied Copied 520 bytes 
+1482 202608__\IMG_E0324.MOV Copied Copied 534 bytes 
+1483 202608__\IMG_E0324.JPG Copied Copied 534 bytes 
+1484 202608__\IMG_0324.JPG Copied Copied 546 bytes 
+1485 202608__\IMG_0322.MOV Copied Copied 474 bytes 
+1486 202608__\IMG_0321.MOV Copied Copied 498 bytes 
+1487 202608__\IMG_0320.AAE Copied Copied 530 bytes 
+1488 202608__\IMG_E0320.MOV Copied Copied 534 bytes 
+1489 202608__\IMG_0320.MOV Copied Copied 520 bytes 
+1490 202608__\IMG_E0320.JPG Copied Copied 534 bytes 
+1491 202608__\IMG_0320.JPG Copied Copied 546 bytes 
+1492 202608__\IMG_0319.MOV Copied Copied 520 bytes 
+1493 202608__\IMG_0319.JPG Copied Copied 546 bytes 
+1494 202608__\IMG_0317.MOV Copied Copied 520 bytes 
+1495 202608__\IMG_0317.JPG Copied Copied 546 bytes 
+1496 202608__\IMG_0316.MOV Copied Copied 520 bytes 
+1497 202608__\IMG_0316.JPG Copied Copied 546 bytes 
+1498 202608__\IMG_0314.MOV Copied Copied 518 bytes 
+1499 202608__\IMG_0314.JPG Copied Copied 544 bytes 
+1500 202608__\IMG_0312.MOV Copied Copied 518 bytes 
+1501 202608__\IMG_0312.JPG Copied Copied 544 bytes 
+1502 202608__\IMG_0311.MOV Copied Copied 518 bytes 
+1503 202608__\IMG_0311.JPG Copied Copied 544 bytes 
+1504 202608__\IMG_0308.MOV Copied Copied 520 bytes 
+1505 202608__\IMG_0308.JPG Copied Copied 546 bytes 
+1506 202608__\IMG_0307.MOV Copied Copied 520 bytes 
+1507 202608__\IMG_0307.JPG Copied Copied 546 bytes 
+1508 202608__\IMG_0306.MOV Copied Copied 518 bytes 
+1509 202608__\IMG_0306.JPG Copied Copied 544 bytes 
+1510 202608__\IMG_0305.MOV Copied Copied 518 bytes 
+1511 202608__\IMG_0305.JPG Copied Copied 544 bytes 
+1512 202608__\IMG_0304.MOV Copied Copied 518 bytes 
+1513 202608__\IMG_0304.JPG Copied Copied 544 bytes 
+1514 202608__\IMG_0302.MOV Copied Copied 518 bytes 
+1515 202608__\IMG_0302.JPG Copied Copied 544 bytes 
+1516 202608__\IMG_0301.MOV Copied Copied 520 bytes 
+1517 202608__\IMG_0301.JPG Copied Copied 546 bytes 
+1518 202608__\IMG_0300.MOV Copied Copied 518 bytes 
+1519 202608__\IMG_0300.JPG Copied Copied 544 bytes 
+1520 202608__\IMG_0297.MOV Copied Copied 498 bytes 
+1521 202608__\IMG_0296.MOV Copied Copied 498 bytes 
+1522 202608__\IMG_0294.MOV Copied Copied 520 bytes 
+1523 202608__\IMG_0294.JPG Copied Copied 546 bytes 
+1524 202608__\IMG_0293.MOV Copied Copied 520 bytes 
+1525 202608__\IMG_0293.JPG Copied Copied 546 bytes 
+1526 202608__\IMG_0291.AAE Copied Copied 530 bytes 
+1527 202608__\IMG_0291.MOV Copied Copied 520 bytes 
+1528 202608__\IMG_E0291.MOV Copied Copied 534 bytes 
+1529 202608__\IMG_E0291.JPG Copied Copied 534 bytes 
+1530 202608__\IMG_0291.JPG Copied Copied 546 bytes 
+1531 202608__\IMG_0289.MOV Copied Copied 520 bytes 
+1532 202608__\IMG_0289.JPG Copied Copied 546 bytes 
+1533 202608__\IMG_0288.MOV Copied Copied 520 bytes 
+1534 202608__\IMG_0288.JPG Copied Copied 546 bytes 
+1535 202608__\IMG_0286.MOV Copied Copied 520 bytes 
+1536 202608__\IMG_0286.JPG Copied Copied 546 bytes 
+1537 202608__\IMG_0285.MOV Copied Copied 520 bytes 
+1538 202608__\IMG_0285.JPG Copied Copied 546 bytes 
+1539 202608__\IMG_0283.MOV Copied Copied 518 bytes 
+1540 202608__\IMG_0283.JPG Copied Copied 544 bytes 
+1541 202608__\IMG_0279.MOV Copied Copied 520 bytes 
+1542 202608__\IMG_0279.JPG Copied Copied 546 bytes 
+1543 202608__\IMG_0277.MOV Copied Copied 518 bytes 
+1544 202608__\IMG_0277.JPG Copied Copied 544 bytes 
+1545 202502__\IMG_8935.MOV Copied Copied 524 bytes 
+1546 202502__\IMG_8935.JPG Copied Copied 550 bytes 
+1547 202502__\IMG_8934.MOV Copied Copied 524 bytes 
+1548 202502__\IMG_8934.JPG Copied Copied 550 bytes 
+1549 202502__\IMG_8933.MOV Copied Copied 524 bytes 
+1550 202502__\IMG_8933.JPG Copied Copied 550 bytes 
+1551 202410__\IMG_8576.JPG Copied Copied 464 bytes 
+1552 202410__\IMG_8575.JPG Copied Copied 464 bytes 
+1553 202410__\IMG_8574.MOV Copied Copied 524 bytes 
+1554 202410__\IMG_8574.JPG Copied Copied 550 bytes 
+1555 202410__\IMG_8569.MOV Copied Copied 524 bytes 
+1556 202410__\IMG_8569.JPG Copied Copied 550 bytes 
+1557 202410__\IMG_8568.MOV Copied Copied 520 bytes 
+1558 202410__\IMG_8568.JPG Copied Copied 546 bytes 
+1559 202410__\IMG_8561.MOV Copied Copied 500 bytes 
+1560 202410__\IMG_8547.AAE Copied Copied 534 bytes 
+1561 202410__\IMG_8547.MOV Copied Copied 524 bytes 
+1562 202410__\IMG_E8547.JPG Copied Copied 538 bytes 
+1563 202410__\IMG_E8547.MOV Copied Copied 538 bytes 
+1564 202410__\IMG_8547.JPG Copied Copied 550 bytes 
+1565 202410__\IMG_1173.JPG Copied Copied 464 bytes 
+1566 202410__\IMG_8529.MOV Copied Copied 478 bytes 
+1567 202410__\IMG_8528.MOV Copied Copied 524 bytes 
+1568 202410__\IMG_8528.JPG Copied Copied 550 bytes 
+1569 202410__\IMG_8527.MOV Copied Copied 500 bytes 
+1570 202410__\IMG_8526.MOV Copied Copied 500 bytes 
+1571 202410__\IMG_8525.MOV Copied Copied 524 bytes 
+1572 202410__\IMG_8525.JPG Copied Copied 550 bytes 
+1573 202410__\IMG_8524.MOV Copied Copied 524 bytes 
+1574 202410__\IMG_8524.JPG Copied Copied 550 bytes 
+1575 202410__\IMG_8523.MOV Copied Copied 524 bytes 
+1576 202410__\IMG_8523.JPG Copied Copied 550 bytes 
+1577 202410__\IMG_8521.MOV Copied Copied 524 bytes 
+1578 202410__\IMG_8521.JPG Copied Copied 550 bytes 
+1579 202410__\IMG_8520.MOV Copied Copied 478 bytes 
+1580 202410__\IMG_8519.MOV Copied Copied 524 bytes 
+1581 202410__\IMG_8519.JPG Copied Copied 550 bytes 
+1582 202410__\IMG_8518.MOV Copied Copied 500 bytes 
+1583 202410__\IMG_8517.MOV Copied Copied 524 bytes 
+1584 202410__\IMG_8517.JPG Copied Copied 550 bytes 
+1585 202410__\IMG_8516.MOV Copied Copied 500 bytes 
+1586 202410__\IMG_8515.MOV Copied Copied 524 bytes 
+1587 202410__\IMG_8515.JPG Copied Copied 550 bytes 
+1588 202410__\IMG_8514.MOV Copied Copied 524 bytes 
+1589 202410__\IMG_8514.JPG Copied Copied 550 bytes 
+1590 202410__\IMG_8512.AAE Copied Copied 534 bytes 
+1591 202410__\IMG_E8512.JPG Copied Copied 538 bytes 
+1592 202410__\IMG_E8512.MOV Copied Copied 538 bytes 
+1593 202410__\IMG_8512.MOV Copied Copied 524 bytes 
+1594 202410__\IMG_8512.JPG Copied Copied 550 bytes 
+1595 202410__\IMG_8510.MOV Copied Copied 500 bytes 
+1596 202410__\IMG_8509.MOV Copied Copied 500 bytes 
+1597 202410__\IMG_8508.MOV Copied Copied 500 bytes 
+1598 202410__\IMG_8507.MOV Copied Copied 524 bytes 
+1599 202410__\IMG_8507.JPG Copied Copied 550 bytes 
+1600 202410__\IMG_8506.MOV Copied Copied 524 bytes 
+1601 202410__\IMG_8506.JPG Copied Copied 550 bytes 
+1602 202410__\IMG_8505.MOV Copied Copied 524 bytes 
+1603 202410__\IMG_8505.JPG Copied Copied 550 bytes 
+1604 202410__\IMG_8504.MOV Copied Copied 500 bytes 
+1605 202410__\IMG_8502.MOV Copied Copied 524 bytes 
+1606 202410__\IMG_8502.JPG Copied Copied 550 bytes 
+1607 202410__\IMG_8500.MOV Copied Copied 500 bytes 
+1608 202410__\IMG_8499.MOV Copied Copied 476 bytes 
+1609 202410__\IMG_8498.MOV Copied Copied 524 bytes 
+1610 202410__\IMG_8498.JPG Copied Copied 550 bytes 
+1611 202410__\IMG_8497.MOV Copied Copied 500 bytes 
+1612 202410__\IMG_8496.MOV Copied Copied 500 bytes 
+1613 202410__\IMG_8495.MOV Copied Copied 524 bytes 
+1614 202410__\IMG_8495.JPG Copied Copied 550 bytes 
+1615 202410__\IMG_8494.MOV Copied Copied 500 bytes 
+1616 202410__\IMG_8493.MOV Copied Copied 500 bytes 
+1617 202410__\IMG_8492.MOV Copied Copied 500 bytes 
+1618 202410__\IMG_8491.MOV Copied Copied 524 bytes 
+1619 202410__\IMG_8491.JPG Copied Copied 550 bytes 
+1620 202410__\IMG_8490.MOV Copied Copied 524 bytes 
+1621 202410__\IMG_8490.JPG Copied Copied 550 bytes 
+1622 202410__\IMG_8488.MOV Copied Copied 524 bytes 
+1623 202410__\IMG_8488.JPG Copied Copied 550 bytes 
+1624 202410__\IMG_8487.MOV Copied Copied 524 bytes 
+1625 202410__\IMG_8487.JPG Copied Copied 550 bytes 
+1626 202410__\IMG_8486.MOV Copied Copied 524 bytes 
+1627 202410__\IMG_8486.JPG Copied Copied 550 bytes 
+1628 202410__\IMG_8485.MOV Copied Copied 524 bytes 
+1629 202410__\IMG_8485.JPG Copied Copied 550 bytes 
+1630 202410__\IMG_8482.MOV Copied Copied 524 bytes 
+1631 202410__\IMG_8482.JPG Copied Copied 550 bytes 
+1632 202606__\IMG_0206.MOV Copied Copied 520 bytes 
+1633 202606__\IMG_0206.JPG Copied Copied 546 bytes 
+1634 202606__\IMG_0205.MOV Copied Copied 520 bytes 
+1635 202606__\IMG_0205.JPG Copied Copied 546 bytes 
+1636 202606__\IMG_0204.MOV Copied Copied 520 bytes 
+1637 202606__\IMG_0204.JPG Copied Copied 546 bytes 
+1638 202606__\IMG_0198.MOV Copied Copied 498 bytes 
+1639 202606__\IMG_0195.MOV Copied Copied 520 bytes 
+1640 202606__\IMG_0195.JPG Copied Copied 546 bytes 
+1641 202606__\IMG_0182.MOV Copied Copied 524 bytes 
+1642 202606__\IMG_0182.JPG Copied Copied 550 bytes 
+1643 202606__\IMG_0160.MOV Copied Copied 524 bytes 
+1644 202606__\IMG_0160.JPG Copied Copied 550 bytes 
+1645 202606__\IMG_0157.MOV Copied Copied 524 bytes 
+1646 202606__\IMG_0157.JPG Copied Copied 550 bytes 
+1647 202606__\IMG_0153.MOV Copied Copied 524 bytes 
+1648 202606__\IMG_0153.JPG Copied Copied 550 bytes 
+1649 202606__\IMG_0151.MOV Copied Copied 500 bytes 
+1650 202606__\IMG_0148.MOV Copied Copied 524 bytes 
+1651 202606__\IMG_0148.JPG Copied Copied 550 bytes 
+1652 202606__\IMG_0147.MOV Copied Copied 524 bytes 
+1653 202606__\IMG_0147.JPG Copied Copied 550 bytes 
+1654 202606__\IMG_0146.MOV Copied Copied 524 bytes 
+1655 202606__\IMG_0146.JPG Copied Copied 550 bytes 
+1656 202604__\IMG_0082.MOV Copied Copied 524 bytes 
+1657 202604__\IMG_0082.JPG Copied Copied 550 bytes 
+1658 202604__\IMG_0075.MOV Copied Copied 500 bytes 
+1659 202604__\IMG_0074.MOV Copied Copied 524 bytes 
+1660 202604__\IMG_0074.JPG Copied Copied 550 bytes 
+1661 202604__\IMG_0073.MOV Copied Copied 500 bytes 
+1662 202604__\IMG_0070.MOV Copied Copied 524 bytes 
+1663 202604__\IMG_0070.JPG Copied Copied 550 bytes 
+1664 202604__\IMG_0069.MOV Copied Copied 524 bytes 
+1665 202604__\IMG_0069.JPG Copied Copied 550 bytes 
+1666 202604__\IMG_0068.MOV Copied Copied 524 bytes 
+1667 202604__\IMG_0068.JPG Copied Copied 550 bytes 
+1668 202604__\IMG_0067.AAE Copied Copied 534 bytes 
+1669 202604__\IMG_0067.MOV Copied Copied 524 bytes 
+1670 202604__\IMG_E0067.MOV Copied Copied 538 bytes 
+1671 202604__\IMG_E0067.JPG Copied Copied 538 bytes 
+1672 202604__\IMG_0067.JPG Copied Copied 550 bytes 
+1673 202604__\IMG_0066.AAE Copied Copied 534 bytes 
+1674 202604__\IMG_E0066.MOV Copied Copied 538 bytes 
+1675 202604__\IMG_0066.MOV Copied Copied 524 bytes 
+1676 202604__\IMG_E0066.JPG Copied Copied 538 bytes 
+1677 202604__\IMG_0066.JPG Copied Copied 550 bytes 
+1678 202604__\IMG_0060.MOV Copied Copied 524 bytes 
+1679 202604__\IMG_0060.JPG Copied Copied 550 bytes 
+1680 202604__\IMG_0056.MOV Copied Copied 524 bytes 
+1681 202604__\IMG_0056.JPG Copied Copied 550 bytes 
+1682 202604__\IMG_0055.AAE Copied Copied 534 bytes 
+1683 202604__\IMG_0055.MOV Copied Copied 524 bytes 
+1684 202604__\IMG_E0055.JPG Copied Copied 538 bytes 
+1685 202604__\IMG_E0055.MOV Copied Copied 538 bytes 
+1686 202604__\IMG_0055.JPG Copied Copied 550 bytes 
+1687 202604__\IMG_0052.AAE Copied Copied 534 bytes 
+1688 202604__\IMG_E0052.JPG Copied Copied 538 bytes 
+1689 202604__\IMG_E0052.MOV Copied Copied 538 bytes 
+1690 202604__\IMG_0052.MOV Copied Copied 524 bytes 
+1691 202604__\IMG_0052.JPG Copied Copied 550 bytes 
+1692 202604__\IMG_0050.AAE Copied Copied 534 bytes 
+1693 202604__\IMG_E0050.JPG Copied Copied 538 bytes 
+1694 202604__\IMG_E0050.MOV Copied Copied 538 bytes 
+1695 202604__\IMG_0050.MOV Copied Copied 524 bytes 
+1696 202604__\IMG_0050.JPG Copied Copied 550 bytes 
+1697 202604__\IMG_0049.AAE Copied Copied 444 bytes 
+1698 202604__\IMG_E0049.MOV Copied Copied 448 bytes 
+1699 202604__\IMG_0049.MOV Copied Copied 500 bytes 
+1700 202604__\IMG_0047.MOV Copied Copied 524 bytes 
+1701 202604__\IMG_0047.JPG Copied Copied 550 bytes 
+1702 202604__\IMG_0044.MOV Copied Copied 524 bytes 
+1703 202604__\IMG_0044.JPG Copied Copied 550 bytes 
+1704 202604__\IMG_0043.MOV Copied Copied 524 bytes 
+1705 202604__\IMG_0043.JPG Copied Copied 550 bytes 
+1706 202604__\IMG_0042.MOV Copied Copied 524 bytes 
+1707 202604__\IMG_0042.JPG Copied Copied 550 bytes 
+1708 202604__\IMG_0041.MOV Copied Copied 500 bytes 
+1709 202604__\IMG_0040.MOV Copied Copied 524 bytes 
+1710 202604__\IMG_0040.JPG Copied Copied 550 bytes 
+1711 202604__\IMG_0038.MOV Copied Copied 524 bytes 
+1712 202604__\IMG_0038.JPG Copied Copied 550 bytes 
+1713 202604__\IMG_0037.MOV Copied Copied 524 bytes 
+1714 202604__\IMG_0037.JPG Copied Copied 550 bytes 
+1715 202604__\IMG_0035.MOV Copied Copied 500 bytes 
+1716 202604__\IMG_0034.MOV Copied Copied 524 bytes 
+1717 202604__\IMG_0034.JPG Copied Copied 550 bytes 
+1718 202604__\IMG_0033.MOV Copied Copied 524 bytes 
+1719 202604__\IMG_0033.JPG Copied Copied 550 bytes 
+1720 202604__\IMG_0032.MOV Copied Copied 524 bytes 
+1721 202604__\IMG_0032.JPG Copied Copied 550 bytes 
+1722 202604__\IMG_0031.MOV Copied Copied 524 bytes 
+1723 202604__\IMG_0031.JPG Copied Copied 550 bytes 
+1724 202604__\IMG_0030.AAE Copied Copied 534 bytes 
+1725 202604__\IMG_0030.MOV Copied Copied 524 bytes 
+1726 202604__\IMG_E0030.MOV Copied Copied 538 bytes 
+1727 202604__\IMG_E0030.JPG Copied Copied 538 bytes 
+1728 202604__\IMG_0030.JPG Copied Copied 550 bytes 
+1729 202604__\IMG_0028.MOV Copied Copied 524 bytes 
+1730 202604__\IMG_0028.JPG Copied Copied 550 bytes 
+1731 202604__\IMG_0027.MOV Copied Copied 524 bytes 
+1732 202604__\IMG_0027.JPG Copied Copied 550 bytes 
+1733 202604__\IMG_0017.MOV Copied Copied 500 bytes 
+1734 202604__\IMG_0016.MOV Copied Copied 500 bytes 
+1735 202604__\IMG_0005.MOV Copied Copied 500 bytes 
+1736 202604__\IMG_9995.MOV Copied Copied 478 bytes 
+1737 202604__\IMG_9994.MOV Copied Copied 478 bytes 
+1738 202604__\IMG_9988.MOV Copied Copied 524 bytes 
+1739 202604__\IMG_9988.JPG Copied Copied 550 bytes 
+1740 202604__\IMG_9987.MOV Copied Copied 524 bytes 
+1741 202604__\IMG_9987.JPG Copied Copied 550 bytes 
+1742 202604__\IMG_9985.MOV Copied Copied 524 bytes 
+1743 202604__\IMG_9985.JPG Copied Copied 550 bytes 
+1744 202604__\IMG_9984.MOV Copied Copied 524 bytes 
+1745 202604__\IMG_9984.JPG Copied Copied 550 bytes 
+1746 202604__\IMG_9983.MOV Copied Copied 524 bytes 
+1747 202604__\IMG_9983.JPG Copied Copied 550 bytes 
+1748 202604__\IMG_9982.MOV Copied Copied 524 bytes 
+1749 202604__\IMG_9982.JPG Copied Copied 550 bytes 
+1750 202604__\IMG_9981.MOV Copied Copied 500 bytes 
+1751 202604__\IMG_9979.AAE Copied Copied 534 bytes 
+1752 202604__\IMG_9979.MOV Copied Copied 524 bytes 
+1753 202604__\IMG_E9979.JPG Copied Copied 538 bytes 
+1754 202604__\IMG_E9979.MOV Copied Copied 538 bytes 
+1755 202604__\IMG_9979.JPG Copied Copied 550 bytes 
+1756 202604__\IMG_9976.MOV Copied Copied 524 bytes 
+1757 202604__\IMG_9976.JPG Copied Copied 550 bytes 
