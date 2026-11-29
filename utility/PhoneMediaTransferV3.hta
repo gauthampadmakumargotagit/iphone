@@ -250,17 +250,24 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
         try {
             var scriptPath = ensureIFileOpScriptPath(fso);
             var wsh = new ActiveXObject("WScript.Shell");
-            var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -STA -File \"" + scriptPath + "\" -SourceFolder \"" + String(sourceFolderRoot).replace(/\"/g, "\"\"") + "\" -RelativeFile \"" + String(relativePath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\"";
-            var exec = wsh.Exec(cmd);
-            while (exec.Status === 0) {}
-            var outText = exec.StdOut.ReadAll();
-            var errText = exec.StdErr.ReadAll();
-            if (errText && errText.replace(/\s+/g, "").length > 0) {
-                errorText = errText;
-            } else if (outText.indexOf("RESULT=SUCCESS") >= 0 && outText.indexOf("EXIT_CODE=0") >= 0) {
+            var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
+            var stamp = String((new Date()).getTime()) + "_" + String(Math.floor(Math.random() * 100000));
+            var resultPath = tempPath + "\\PhoneMediaTransferV3_Result_" + stamp + ".txt";
+            var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -STA -File \"" + scriptPath + "\" -SourceFolder \"" + String(sourceFolderRoot).replace(/\"/g, "\"\"") + "\" -RelativeFile \"" + String(relativePath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\" -ResultFile \"" + String(resultPath).replace(/\"/g, "\"\"") + "\"";
+            var exitCode = wsh.Run(cmd, 0, true);
+            var outText = "";
+            if (fso.FileExists(resultPath)) {
+                var outTs = fso.OpenTextFile(resultPath, 1, false);
+                outText = outTs.ReadAll();
+                outTs.Close();
+                try { fso.DeleteFile(resultPath, true); } catch (ignore) {}
+            }
+            if (exitCode === 0 && outText.indexOf("RESULT=SUCCESS") >= 0 && outText.indexOf("EXIT_CODE=0") >= 0) {
                 errorText = "";
+            } else if (outText && outText.replace(/\s+/g, "").length > 0) {
+                errorText = outText;
             } else {
-                errorText = outText || "IFileOperation failed";
+                errorText = "IFileOperation failed (exit code " + exitCode + ")";
             }
         } catch (ex) {
             errorText = ex.message || String(ex);
@@ -312,7 +319,7 @@ function ensureIFileOpScriptPath(fso){
     var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
     var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp.ps1";
     var ps = [
-        "param([string]$SourceFolder,[string]$RelativeFile,[string]$DestinationFolder,[string]$DestinationName)",
+        "param([string]$SourceFolder,[string]$RelativeFile,[string]$DestinationFolder,[string]$DestinationName,[string]$ResultFile)",
         "$ErrorActionPreference='Stop'",
         "$code=@'",
         "using System;",
@@ -337,13 +344,12 @@ function ensureIFileOpScriptPath(fso){
         "$sourceItem=$folder.ParseName($relParts[-1])",
         "[IFileOpFromHtaV1]::Copy($sourceItem,$DestinationFolder,$DestinationName)",
         "$name=if([string]::IsNullOrWhiteSpace($DestinationName)){$relParts[-1]}else{$DestinationName}",
-        "Write-Output 'RESULT=SUCCESS'",
-        "Write-Output ('DESTINATION_FILE=' + (Join-Path $DestinationFolder $name))",
-        "Write-Output 'EXIT_CODE=0'",
+        "$resultLines=@('RESULT=SUCCESS',('DESTINATION_FILE=' + (Join-Path $DestinationFolder $name)),'EXIT_CODE=0')",
+        "if([string]::IsNullOrWhiteSpace($ResultFile)){ $resultLines | ForEach-Object { Write-Output $_ } } else { $resultLines | Set-Content -Path $ResultFile -Encoding UTF8 }",
         "exit 0",
         "}catch{",
-        "Write-Output ('UNHANDLED_ERROR=' + $_.Exception.Message)",
-        "Write-Output 'EXIT_CODE=1'",
+        "$resultLines=@(('UNHANDLED_ERROR=' + $_.Exception.Message),'EXIT_CODE=1')",
+        "if([string]::IsNullOrWhiteSpace($ResultFile)){ $resultLines | ForEach-Object { Write-Output $_ } } else { $resultLines | Set-Content -Path $ResultFile -Encoding UTF8 }",
         "exit 1",
         "}"
     ].join("\r\n");
