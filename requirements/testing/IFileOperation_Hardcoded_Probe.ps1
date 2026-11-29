@@ -43,7 +43,9 @@ if (-not $sourceItem) {
     Write-Output 'RESULT=FAILED'
     Write-Output ('ERROR=Could not resolve source file from: ' + $SOURCE_FOLDER + '\\' + $RELATIVE_FILE)
     Write-Output 'EXIT_CODE=1'
-    exit 1
+    Write-Output 'Press any key to close...'
+    $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+    return
 }
 
 $code = @'
