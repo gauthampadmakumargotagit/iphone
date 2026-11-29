@@ -117,7 +117,11 @@ var DESTINATION_FOLDER = "D:\\Padmakumar\\PhotosAndVideos";
 var PARALLEL_COUNT = 1;
 
 // ============ GLOBAL VARIABLES DECLARATIONS ==============
-
+var _FSO = new ActiveXObject("Scripting.FileSystemObject");
+var _WSH = new ActiveXObject("WScript.Shell");
+var _SHELL_APP = new ActiveXObject("Shell.Application");
+var _IFILEOP_SCRIPT_PATH = _WSH.ExpandEnvironmentStrings("%TEMP%") + "\\PhoneMediaTransferV3_IFileOp.ps1";
+var _RELATIVE_FILE_NAMES = [];
 // =========================================================
 
 function setStatus(text) {
@@ -128,6 +132,7 @@ function init() {
     document.getElementById("sourceInput").value = SOURCE_FOLDER;
     document.getElementById("destinationInput").value = DESTINATION_FOLDER;
     document.getElementById("parallelInput").value = PARALLEL_COUNT;
+    ensureIFileOpScriptPath(true);
     setStatus("Ready");
 }
 
@@ -146,11 +151,10 @@ function scanSourceFiles(){
 	window.setTimeout( function(){
 		var strSourcePath = document.getElementById("sourceInput").value;
 		var relativeFileNames = [];
-		var shell = new ActiveXObject("Shell.Application");		
 		var parts = strSourcePath.split("\\");
 		var phoneName = parts[1];
 		var storageName = parts[2];
-		var phoneFolder = findChildFolderSource(shell.Namespace(17), phoneName);
+        var phoneFolder = findChildFolderSource(_SHELL_APP.Namespace(17), phoneName);
 		var storageFolder = findChildFolderSource(phoneFolder, storageName);
         function collectRelativePaths(folder, prefix) {
             var items = folder.Items();
@@ -166,27 +170,30 @@ function scanSourceFiles(){
             }
         }
         collectRelativePaths(storageFolder, "");
-		window.relativeFileNames = relativeFileNames;	
+        _RELATIVE_FILE_NAMES = relativeFileNames;
 		displayScannedFiles();
-    }, 500);
+    }, 100);
 }
 
 function displayScannedFiles(){
-	var relativeFileNames = window.relativeFileNames;
-	setStatus("Scanned " + relativeFileNames.length + " file(s)");
+	setStatus("Scanned " + _RELATIVE_FILE_NAMES.length + " file(s)");
+    var destinationFolderRoot = document.getElementById("destinationInput").value;
 	window.setTimeout( function(){
         var rowsBody = document.getElementById("rows");
         while (rowsBody.rows.length > 0) {
             rowsBody.deleteRow(0);
         }
-        for (var i = 0; i < relativeFileNames.length; i++) {
+        for (var i = 0; i < _RELATIVE_FILE_NAMES.length; i++) {
+            var relativePath = _RELATIVE_FILE_NAMES[i];
+            var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
             var row = rowsBody.insertRow(-1);
             row.insertCell(-1).innerText = (i + 1);
-            row.insertCell(-1).innerText = relativeFileNames[i];
-            row.insertCell(-1).innerText = "Identified";
-            row.insertCell(-1).innerText = "Identified during scan";
+            row.insertCell(-1).innerText = relativePath;
+            row.insertCell(-1);
+            row.insertCell(-1);
+            validateFileAndUpdateRowStatus(row, destinationFilePath, "", true);
         }
-	}, 500);
+	}, 100);
 }
 
 function startCopyFiles(){
@@ -196,23 +203,22 @@ function startCopyFiles(){
         var arrayRows = [];
         for (var i = 0; i < rowsBody.length; i++) {
             var statusText = rowsBody[i].cells[2].innerText;
-            if (!(statusText=="Copied" || statusText=="Verified")) {
+            if (statusText!="Copied") {
                 arrayRows.push(rowsBody[i]);
             }
         }
         var nCountTotal = arrayRows.length;
         if(nCountTotal > 0){
             var destinationFolderRoot = document.getElementById("destinationInput").value;
-            var fso = new ActiveXObject("Scripting.FileSystemObject");
-            copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, fso);
+            copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot);
         }
         else{
             setStatus("No files to copy, or all caught up");
         }
-    }, 500);
+    }, 100);
 }
 
-function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, fso){
+function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot){
     if (arrayRows.length === 0) {
         setStatus("Copy completed");
         return;
@@ -226,19 +232,18 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
         var destinationName = relativePath.substring(relativePath.lastIndexOf("\\") + 1);
         var errorText = "";
         try {
-            var scriptPath = ensureIFileOpScriptPath(fso);
-            var wsh = new ActiveXObject("WScript.Shell");
-            var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
+            var scriptPath = ensureIFileOpScriptPath();
+            var tempPath = _WSH.ExpandEnvironmentStrings("%TEMP%");
             var stamp = String((new Date()).getTime()) + "_" + String(Math.floor(Math.random() * 100000));
             var resultPath = tempPath + "\\PhoneMediaTransferV3_Result_" + stamp + ".txt";
             var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -STA -File \"" + scriptPath + "\" -SourceFolder \"" + String(sourceFolderRoot).replace(/\"/g, "\"\"") + "\" -RelativeFile \"" + String(relativePath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\" -ResultFile \"" + String(resultPath).replace(/\"/g, "\"\"") + "\"";
-            var exitCode = wsh.Run(cmd, 0, true);
+            var exitCode = _WSH.Run(cmd, 0, true);
             var outText = "";
-            if (fso.FileExists(resultPath)) {
-                var outTs = fso.OpenTextFile(resultPath, 1, false);
+            if (_FSO.FileExists(resultPath)) {
+                var outTs = _FSO.OpenTextFile(resultPath, 1, false);
                 outText = outTs.ReadAll();
                 outTs.Close();
-                try { fso.DeleteFile(resultPath, true); } catch (ignore) {}
+                try { _FSO.DeleteFile(resultPath, true); } catch (ignore) {}
             }
             if (exitCode === 0 && outText.indexOf("RESULT=SUCCESS") >= 0) {
                 errorText = "";
@@ -250,21 +255,18 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
         } catch (ex) {
             errorText = ex.message || String(ex);
         }
-        updateRowCopyResult(row, destinationFilePath, errorText, fso);
+        validateFileAndUpdateRowStatus(row, destinationFilePath, errorText);
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
         setStatus("Copying files... " + nDone + " of " + nCountTotal + " (" + nPercentComplete + "%)");
-        copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, fso);
-    }, 500);
+        copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot);
+    }, 0);
 }
 
-function ensureIFileOpScriptPath(fso){
-    if (window.iFileOpScriptPath && fso.FileExists(window.iFileOpScriptPath)) {
-        return window.iFileOpScriptPath;
+function ensureIFileOpScriptPath(boolForceOptional){
+    if (!boolForceOptional && _FSO.FileExists(_IFILEOP_SCRIPT_PATH)) {
+        return _IFILEOP_SCRIPT_PATH;
     }
-    var wsh = new ActiveXObject("WScript.Shell");
-    var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
-    var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp.ps1";
     var ps = [
         "param([string]$SourceFolder,[string]$RelativeFile,[string]$DestinationFolder,[string]$DestinationName,[string]$ResultFile)",
         "$ErrorActionPreference='Stop'",
@@ -300,11 +302,10 @@ function ensureIFileOpScriptPath(fso){
         "exit 1",
         "}"
     ].join("\r\n");
-    var ts = fso.CreateTextFile(psPath, true);
+    var ts = _FSO.CreateTextFile(_IFILEOP_SCRIPT_PATH, true);
     ts.Write(ps);
     ts.Close();
-    window.iFileOpScriptPath = psPath;
-    return psPath;
+    return _IFILEOP_SCRIPT_PATH;
 }
 
 function findChildFolderSource(parentFolder, wantedName) {
@@ -318,9 +319,9 @@ function findChildFolderSource(parentFolder, wantedName) {
 	return null;
 }
 
-function updateRowCopyResult(row, destinationFilePath, errorText, fso){
-    if (!errorText && fso.FileExists(destinationFilePath)) {
-        var nSizeBytes = fso.GetFile(destinationFilePath).Size;
+function validateFileAndUpdateRowStatus(row, destinationFilePath, errorText, boolIsAnalysis){
+    if (!errorText && _FSO.FileExists(destinationFilePath)) {
+        var nSizeBytes = _FSO.GetFile(destinationFilePath).Size;
         if (nSizeBytes > 0) {
             row.cells[2].innerText = "Copied";
             row.cells[3].innerText = "Copied " + nSizeBytes + " bytes";
@@ -330,25 +331,25 @@ function updateRowCopyResult(row, destinationFilePath, errorText, fso){
         row.cells[3].innerText = "Copy failed - 0 size";
         return;
     }
-    row.cells[2].innerText = "Errored";
-    row.cells[3].innerText = errorText || "Copy failed - destination missing";
+    row.cells[2].innerText = boolIsAnalysis ? "Missing" : "Errored";
+    row.cells[3].innerText = boolIsAnalysis ? "File not yet copied" : (errorText || "Copy failed");
 }
 
 /*Below is an alternate implementation kept here for reference. Uses Shell's CopyHere async method, and is less reliable*/
 /*Start of deprecated methods. These methods are kept here for reference purpose. Do not remove*/
-function copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){ 
+function copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot){
     if (arrayRows.length === 0) {
         setStatus("Copy completed");
         return;
     }
-    var sourceStorageFolderRoot = getSourceStorageFolderRoot(shell);
+    var sourceStorageFolderRoot = getSourceStorageFolderRoot();
     window.setTimeout(function(){
         var row = arrayRows.splice(0, 1)[0];
         var relativePath = row.cells[1].innerText;
         var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
         var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
         var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
-        var destinationFolder = shell.Namespace(destinationFolderPath);
+        var destinationFolder = _SHELL_APP.Namespace(destinationFolderPath);
         var errorText = "";
         if (sourceItem && destinationFolder) {
             try {
@@ -359,17 +360,17 @@ function copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinat
         } else {
             errorText = "Source or destination not found";
         }
-        updateRowCopyResult(row, destinationFilePath, errorText, fso);
+        validateFileAndUpdateRowStatus(row, destinationFilePath, errorText);
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
         setStatus("Copying files... " + nDone + " of " + nCountTotal + " (" + nPercentComplete + "%)");
-        copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
-    }, 500);
+        copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot);
+    }, 0);
 }
 
-function getSourceStorageFolderRoot(shell){
+function getSourceStorageFolderRoot(){
     var sourceParts = document.getElementById("sourceInput").value.split("\\");
-    var phoneFolder = findChildFolderSource(shell.Namespace(17), sourceParts[1]);
+    var phoneFolder = findChildFolderSource(_SHELL_APP.Namespace(17), sourceParts[1]);
     return phoneFolder ? findChildFolderSource(phoneFolder, sourceParts[2]) : null;
 }
 

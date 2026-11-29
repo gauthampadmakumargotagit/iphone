@@ -103,7 +103,8 @@ try {
     Write-Output 'EXIT_CODE=0'
 }
 catch {
-    Write-Output ('UNHANDLED_ERROR=' + $_.Exception.Message)
+    Write-Output 'RESULT=ERRORED'
+    Write-Output ('ERROR_DETAILS=' + $_.Exception.Message)
     Write-Output 'EXIT_CODE=1'
 }
 finally {
