@@ -239,38 +239,38 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
         setStatus("Copy completed");
         return;
     }
-    var sourceStorageFolderRoot = getSourceStorageFolderRoot(shell);
+    var sourceFolderRoot = document.getElementById("sourceInput").value.replace(/\\+$/, "");
     window.setTimeout(function(){
         var row = arrayRows.splice(0, 1)[0];
         var relativePath = row.cells[1].innerText;
-        var sourceDisplayPath = document.getElementById("sourceInput").value.replace(/\\+$/, "") + "\\" + relativePath;
         var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
-        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
         var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
         var destinationName = relativePath.substring(relativePath.lastIndexOf("\\") + 1);
-        var errorText = sourceItem ? copyOneFileUsingIFileOp(String(sourceItem.Path), sourceDisplayPath, destinationFolderPath, destinationName, fso) : "Source item not found";
+        var errorText = "";
+        try {
+            var scriptPath = ensureIFileOpScriptPath(fso);
+            var wsh = new ActiveXObject("WScript.Shell");
+            var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -STA -File \"" + scriptPath + "\" -SourceFolder \"" + String(sourceFolderRoot).replace(/\"/g, "\"\"") + "\" -RelativeFile \"" + String(relativePath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\"";
+            var exec = wsh.Exec(cmd);
+            while (exec.Status === 0) {}
+            var outText = exec.StdOut.ReadAll();
+            var errText = exec.StdErr.ReadAll();
+            if (errText && errText.replace(/\s+/g, "").length > 0) {
+                errorText = errText;
+            } else if (outText.indexOf("RESULT=SUCCESS") >= 0 && outText.indexOf("EXIT_CODE=0") >= 0) {
+                errorText = "";
+            } else {
+                errorText = outText || "IFileOperation failed";
+            }
+        } catch (ex) {
+            errorText = ex.message || String(ex);
+        }
         updateRowCopyResult(row, destinationFilePath, errorText, fso);
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
         setStatus("Copying files..." + nPercentComplete + "%");
         //copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
     }, 500);
-}
-
-function copyOneFileUsingIFileOp(sourceParsingPath, sourceDisplayPath, destinationFolderPath, destinationName, fso){
-    try {
-        var scriptPath = ensureIFileOpScriptPath(fso);
-        var wsh = new ActiveXObject("WScript.Shell");
-        var cmd = "powershell -NoProfile -ExecutionPolicy Bypass -STA -File \"" + scriptPath + "\" -SourcePath \"" + String(sourceParsingPath).replace(/\"/g, "\"\"") + "\" -SourceDisplayPath \"" + String(sourceDisplayPath).replace(/\"/g, "\"\"") + "\" -DestinationFolder \"" + String(destinationFolderPath).replace(/\"/g, "\"\"") + "\" -DestinationName \"" + String(destinationName).replace(/\"/g, "\"\"") + "\"";
-        var exec = wsh.Exec(cmd);
-        while (exec.Status === 0) {}
-        if (exec.ExitCode !== 0) {
-            return exec.StdErr.ReadAll() || "IFileOperation failed";
-        }
-        return "";
-    } catch (ex) {
-        return ex.message || String(ex);
-    }
 }
 
 function copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){
@@ -283,8 +283,8 @@ function copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRo
         var row = arrayRows.splice(0, 1)[0];
         var relativePath = row.cells[1].innerText;
         var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
-        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
         var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
+        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
         var destinationFolder = shell.Namespace(destinationFolderPath);
         var errorText = "";
         if (sourceItem && destinationFolder) {
@@ -305,95 +305,54 @@ function copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRo
 }
 
 function ensureIFileOpScriptPath(fso){
+    if (window.iFileOpScriptPath && fso.FileExists(window.iFileOpScriptPath)) {
+        return window.iFileOpScriptPath;
+    }
     var wsh = new ActiveXObject("WScript.Shell");
     var tempPath = wsh.ExpandEnvironmentStrings("%TEMP%");
     var psPath = tempPath + "\\PhoneMediaTransferV3_IFileOp.ps1";
     var ps = [
-            "param([string]$SourcePath,[string]$SourceDisplayPath,[string]$DestinationFolder,[string]$DestinationName)",
-            "$ErrorActionPreference='Stop'",
-            "$code=@'",
-            "using System;",
-            "using System.Runtime.InteropServices;",
-            "[ComImport,Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
-            "interface IShellItem {",
-            "[PreserveSig]int BindToHandler(IntPtr pbc,ref Guid bhid,ref Guid riid,out IntPtr ppv);",
-            "[PreserveSig]int GetParent(out IntPtr ppsi);",
-            "[PreserveSig]int GetDisplayName(uint sigdnName,out IntPtr ppszName);",
-            "[PreserveSig]int GetAttributes(uint sfgaoMask,out uint psfgaoAttribs);",
-            "[PreserveSig]int Compare(IntPtr psi,uint hint,out int piOrder);",
-            "}",
-            "[ComImport,Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
-            "interface IFileOperation {",
-            "[PreserveSig]int Advise(IntPtr sink,out uint cookie);[PreserveSig]int Unadvise(uint cookie);[PreserveSig]int SetOperationFlags(uint flags);[PreserveSig]int SetProgressMessage([MarshalAs(UnmanagedType.LPWStr)]string msg);[PreserveSig]int SetProgressDialog(IntPtr dialog);[PreserveSig]int SetProperties(IntPtr props);[PreserveSig]int SetOwnerWindow(IntPtr hwnd);[PreserveSig]int ApplyPropertiesToItem(IShellItem item);[PreserveSig]int ApplyPropertiesToItems(IntPtr items);[PreserveSig]int RenameItem(IShellItem item,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int RenameItems(IntPtr items,[MarshalAs(UnmanagedType.LPWStr)]string name);[PreserveSig]int MoveItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int MoveItems(IntPtr items,IShellItem dest);[PreserveSig]int CopyItem(IShellItem item,IShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,IntPtr sink);[PreserveSig]int CopyItems(IntPtr items,IShellItem dest);[PreserveSig]int DeleteItem(IShellItem item,IntPtr sink);[PreserveSig]int DeleteItems(IntPtr items);[PreserveSig]int NewItem(IShellItem dest,uint attrs,[MarshalAs(UnmanagedType.LPWStr)]string name,[MarshalAs(UnmanagedType.LPWStr)]string template,IntPtr sink);[PreserveSig]int PerformOperations();[PreserveSig]int GetAnyOperationsAborted([MarshalAs(UnmanagedType.Bool)]out bool aborted);",
-            "}",
-            "static class Native {",
-            "[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHCreateItemFromParsingName(string path,IntPtr bind,ref Guid iid,out IShellItem item);",
-            "[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHParseDisplayName(string name,IntPtr bindCtx,out IntPtr pidl,uint sfgaoIn,out uint sfgaoOut);",
-            "[DllImport(\"shell32.dll\",PreserveSig=true)] public static extern int SHCreateItemFromIDList(IntPtr pidl,ref Guid iid,out IShellItem item);",
-            "[DllImport(\"ole32.dll\",PreserveSig=false)] public static extern void CoTaskMemFree(IntPtr pv);",
-            "}",
-            "public static class PhoneFileOperation {",
-            "public static int Copy(string sourceParsingName,string sourceDisplayPath,string destinationFolder,string destinationName){",
-            "Guid iid=new Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"); IShellItem src=null,dst=null;",
-            "int srcHr=CreateSourceItem(sourceParsingName,sourceDisplayPath,ref iid,out src); if(srcHr!=0) return srcHr;",
-            "int dstHr=Native.SHCreateItemFromParsingName(destinationFolder,IntPtr.Zero,ref iid,out dst); if(dstHr!=0) return dstHr;",
-            "try{",
-            "int hr=CopyCore(src,dst,destinationName);",
-            "if(hr==unchecked((int)0x80070057) && !String.IsNullOrEmpty(destinationName)){",
-            "hr=CopyCore(src,dst,null);",
-            "}",
-            "return hr;",
-            "} finally {",
-            "if(src!=null) Marshal.ReleaseComObject(src); if(dst!=null) Marshal.ReleaseComObject(dst);",
-            "}",
-            "}",
-            "static int CreateSourceItem(string sourceParsingName,string sourceDisplayPath,ref Guid iid,out IShellItem src){",
-            "src=null; int srcHr=unchecked((int)0x80070057);",
-            "if(!String.IsNullOrEmpty(sourceParsingName)){",
-            "srcHr=Native.SHCreateItemFromParsingName(sourceParsingName,IntPtr.Zero,ref iid,out src);",
-            "if(srcHr==0) return 0;",
-            "}",
-            "if(!String.IsNullOrEmpty(sourceDisplayPath)){",
-            "IntPtr pidl=IntPtr.Zero; uint attrs=0;",
-            "int parseHr=Native.SHParseDisplayName(sourceDisplayPath,IntPtr.Zero,out pidl,0,out attrs);",
-            "if(parseHr==0){",
-            "try{ int fromPidlHr=Native.SHCreateItemFromIDList(pidl,ref iid,out src); if(fromPidlHr==0) return 0; if(srcHr==unchecked((int)0x80070057)) srcHr=fromPidlHr; }",
-            "finally{ Native.CoTaskMemFree(pidl); }",
-            "}",
-            "else if(srcHr==unchecked((int)0x80070057)){ srcHr=parseHr; }",
-            "}",
-            "return srcHr;",
-            "}",
-            "static int CopyCore(IShellItem src,IShellItem dst,string destinationName){",
-            "IFileOperation op=null;",
-            "try{",
-            "op=(IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\")));",
-            "op.SetOperationFlags(0x10|0x4|0x400|0x200);",
-            "int q=op.CopyItem(src,dst,destinationName,IntPtr.Zero); if(q!=0) return q;",
-            "int hr=op.PerformOperations(); bool aborted; op.GetAnyOperationsAborted(out aborted);",
-            "if(aborted && hr==0) return unchecked((int)0x80004004);",
-            "return hr;",
-            "} finally {",
-            "if(op!=null) Marshal.ReleaseComObject(op);",
-            "}",
-            "}",
-            "}",
-            "'@",
-            "if(-not ('PhoneFileOperation' -as [type])){Add-Type -TypeDefinition $code -Language CSharp}",
-            "if([string]::IsNullOrWhiteSpace($DestinationName)){$DestinationName=$null}",
-            "if([string]::IsNullOrWhiteSpace($SourceDisplayPath)){$SourceDisplayPath=$null}",
-            "$hr=[PhoneFileOperation]::Copy($SourcePath,$SourceDisplayPath,$DestinationFolder,$DestinationName)",
-            "$hrHex=[Convert]::ToString(($hr -band 0xFFFFFFFFL),16).PadLeft(8,'0').ToUpperInvariant()",
-            "if($hr -ne 0){throw ('IFileOperation failed. HRESULT=' + $hr + ' (0x' + $hrHex + ')')}",
-            "'OK'"
-        ].join("\r\n");
+        "param([string]$SourceFolder,[string]$RelativeFile,[string]$DestinationFolder,[string]$DestinationName)",
+        "$ErrorActionPreference='Stop'",
+        "$code=@'",
+        "using System;",
+        "using System.Runtime.InteropServices;",
+        "[ComImport,Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
+        "interface ProbeIShellItem{[PreserveSig]int BindToHandler(IntPtr pbc,ref Guid bhid,ref Guid riid,out IntPtr ppv);[PreserveSig]int GetParent(out IntPtr ppsi);[PreserveSig]int GetDisplayName(uint sigdnName,out IntPtr ppszName);[PreserveSig]int GetAttributes(uint sfgaoMask,out uint psfgaoAttribs);[PreserveSig]int Compare(IntPtr psi,uint hint,out int piOrder);}",
+        "[ComImport,Guid(\"04b0f1a7-9490-44bc-96e1-4296a31252e2\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface ProbeIFileOperationProgressSink{}",
+        "[ComImport,Guid(\"947AAB5F-0A5C-4C13-B4D6-4BF7836FC9F8\"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]",
+        "interface ProbeIFileOperation{[PreserveSig]int Advise(ProbeIFileOperationProgressSink sink,out uint cookie);[PreserveSig]int Unadvise(uint cookie);[PreserveSig]int SetOperationFlags(uint flags);[PreserveSig]int SetProgressMessage([MarshalAs(UnmanagedType.LPWStr)]string msg);[PreserveSig]int SetProgressDialog(IntPtr dialog);[PreserveSig]int SetProperties(IntPtr props);[PreserveSig]int SetOwnerWindow(IntPtr hwnd);[PreserveSig]int ApplyPropertiesToItem(ProbeIShellItem item);[PreserveSig]int ApplyPropertiesToItems(IntPtr items);[PreserveSig]int RenameItem(ProbeIShellItem item,[MarshalAs(UnmanagedType.LPWStr)]string name,ProbeIFileOperationProgressSink sink);[PreserveSig]int RenameItems(IntPtr items,[MarshalAs(UnmanagedType.LPWStr)]string name);[PreserveSig]int MoveItem(ProbeIShellItem item,ProbeIShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,ProbeIFileOperationProgressSink sink);[PreserveSig]int MoveItems(IntPtr items,ProbeIShellItem dest);[PreserveSig]int CopyItem(ProbeIShellItem item,ProbeIShellItem dest,[MarshalAs(UnmanagedType.LPWStr)]string name,ProbeIFileOperationProgressSink sink);[PreserveSig]int CopyItems(IntPtr items,ProbeIShellItem dest);[PreserveSig]int DeleteItem(ProbeIShellItem item,ProbeIFileOperationProgressSink sink);[PreserveSig]int DeleteItems(IntPtr items);[PreserveSig]int NewItem(ProbeIShellItem dest,uint attrs,[MarshalAs(UnmanagedType.LPWStr)]string name,[MarshalAs(UnmanagedType.LPWStr)]string template,ProbeIFileOperationProgressSink sink);[PreserveSig]int PerformOperations();[PreserveSig]int GetAnyOperationsAborted([MarshalAs(UnmanagedType.Bool)]out bool aborted);}",
+        "static class Native{[DllImport(\"shell32.dll\",CharSet=CharSet.Unicode,PreserveSig=true)] public static extern int SHCreateItemFromParsingName(string path,IntPtr bind,ref Guid iid,out ProbeIShellItem item);[DllImport(\"shell32.dll\",PreserveSig=true)] public static extern int SHGetIDListFromObject([MarshalAs(UnmanagedType.IUnknown)]object punk,out IntPtr ppidl);[DllImport(\"shell32.dll\",PreserveSig=true)] public static extern int SHCreateItemFromIDList(IntPtr pidl,ref Guid iid,out ProbeIShellItem item);}",
+        "public static class IFileOpFromHtaV1{static void ThrowIfFailed(int hr){if(hr!=0)Marshal.ThrowExceptionForHR(hr);}public static void Copy(object sourceCom,string destinationFolder,string destinationName){Guid iid=new Guid(\"43826D1E-E718-42EE-BC55-A1E261C37BFE\"); IntPtr pidl=IntPtr.Zero; ProbeIShellItem src=null,dst=null; ProbeIFileOperation op=null; try{ThrowIfFailed(Native.SHGetIDListFromObject(sourceCom,out pidl)); ThrowIfFailed(Native.SHCreateItemFromIDList(pidl,ref iid,out src)); ThrowIfFailed(Native.SHCreateItemFromParsingName(destinationFolder,IntPtr.Zero,ref iid,out dst)); op=(ProbeIFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid(\"3AD05575-8857-4850-9277-11B85BDB8E09\"))); ThrowIfFailed(op.SetOperationFlags(0x10|0x4|0x400|0x200)); string name=String.IsNullOrWhiteSpace(destinationName)?null:destinationName; ThrowIfFailed(op.CopyItem(src,dst,name,null)); ThrowIfFailed(op.PerformOperations()); bool aborted; ThrowIfFailed(op.GetAnyOperationsAborted(out aborted)); if(aborted) throw new OperationCanceledException(\"Operation aborted.\");} finally{if(op!=null)Marshal.ReleaseComObject(op); if(src!=null)Marshal.ReleaseComObject(src); if(dst!=null)Marshal.ReleaseComObject(dst); if(pidl!=IntPtr.Zero)Marshal.FreeCoTaskMem(pidl);}}}",
+        "'@",
+        "if(-not ('IFileOpFromHtaV1' -as [type])){Add-Type -TypeDefinition $code -Language CSharp}",
+        "try{",
+        "New-Item -Path $DestinationFolder -ItemType Directory -Force | Out-Null",
+        "$sourceParts=$SourceFolder -split '\\\\'",
+        "$relParts=$RelativeFile -split '\\\\'",
+        "$shell=New-Object -ComObject Shell.Application",
+        "$folder=$shell.Namespace(17)",
+        "for($i=1;$i -lt $sourceParts.Length;$i++){ $folder=($folder.Items() | Where-Object { $_.IsFolder -and $_.Name -eq $sourceParts[$i] } | Select-Object -First 1).GetFolder() }",
+        "for($i=0;$i -lt ($relParts.Length-1);$i++){ $folder=($folder.Items() | Where-Object { $_.IsFolder -and $_.Name -eq $relParts[$i] } | Select-Object -First 1).GetFolder() }",
+        "$sourceItem=$folder.ParseName($relParts[-1])",
+        "[IFileOpFromHtaV1]::Copy($sourceItem,$DestinationFolder,$DestinationName)",
+        "$name=if([string]::IsNullOrWhiteSpace($DestinationName)){$relParts[-1]}else{$DestinationName}",
+        "Write-Output 'RESULT=SUCCESS'",
+        "Write-Output ('DESTINATION_FILE=' + (Join-Path $DestinationFolder $name))",
+        "Write-Output 'EXIT_CODE=0'",
+        "exit 0",
+        "}catch{",
+        "Write-Output ('UNHANDLED_ERROR=' + $_.Exception.Message)",
+        "Write-Output 'EXIT_CODE=1'",
+        "exit 1",
+        "}"
+    ].join("\r\n");
     var ts = fso.CreateTextFile(psPath, true);
     ts.Write(ps);
     ts.Close();
     window.iFileOpScriptPath = psPath;
     return psPath;
 }
-
 
 function getSourceStorageFolderRoot(shell){
     var sourceParts = document.getElementById("sourceInput").value.split("\\");
