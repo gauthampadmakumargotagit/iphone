@@ -4,12 +4,13 @@ param()
 $ErrorActionPreference = 'Stop'
 
 function Wait-ForClose {
-    Write-Output 'Press Enter to close...'
     try {
-        $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+        while ($Host.UI.RawUI.KeyAvailable) {
+            $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')
+        }
     } catch {
-        Read-Host | Out-Null
     }
+    Read-Host 'Press Enter to close...' | Out-Null
 }
 
 trap {
