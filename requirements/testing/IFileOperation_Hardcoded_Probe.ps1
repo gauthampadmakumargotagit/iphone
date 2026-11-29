@@ -80,7 +80,7 @@ interface ProbeIShellItem {
 interface ProbeIFileOperationProgressSink {
 }
 
-[ComImport, Guid("3AD05575-8857-4850-9277-11B85BDB8E09"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+[ComImport, Guid("947AAB5F-0A5C-4C13-B4D6-4EB6C8BE2BD7"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 interface ProbeIFileOperation {
     [PreserveSig] int Advise(ProbeIFileOperationProgressSink sink, out uint cookie);
     [PreserveSig] int Unadvise(uint cookie);
@@ -115,7 +115,7 @@ static class Native {
     public static extern int SHCreateItemFromIDList(IntPtr pidl, ref Guid iid, out ProbeIShellItem item);
 }
 
-public static class IFileOpSimpleV2 {
+public static class IFileOpSimpleV3 {
     public static int Copy(object sourceCom, string destinationFolder, out bool aborted) {
         aborted = false;
         if (sourceCom == null) return unchecked((int)0x80070057);
@@ -160,7 +160,7 @@ public static class IFileOpSimpleV2 {
 }
 '@
 
-if (-not ('IFileOpSimpleV2' -as [type])) {
+if (-not ('IFileOpSimpleV3' -as [type])) {
     Add-Type -TypeDefinition $code -Language CSharp
 }
 
@@ -169,7 +169,7 @@ if (Test-Path -LiteralPath $destinationFile -PathType Leaf) {
 }
 
 $aborted = $false
-$hr = [IFileOpSimpleV2]::Copy($sourceItem, $DESTINATION_FOLDER, [ref]$aborted)
+$hr = [IFileOpSimpleV3]::Copy($sourceItem, $DESTINATION_FOLDER, [ref]$aborted)
 $hrHex = [Convert]::ToString(($hr -band 0xFFFFFFFFL), 16).PadLeft(8, '0').ToUpperInvariant()
 
 if ($hr -eq 0 -and -not $aborted -and (Test-Path -LiteralPath $destinationFile -PathType Leaf)) {
