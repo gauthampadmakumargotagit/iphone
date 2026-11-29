@@ -105,6 +105,12 @@ html, body {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+.status-copied { color: #1f7a1f; font-weight: normal; }
+.comment-copied { color: #1f7a1f; font-weight: normal; }
+.status-errored { color: #b00020; font-weight: bold; }
+.comment-errored { color: #b00020; font-weight: normal; }
+.status-missing { color: #1b3f8b; font-weight: normal; }
+.comment-missing { color: #1b3f8b; font-weight: normal; }
 .colSerial { width: 55px; }
 .colStatus { width: 90px; }
 .colComment { width: 280px; }
@@ -320,19 +326,29 @@ function findChildFolderSource(parentFolder, wantedName) {
 }
 
 function validateFileAndUpdateRowStatus(row, destinationFilePath, errorText, boolIsAnalysis){
+    var statusCell = row.cells[2];
+    var commentCell = row.cells[3];
+    statusCell.className = "";
+    commentCell.className = "";
     if (!errorText && _FSO.FileExists(destinationFilePath)) {
         var nSizeBytes = _FSO.GetFile(destinationFilePath).Size;
         if (nSizeBytes > 0) {
-            row.cells[2].innerText = "Copied";
-            row.cells[3].innerText = "Copied " + nSizeBytes + " bytes";
+            statusCell.innerText = "Copied";
+            commentCell.innerText = "Copied " + nSizeBytes + " bytes";
+            statusCell.className = "status-copied";
+            commentCell.className = "comment-copied";
             return;
         }
-        row.cells[2].innerText = "Errored";
-        row.cells[3].innerText = "Copy failed - 0 size";
+        statusCell.innerText = "Errored";
+        commentCell.innerText = "Copy failed - 0 size";
+        statusCell.className = "status-errored";
+        commentCell.className = "comment-errored";
         return;
     }
-    row.cells[2].innerText = boolIsAnalysis ? "Missing" : "Errored";
-    row.cells[3].innerText = boolIsAnalysis ? "File not yet copied" : (errorText || "Copy failed");
+    statusCell.innerText = boolIsAnalysis ? "Missing" : "Errored";
+    commentCell.innerText = boolIsAnalysis ? "File not yet copied" : (errorText || "Copy failed");
+    statusCell.className = boolIsAnalysis ? "status-missing" : "status-errored";
+    commentCell.className = boolIsAnalysis ? "comment-missing" : "comment-errored";
 }
 
 /*Below is an alternate implementation kept here for reference. Uses Shell's CopyHere async method, and is less reliable*/
