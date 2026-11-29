@@ -17,7 +17,6 @@
 html, body {
     height: 100%;
     margin: 0;
-    padding: 0;
     font: 12px Segoe UI, Tahoma, Arial;
     color: #222;
     background: #f4f6f8;
@@ -45,9 +44,8 @@ html, body {
     box-sizing: border-box;
     width: 100%;
     height: 24px;
-    border: 1px solid #b8c0ca;
-    background: #fff;
     padding: 2px 6px;
+    border: 1px solid #b8c0ca;
     font: 12px Segoe UI, Tahoma, Arial;
 }
 #parallelCell {
@@ -63,21 +61,17 @@ html, body {
 #toolbarButtons {
     float: right;
 }
-button {
-    min-width: 90px;
-    height: 28px;
-    margin-right: 6px;
-    font: 12px Segoe UI, Tahoma, Arial;
-}
-#toolbarButtons button:last-child {
-    margin-right: 0;
-}
 #status {
     float: left;
     line-height: 28px;
-    text-align: left;
     color: #444;
     font-weight: bold;
+}
+#toolbarButtons button {
+    min-width: 90px;
+    height: 28px;
+    margin-left: 6px;
+    font: 12px Segoe UI, Tahoma, Arial;
 }
 #tableWrap {
     position: absolute;
@@ -98,34 +92,32 @@ button {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #e8edf4;
+    padding: 5px;
     border-bottom: 1px solid #b9c2ce;
     text-align: left;
-    padding: 5px;
     font-weight: bold;
+    background: #e8edf4;
 }
 #results td {
-    border-bottom: 1px solid #edf1f4;
     padding: 4px 5px;
+    border-bottom: 1px solid #edf1f4;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-.colSerial {
-    width: 55px;
-}
-.colStatus {
-    width: 90px;
-}
-.colComment {
-    width: 280px;
-}
+.colSerial { width: 55px; }
+.colStatus { width: 90px; }
+.colComment { width: 280px; }
 </style>
 <script language="javascript" type="text/javascript">
+
 // ================= UI-ONLY CONFIGURATION =================
 var SOURCE_FOLDER = "This PC\\Apple iPhone\\Internal Storage";
 var DESTINATION_FOLDER = "D:\\Padmakumar\\PhotosAndVideos";
 var PARALLEL_COUNT = 1;
+
+// ============ GLOBAL VARIABLES DECLARATIONS ==============
+
 // =========================================================
 
 function setStatus(text) {
@@ -176,7 +168,7 @@ function scanSourceFiles(){
         collectRelativePaths(storageFolder, "");
 		window.relativeFileNames = relativeFileNames;	
 		displayScannedFiles();
-	}, 0); //End of setTimeout	
+    }, 500);
 }
 
 function displayScannedFiles(){
@@ -194,24 +186,33 @@ function displayScannedFiles(){
             row.insertCell(-1).innerText = "Identified";
             row.insertCell(-1).innerText = "Identified during scan";
         }
-	}, 500); //End of setTimeout
+	}, 500);
 }
 
 function startCopyFiles(){
 	setStatus("Copying files...");
-	var rowsBody = document.getElementById("rows");
-	var arrayRows = [];
-	for (var i = 0; i < rowsBody.rows.length; i++) {
-		arrayRows.push(rowsBody.rows[i]);
-	}
-	var nCountTotal = arrayRows.length;
-	var destinationFolderRoot = document.getElementById("destinationInput").value;
-    var shell = new ActiveXObject("Shell.Application");
-    var fso = new ActiveXObject("Scripting.FileSystemObject");
-    copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
+    window.setTimeout( function(){
+        var rowsBody = document.getElementById("rows").rows;
+        var arrayRows = [];
+        for (var i = 0; i < rowsBody.length; i++) {
+            var statusText = rowsBody[i].cells[2].innerText;
+            if (!(statusText=="Copied" || statusText=="Verified")) {
+                arrayRows.push(rowsBody[i]);
+            }
+        }
+        var nCountTotal = arrayRows.length;
+        if(nCountTotal > 0){
+            var destinationFolderRoot = document.getElementById("destinationInput").value;
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, fso);
+        }
+        else{
+            setStatus("No files to copy, or all caught up");
+        }
+    }, 500);
 }
 
-function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){
+function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, fso){
     if (arrayRows.length === 0) {
         setStatus("Copy completed");
         return;
@@ -253,39 +254,7 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
         setStatus("Copying files... " + nDone + " of " + nCountTotal + " (" + nPercentComplete + "%)");
-        copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
-    }, 500);
-}
-
-//Below is an alternate implementation kept here for reference. Uses Shell's CopyHere async method, and is less reliable
-function copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){ 
-    if (arrayRows.length === 0) {
-        setStatus("Copy completed");
-        return;
-    }
-    var sourceStorageFolderRoot = getSourceStorageFolderRoot(shell);
-    window.setTimeout(function(){
-        var row = arrayRows.splice(0, 1)[0];
-        var relativePath = row.cells[1].innerText;
-        var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
-        var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
-        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
-        var destinationFolder = shell.Namespace(destinationFolderPath);
-        var errorText = "";
-        if (sourceItem && destinationFolder) {
-            try {
-                destinationFolder.CopyHere(sourceItem, 16);
-            } catch (ex) {
-                errorText = ex.message || String(ex);
-            }
-        } else {
-            errorText = "Source or destination not found";
-        }
-        updateRowCopyResult(row, destinationFilePath, errorText, fso);
-        var nDone = nCountTotal - arrayRows.length;
-        var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
-        setStatus("Copying files... " + nDone + " of " + nCountTotal + " (" + nPercentComplete + "%)");
-        copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
+        copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, fso);
     }, 500);
 }
 
@@ -349,6 +318,55 @@ function findChildFolderSource(parentFolder, wantedName) {
 	return null;
 }
 
+function updateRowCopyResult(row, destinationFilePath, errorText, fso){
+    if (!errorText && fso.FileExists(destinationFilePath)) {
+        var nSizeBytes = fso.GetFile(destinationFilePath).Size;
+        if (nSizeBytes > 0) {
+            row.cells[2].innerText = "Copied";
+            row.cells[3].innerText = "Copied " + nSizeBytes + " bytes";
+            return;
+        }
+        row.cells[2].innerText = "Errored";
+        row.cells[3].innerText = "Copy failed - 0 size";
+        return;
+    }
+    row.cells[2].innerText = "Errored";
+    row.cells[3].innerText = errorText || "Copy failed - destination missing";
+}
+
+/*Below is an alternate implementation kept here for reference. Uses Shell's CopyHere async method, and is less reliable*/
+/*Start of deprecated methods. These methods are kept here for reference purpose. Do not remove*/
+function copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot, shell, fso){ 
+    if (arrayRows.length === 0) {
+        setStatus("Copy completed");
+        return;
+    }
+    var sourceStorageFolderRoot = getSourceStorageFolderRoot(shell);
+    window.setTimeout(function(){
+        var row = arrayRows.splice(0, 1)[0];
+        var relativePath = row.cells[1].innerText;
+        var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
+        var destinationFolderPath = destinationFilePath.substring(0, destinationFilePath.lastIndexOf("\\"));
+        var sourceItem = getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath);
+        var destinationFolder = shell.Namespace(destinationFolderPath);
+        var errorText = "";
+        if (sourceItem && destinationFolder) {
+            try {
+                destinationFolder.CopyHere(sourceItem, 16);
+            } catch (ex) {
+                errorText = ex.message || String(ex);
+            }
+        } else {
+            errorText = "Source or destination not found";
+        }
+        updateRowCopyResult(row, destinationFilePath, errorText, fso);
+        var nDone = nCountTotal - arrayRows.length;
+        var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
+        setStatus("Copying files... " + nDone + " of " + nCountTotal + " (" + nPercentComplete + "%)");
+        copyFileRecursiveUsingShellDEPRECIATED(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
+    }, 500);
+}
+
 function getSourceStorageFolderRoot(shell){
     var sourceParts = document.getElementById("sourceInput").value.split("\\");
     var phoneFolder = findChildFolderSource(shell.Namespace(17), sourceParts[1]);
@@ -370,23 +388,7 @@ function getSourceItemFromRelativePath(sourceStorageFolderRoot, relativePath){
     }
     return folder.ParseName(fileName);
 }
-
-function updateRowCopyResult(row, destinationFilePath, errorText, fso){
-    if (!errorText && fso.FileExists(destinationFilePath)) {
-        var nSizeBytes = fso.GetFile(destinationFilePath).Size;
-        if (nSizeBytes > 0) {
-            row.cells[2].innerText = "Copied";
-            row.cells[3].innerText = "Copied " + nSizeBytes + " bytes";
-            return;
-        }
-        row.cells[2].innerText = "Errored";
-        row.cells[3].innerText = "Copy failed - 0 size";
-        return;
-    }
-    row.cells[2].innerText = "Errored";
-    row.cells[3].innerText = errorText || "Copy failed - destination missing";
-}
-
+/*End of deprecated methods. These methods are kept here for reference purpose. Do not remove*/
 
 </script>
 </head>
