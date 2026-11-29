@@ -275,7 +275,7 @@ function copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolder
         updateRowCopyResult(row, destinationFilePath, errorText, fso);
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
-        setStatus("Copying files..." + nPercentComplete + "%");
+        setStatus("Copying files... " + nDone + " of " + nCountTotal + " (" + nPercentComplete + "%)");
         copyFileRecursiveUsingIFileOp(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
     }, 500);
 }
@@ -306,7 +306,7 @@ function copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRo
         updateRowCopyResult(row, destinationFilePath, errorText, fso);
         var nDone = nCountTotal - arrayRows.length;
         var nPercentComplete = parseInt((nDone * 100) / nCountTotal, 10);
-        setStatus("Copying files..." + nPercentComplete + "%");
+        setStatus("Copying files... " + nDone + " of " + nCountTotal + " (" + nPercentComplete + "%)");
         copyFileRecursiveUsingShell(arrayRows, nCountTotal, destinationFolderRoot, shell, fso);
     }, 500);
 }
