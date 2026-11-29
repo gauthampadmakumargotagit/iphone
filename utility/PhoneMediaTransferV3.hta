@@ -189,6 +189,7 @@ function displayScannedFiles(){
         while (rowsBody.rows.length > 0) {
             rowsBody.deleteRow(0);
         }
+        var nCountMissingOrErrored = 0;
         for (var i = 0; i < _RELATIVE_FILE_NAMES.length; i++) {
             var relativePath = _RELATIVE_FILE_NAMES[i];
             var destinationFilePath = destinationFolderRoot + "\\" + relativePath;
@@ -197,8 +198,11 @@ function displayScannedFiles(){
             row.insertCell(-1).innerText = relativePath;
             row.insertCell(-1);
             row.insertCell(-1);
-            validateFileAndUpdateRowStatus(row, destinationFilePath, "", true);
+            if(!validateFileAndUpdateRowStatus(row, destinationFilePath, "", true)){
+                nCountMissingOrErrored++;
+            }
         }
+        setStatus("Scanned " + _RELATIVE_FILE_NAMES.length + " file(s). Missing/Errored " + nCountMissingOrErrored + " file(s)");
 	}, 100);
 }
 
@@ -337,18 +341,19 @@ function validateFileAndUpdateRowStatus(row, destinationFilePath, errorText, boo
             commentCell.innerText = "Copied " + nSizeBytes + " bytes";
             statusCell.className = "status-copied";
             commentCell.className = "comment-copied";
-            return;
+            return true;
         }
         statusCell.innerText = "Errored";
         commentCell.innerText = "Copy failed - 0 size";
         statusCell.className = "status-errored";
         commentCell.className = "comment-errored";
-        return;
+        return false;
     }
     statusCell.innerText = boolIsAnalysis ? "Missing" : "Errored";
     commentCell.innerText = boolIsAnalysis ? "File not yet copied" : (errorText || "Copy failed");
     statusCell.className = boolIsAnalysis ? "status-missing" : "status-errored";
     commentCell.className = boolIsAnalysis ? "comment-missing" : "comment-errored";
+    return false;
 }
 
 /*Below is an alternate implementation kept here for reference. Uses Shell's CopyHere async method, and is less reliable*/
